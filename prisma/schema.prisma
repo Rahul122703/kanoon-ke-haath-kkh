@@ -14,19 +14,85 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String
-  createdAt DateTime @default(now())
-  posts     Post[]
+  user_id       Int  @id @default(autoincrement())
+  name          String
+  background    Background
+  organization  String?
+  mobile        String
+  email         String
+  password      String
+  state         String
+  created_at    DateTime @default(now())
+  
+  blogs Blogs[]
+  cases Cases[]
+  acts Acts[]
+  articles Articles[]
 }
 
-model Post {
-  id        Int      @id @default(autoincrement())
-  title     String
-  content   String
-  authorId  Int
-  author    User     @relation(fields: [authorId], references: [id])
+enum Background {
+  PROFESSIONAL 
+  STUDENT
+  OTHERS
+}
+
+model Blogs {
+  blog_id       Int  @id @default(autoincrement())
+  blog_content  String   //to be made binary later when doing compression
+  publish_date  DateTime @default(now())
+  score         Float    //to be not called publicly
+  tracking_id   Int
+  reading_time  Int
+  reviewer      String
+  user_id       Int
+
+  user          User @relation(fields: [user_id], references: [user_id])
+}
+
+model Cases {
+  case_id       Int  @id @default(autoincrement())
+  case_content  String   //to be made binary later when doing compression
+  publish_date  DateTime @default(now())
+  score         Float    //to be not called publicly
+  tracking_id   Int
+  reading_time  Int
+  reviewer      String
+  user_id       Int
+
+  user          User @relation(fields: [user_id], references: [user_id])
+}
+
+model Acts {
+  act_id        Int  @id @default(autoincrement())
+  act_content   String   //to be made binary later when doing compression
+  publish_date  DateTime @default(now())
+  score         Float    //to be not called publicly
+  tracking_id   Int
+  reading_time  Int
+  reviewer      String
+  user_id       Int
+
+  user          User @relation(fields: [user_id], references: [user_id])
+}
+
+model Articles {
+  article_id       Int  @id @default(autoincrement())
+  article_content  String   //to be made binary later when doing compression
+  publish_date     DateTime @default(now())
+  score            Float    //to be not called publicly
+  tracking_id      Int
+  reading_time     Int
+  reviewer         String
+  user_id          Int
+
+  user             User @relation(fields: [user_id], references: [user_id])
+}
+
+model Admin {
+  admin_id    Int  @id @default(autoincrement())
+  name        String
+  email       String
+  password    String           
 }
 
 
