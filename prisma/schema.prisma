@@ -9,38 +9,32 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  user_id       Int  @id @default(autoincrement())
+  user_id       Int      @id @default(autoincrement())
   name          String
-  background    Background
+  background    String   // Changed from Background enum to String
   organization  String?
   mobile        String
   email         String
   password      String
   state         String
   created_at    DateTime @default(now())
-  
+
   blogs Blogs[]
   cases Cases[]
   acts Acts[]
   articles Articles[]
 }
 
-enum Background {
-  PROFESSIONAL 
-  STUDENT
-  OTHERS
-}
-
 model Blogs {
-  blog_id       Int  @id @default(autoincrement())
-  blog_content  String   //to be made binary later when doing compression
+  blog_id       Int      @id @default(autoincrement())
+  blog_content  String   // to be made binary later when doing compression
   publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
+  score         Float    // to be not called publicly
   tracking_id   Int
   reading_time  Int
   reviewer      String
@@ -50,10 +44,10 @@ model Blogs {
 }
 
 model Cases {
-  case_id       Int  @id @default(autoincrement())
-  case_content  String   //to be made binary later when doing compression
+  case_id       Int      @id @default(autoincrement())
+  case_content  String   // to be made binary later when doing compression
   publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
+  score         Float    // to be not called publicly
   tracking_id   Int
   reading_time  Int
   reviewer      String
@@ -63,10 +57,10 @@ model Cases {
 }
 
 model Acts {
-  act_id        Int  @id @default(autoincrement())
-  act_content   String   //to be made binary later when doing compression
+  act_id        Int      @id @default(autoincrement())
+  act_content   String   // to be made binary later when doing compression
   publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
+  score         Float    // to be not called publicly
   tracking_id   Int
   reading_time  Int
   reviewer      String
@@ -76,10 +70,10 @@ model Acts {
 }
 
 model Articles {
-  article_id       Int  @id @default(autoincrement())
-  article_content  String   //to be made binary later when doing compression
+  article_id       Int      @id @default(autoincrement())
+  article_content  String   // to be made binary later when doing compression
   publish_date     DateTime @default(now())
-  score            Float    //to be not called publicly
+  score            Float    // to be not called publicly
   tracking_id      Int
   reading_time     Int
   reviewer         String
@@ -89,11 +83,8 @@ model Articles {
 }
 
 model Admin {
-  admin_id    Int  @id @default(autoincrement())
+  admin_id    Int      @id @default(autoincrement())
   name        String
   email       String
   password    String           
 }
-
-
-
