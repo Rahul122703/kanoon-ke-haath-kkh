@@ -1,99 +1,93 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  user_id       Int  @id @default(autoincrement())
-  name          String
-  background    Background
-  organization  String?
-  mobile        String
-  email         String
-  password      String
-  state         String
-  created_at    DateTime @default(now())
-  
-  blogs Blogs[]
-  cases Cases[]
-  acts Acts[]
-  articles Articles[]
-}
-
-enum Background {
-  PROFESSIONAL 
-  STUDENT
-  OTHERS
+  user_id      Int        @id @default(autoincrement())
+  name         String
+  background   Background
+  organization String?
+  mobile       String
+  email        String
+  password     String
+  state        String
+  created_at   DateTime   @default(now())
+  acts         Acts[]
+  articles     Articles[]
+  blogs        Blogs[]
+  cases        Cases[]
 }
 
 model Blogs {
-  blog_id       Int  @id @default(autoincrement())
-  blog_content  String   //to be made binary later when doing compression
-  publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
-  tracking_id   Int
-  reading_time  Int
-  reviewer      String
-  user_id       Int
+  blog_id      Int      @id @default(autoincrement())
+  blog_content String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
 
-  user          User @relation(fields: [user_id], references: [user_id])
+  @@index([user_id], map: "Blogs_user_id_fkey")
 }
 
 model Cases {
-  case_id       Int  @id @default(autoincrement())
-  case_content  String   //to be made binary later when doing compression
-  publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
-  tracking_id   Int
-  reading_time  Int
-  reviewer      String
-  user_id       Int
+  case_id      Int      @id @default(autoincrement())
+  case_content String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
 
-  user          User @relation(fields: [user_id], references: [user_id])
+  @@index([user_id], map: "Cases_user_id_fkey")
 }
 
 model Acts {
-  act_id        Int  @id @default(autoincrement())
-  act_content   String   //to be made binary later when doing compression
-  publish_date  DateTime @default(now())
-  score         Float    //to be not called publicly
-  tracking_id   Int
-  reading_time  Int
-  reviewer      String
-  user_id       Int
+  act_id       Int      @id @default(autoincrement())
+  act_content  String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
 
-  user          User @relation(fields: [user_id], references: [user_id])
+  @@index([user_id], map: "Acts_user_id_fkey")
 }
 
 model Articles {
-  article_id       Int  @id @default(autoincrement())
-  article_content  String   //to be made binary later when doing compression
-  publish_date     DateTime @default(now())
-  score            Float    //to be not called publicly
-  tracking_id      Int
-  reading_time     Int
-  reviewer         String
-  user_id          Int
+  article_id      Int      @id @default(autoincrement())
+  article_content String
+  publish_date    DateTime @default(now())
+  score           Float
+  tracking_id     Int
+  reading_time    Int
+  reviewer        String
+  user_id         Int
+  user            User     @relation(fields: [user_id], references: [user_id])
 
-  user             User @relation(fields: [user_id], references: [user_id])
+  @@index([user_id], map: "Articles_user_id_fkey")
 }
 
 model Admin {
-  admin_id    Int  @id @default(autoincrement())
-  name        String
-  email       String
-  password    String           
+  admin_id Int    @id @default(autoincrement())
+  name     String
+  email    String
+  password String
 }
 
-
-
+enum Background {
+  PROFESSIONAL
+  STUDENT
+  OTHERS
+}
