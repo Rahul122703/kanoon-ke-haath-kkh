@@ -4,76 +4,57 @@ import { NextRequest, NextResponse } from 'next/server';
 // Initialize Prisma Client
 const prisma = new PrismaClient();
 
-// GET: Fetch all cases
+// Named export for GET request to fetch all cases
 export async function GET() {
   try {
     const cases = await prisma.cases.findMany();
 
     if (cases.length === 0) {
-      return NextResponse.json({ message: 'No cases found' });
+      return NextResponse.json({ message: 'No data in cases' });
     }
 
     return NextResponse.json(cases);
-  } catch (error) {
-    return handleError(error, 'Failed to fetch cases');
+  } catch (error: unknown) {
+    // Error handling
+    if (error instanceof Error) {
+      console.error('Error fetching cases:', error.message);
+      return NextResponse.json(
+        { error: true, message: 'Failed to fetch cases', details: error.message },
+        { status: 500 }
+      );
+    }
+    console.error('Unknown error:', error);
+    return NextResponse.json(
+      { error: true, message: 'Failed to fetch cases', details: 'Unknown error occurred' },
+      { status: 500 }
+    );
   }
 }
 
-// POST: Create a new case
-export async function POST(request: NextRequest) {
+
+
+export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const { 
-      case_content, 
-      publish_date, 
-      score, 
-      tracking_id, 
-      reading_time, 
-      reviewer, 
-      user_id 
-    } = body;
-
-    // Validate required fields
-    if (!case_content || !user_id) {
-      return NextResponse.json(
-        { error: true, message: 'Missing required fields: case_content and user_id.' },
-        { status: 400 }
-      );
-    }
-
-    // Create a new case
+    // Create a new case based on the input data
     const newCase = await prisma.cases.create({
       data: {
-        case_content,
-        publish_date: publish_date ? new Date(publish_date) : undefined, // Optional
-        score: score || 0, // Default to 0 if not provided
-        tracking_id, // Optional
-        reading_time, // Optional
-        reviewer, // Optional
-        user_id,
+        case_content: body.case_content,
+        tracking_id: body.tracking_id,
+        reading_time: body.reading_time,
+        reviewer: body.reviewer,
+        user_id: body.user_id,
+        score: body.score,
       },
     });
 
     return NextResponse.json(newCase, { status: 201 });
   } catch (error) {
-    return handleError(error, 'Failed to create a new case');
-  }
-}
-
-// Helper function to handle errors
-function handleError(error: unknown, defaultMessage: string) {
-  if (error instanceof Error) {
-    console.error(defaultMessage, error.message);
+    console.error('Error creating new case:', error);
     return NextResponse.json(
-      { error: true, message: defaultMessage, details: error.message },
+      { error: 'Failed to create case', details: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }
-
-  console.error(defaultMessage, error);
-  return NextResponse.json(
-    { error: true, message: defaultMessage, details: 'Unknown error occurred' },
-    { status: 500 }
-  );
 }
