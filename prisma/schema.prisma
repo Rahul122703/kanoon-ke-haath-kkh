@@ -20,6 +20,7 @@ model User {
   acts         Acts[]
   articles     Articles[]
   blogs        Blogs[]
+  Case         Case[]
   cases        Cases[]
 }
 
@@ -84,6 +85,19 @@ model Admin {
   name     String
   email    String
   password String
+}
+
+model Case {
+  id           Int    @id @default(autoincrement())
+  case_content String
+  tracking_id  String
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  score        Int
+  User         User   @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Case_user_id_fkey")
 }
 
 enum Background {
