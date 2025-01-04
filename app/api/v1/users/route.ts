@@ -5,8 +5,21 @@ const prisma = new PrismaClient();
 
 // GET all users
 export async function GET() {
-  const users = await prisma.user.findMany();
-  return NextResponse.json(users);
+  try{
+    const users = await prisma.user.findMany();
+    console.log("data fetched successfully");
+    return NextResponse.json(users);
+  }
+  catch (error) {
+    // Log error for debugging
+
+
+    // Return a more detailed error response
+    return NextResponse.json(
+      { error: "Failed to process request" },
+      { status: 500 }
+    );
+  }
 }
 
 // POST a new user
