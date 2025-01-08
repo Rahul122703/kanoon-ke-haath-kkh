@@ -30,8 +30,8 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="flex justify-center items-center md:w-auto md:w-[54%] md:justify-between md:h-auto">
-          <ul className="hidden md:flex space-x-6 items-center">
+        <div className="flex justify-center items-center lg:w-auto lg:w-[56%] lg:justify-between lg:h-auto ">
+          <ul className="hidden lg:flex space-x-6 items-center">
             {sublinks.map((item) => (
               <li key={item.page} className="relative">
                 <a
@@ -46,7 +46,7 @@ const Navbar = () => {
                 {/* Submenu */}
                 {item.links.length > 0 && (
                   <div
-                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-[12rem] transition-all duration-[0.5s] ease-in-out overflow-hidden ${
+                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-[12rem] transition-all duration-[0.5s] 1234 overflow-hidden ${
                       isDropdownOpen === item.page
                         ? "max-h-[500px] opacity-100 visible"
                         : "max-h-0 opacity-0 invisible"
@@ -77,15 +77,15 @@ const Navbar = () => {
 
         {/* Mobile Menu Toggle */}
         <button
-          onMouseOver={toggleMobileMenu}
-          className="block md:hidden text-gray-800 text-2xl">
+          onClick={toggleMobileMenu}
+          className="block lg:hidden text-gray-800 text-2xl">
           ☰
         </button>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden mt-4 transition-all duration-[0.5s] ease-in-out overflow-hidden ${
+        className={`lg:hidden mt-4 transition-all duration-[0.5s] 1234 overflow-hidden ${
           isMobileMenuOpen ? "max-h-[1000px]" : "max-h-0"
         }`}>
         <ul className="space-y-4 bg-white shadow-md rounded-md p-4">
@@ -103,7 +103,7 @@ const Navbar = () => {
               {/* Submenu */}
               {item.links.length > 0 && (
                 <ul
-                  className={`pl-4 mt-2 transition-all duration-[0.5s] ease-in-out overflow-hidden ${
+                  className={`pl-4 mt-2 transition-all duration-[0.5s] 1234 overflow-hidden ${
                     isDropdownOpen === item.page
                       ? "max-h-[500px] opacity-100"
                       : "max-h-0 opacity-0"
