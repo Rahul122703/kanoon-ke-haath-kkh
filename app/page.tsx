@@ -4,7 +4,7 @@ import Image from 'next/image';
 export default async function Home() {
     const user = await getUserSession();
 
-    if (user) {
+    if (!user) {
         return (
             <main className="">
                 <a href="/api/v1/auth/signin/google">Sign in with Google</a>
