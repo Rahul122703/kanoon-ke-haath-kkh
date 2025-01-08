@@ -10,12 +10,13 @@ datasource db {
 model User {
   user_id      Int        @id @default(autoincrement())
   name         String
-  background   Background
+  email        String     @unique
+  password     String?
+  avatar       String?
+  background   Background?
   organization String?
-  mobile       String
-  email        String
-  password     String
-  state        String
+  mobile       String?
+  state        String?
   created_at   DateTime   @default(now())
   acts         Acts[]
   articles     Articles[]
