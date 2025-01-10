@@ -7,7 +7,7 @@ export default async function Home() {
     if (!user) {
         return (
             <main className="">
-                <a href="/api/v1/auth/signin/google">Sign in with Google</a>
+                <a href="/api/v1/auth/signin/google" className="text-white underline">Sign in </a>
             </main>
         );
     }
