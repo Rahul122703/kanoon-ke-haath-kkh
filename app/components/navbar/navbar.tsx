@@ -6,10 +6,10 @@ import Image from "next/image";
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<string | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // Separate state for mobile menu toggle
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleDropdownToggle = (page: string) => {
-    setIsDropdownOpen((prev) => (prev === page ? null : page)); // Toggle the dropdown
+    setIsDropdownOpen((prev) => (prev === page ? null : page));
   };
 
   const toggleMobileMenu = () => {
@@ -19,7 +19,6 @@ const Navbar = () => {
   return (
     <nav className="bg-white shadow-md p-4 w-full fixed top-0 left-0 z-50 uppercase">
       <div className="max-w-[98%] mx-auto flex justify-between items-center">
-        {/* Logo */}
         <div className="text-2xl font-bold">
           <Image
             src="/resources/kkh_logo.png"
@@ -29,7 +28,6 @@ const Navbar = () => {
           />
         </div>
 
-        {/* Desktop Menu */}
         <div className="flex justify-center items-center lg:w-auto lg:w-[56%] lg:justify-between lg:h-auto ">
           <ul className="hidden lg:flex space-x-6 items-center">
             {sublinks.map((item) => (
@@ -43,7 +41,6 @@ const Navbar = () => {
                   }`}>
                   {item.page} {item.symbol || ""}
                 </a>
-                {/* Submenu */}
                 {item.links.length > 0 && (
                   <div
                     className={`absolute left-0 bg-white shadow-md rounded py-2 w-[12rem] transition-all duration-[0.5s] 1234 overflow-hidden ${
@@ -75,7 +72,6 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           onClick={toggleMobileMenu}
           className="block lg:hidden text-gray-800 text-2xl">
@@ -83,7 +79,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <div
         className={`lg:hidden mt-4 transition-all duration-[0.5s] 1234 overflow-hidden ${
           isMobileMenuOpen ? "max-h-[1000px]" : "max-h-0"
@@ -100,7 +95,6 @@ const Navbar = () => {
                 }`}>
                 {item.page} {item.symbol || ""}
               </a>
-              {/* Submenu */}
               {item.links.length > 0 && (
                 <ul
                   className={`pl-4 mt-2 transition-all duration-[0.5s] 1234 overflow-hidden ${
