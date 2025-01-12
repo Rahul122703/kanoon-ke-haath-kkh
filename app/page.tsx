@@ -1,5 +1,8 @@
 import { getUserSession } from "@/lib/session";
 import Image from 'next/image';
+import Signup from "@/components/auth/signup"
+
+// image not gettig saved
 
 export default async function Home() {
     const user = await getUserSession();
@@ -7,7 +10,7 @@ export default async function Home() {
     if (!user) {
         return (
             <main className="">
-                <a href="/api/v1/auth/signin/google" className="text-white underline">Sign in </a>
+                <Signup />
             </main>
         );
     }

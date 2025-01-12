@@ -1,4 +1,5 @@
 import { getUserSession } from "@/lib/session";
+
 export default async function Signup() {
     const user = await getUserSession();
     return (
