@@ -32,7 +32,7 @@ export const blogs: {
         tracking_id: 12345,
         reading_time: 5,
         reviewer: "Rahul Sharma",
-        user_id: 15
+        user_id: 3
     }
 ];
 
