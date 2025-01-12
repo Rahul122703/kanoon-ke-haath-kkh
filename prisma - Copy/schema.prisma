@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("MYSQL_LOCAL_DB_URL")
+}
+
+model User {
+  user_id      Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  password     String?
+  avatar       String?
+  background   Background?
+  organization String?
+  mobile       String?
+  state        String?
+  created_at   DateTime   @default(now())
+  acts         Acts[]
+  articles     Articles[]
+  blogs        Blogs[]
+  Case         Case[]
+  cases        Cases[]
+}
+
+model Blogs {
+  blog_id      Int      @id @default(autoincrement())
+  blog_content String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Blogs_user_id_fkey")
+}
+
+model Cases {
+  case_id      Int      @id @default(autoincrement())
+  case_content String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Cases_user_id_fkey")
+}
+
+model Acts {
+  act_id       Int      @id @default(autoincrement())
+  act_content  String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Acts_user_id_fkey")
+}
+
+model Articles {
+  article_id      Int      @id @default(autoincrement())
+  article_content String
+  publish_date    DateTime @default(now())
+  score           Float
+  tracking_id     Int
+  reading_time    Int
+  reviewer        String
+  user_id         Int
+  user            User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Articles_user_id_fkey")
+}
+
+model Admin {
+  admin_id Int    @id @default(autoincrement())
+  name     String
+  email    String
+  password String
+}
+
+model Case {
+  id           Int    @id @default(autoincrement())
+  case_content String
+  tracking_id  String
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  score        Int
+  User         User   @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "Case_user_id_fkey")
+}
+
+enum Background {
+  PROFESSIONAL
+  STUDENT
+  OTHERS
+}

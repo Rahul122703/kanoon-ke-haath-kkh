@@ -1,0 +1,20 @@
+mysql://root:PqqsYHBBsrSjFnjLSknddLyMVaPiTVHT@roundhouse.proxy.rlwy.net:38467/railway
+
+make navbar proper
+make crousel
+make cards for blogs
+
+
+first of all follow ganesh's folder structure
+
+
+resolve issues for niyati
+one line
+cases -> case commentries
+article extra
+
+
+overall abhi ke liye frontend karna hai
+or mere or niyati ke bich kaam batna hai
+
+https://www.figma.com/design/0R61rAiIcHLKFsaknsHY0Z/Kanoon-Ke-Haath?node-id=0-1&t=m3nplopF2cD3qfK9-1 

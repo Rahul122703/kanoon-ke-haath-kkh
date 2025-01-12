@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `user` ADD COLUMN `avatar` VARCHAR(191) NULL,
+    MODIFY `background` ENUM('PROFESSIONAL', 'STUDENT', 'OTHERS') NULL;

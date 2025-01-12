@@ -109,6 +109,6 @@
       }
     ]
   },
-  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx", "tailwind.config.js", "components/hero/carousel/imageData.tsx", "components/hero/hero.jsx"],
   "exclude": ["node_modules"]
 }

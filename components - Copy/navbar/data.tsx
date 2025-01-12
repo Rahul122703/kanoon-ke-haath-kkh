@@ -48,9 +48,9 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Product 1", icon: <FaShoppingCart />, url: "#" },
-      { label: "Product 2", icon: <FaShoppingCart />, url: "#" },
-      { label: "Product 3", icon: <FaShoppingCart />, url: "#" },
+      { label: "Product1", icon: <FaShoppingCart />, url: "#" },
+      { label: "Product2", icon: <FaShoppingCart />, url: "#" },
+      { label: "Product3", icon: <FaShoppingCart />, url: "#" },
     ],
   },
   {
