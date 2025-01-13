@@ -19,3 +19,16 @@ body {
   background: white;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes infiniteSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slide {
+  animation: infiniteSlide 20s linear infinite;
+}
