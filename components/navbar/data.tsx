@@ -27,17 +27,17 @@ const sublinks = [
     symbol: <FaAngleDown />,
     links: [
       {
-        label: "Case Studies",
+        label: "1. Case Studies",
         icon: <FaGavel />,
         url: "#",
       },
       {
-        label: "Legal Guides",
+        label: "2. Legal Guides",
         icon: <FaGavel />,
         url: "#",
       },
       {
-        label: "Articles",
+        label: "3. Articles",
         icon: <FaGavel />,
         url: "#",
       },

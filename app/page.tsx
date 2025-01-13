@@ -5,6 +5,8 @@ import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 
+import { AppProvider } from "@/components/context";
+
 import "./globals.css";
 
 // import CarouselDefault from "../components/hero/carousel/carousel";
@@ -36,10 +38,12 @@ import "./globals.css";
 
 export default function Home() {
   return (
-    <body className="  ">
-      <Navbar />
-      <Hero />
-      <LanguageSlider />
-    </body>
+    <>
+      <AppProvider>
+        <Navbar />
+        <Hero />
+        <LanguageSlider />
+      </AppProvider>
+    </>
   );
 }
