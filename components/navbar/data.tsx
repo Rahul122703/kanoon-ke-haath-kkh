@@ -27,17 +27,17 @@ const sublinks = [
     symbol: <FaAngleDown />,
     links: [
       {
-        label: "1. Case Studies",
+        label: "1. Blogs",
         icon: <FaGavel />,
         url: "#",
       },
       {
-        label: "2. Legal Guides",
+        label: "2. Cases",
         icon: <FaGavel />,
         url: "#",
       },
       {
-        label: "3. Articles",
+        label: "3. Acts",
         icon: <FaGavel />,
         url: "#",
       },
@@ -80,8 +80,8 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Login", icon: <FaUser />, url: "/login" },
-      { label: "Register", icon: <FaUser />, url: "/register" },
+      { label: "Login", icon: <FaUser />, url: "#" },
+      { label: "Register", icon: <FaUser />, url: "#" },
     ],
   },
 ];
