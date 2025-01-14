@@ -1,10 +1,12 @@
-import { getUserSession } from "@/lib/session";
-import Image from "next/image";
+// import { getUserSession } from "@/lib/session";
+// import Image from "next/image";
 
+//Importing components
 import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
+import Commentcarousel from "@/components/commentcarousel/commentcarousel";
 
 import { AppProvider } from "@/components/context";
 
@@ -45,6 +47,7 @@ export default function Home() {
         <Hero />
         <LanguageSlider />
         <LanguageButtons active={1} />
+        <Commentcarousel />
       </AppProvider>
     </>
   );
