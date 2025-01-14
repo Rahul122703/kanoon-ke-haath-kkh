@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
 import LanguageSlider from "@/components/languageSlider/languageSlider";
+import LanguageButtons from "@/components/languageButtons/languageButtons";
 
 import { AppProvider } from "@/components/context";
 
@@ -43,6 +44,7 @@ export default function Home() {
         <Navbar />
         <Hero />
         <LanguageSlider />
+        <LanguageButtons active={1} />
       </AppProvider>
     </>
   );
