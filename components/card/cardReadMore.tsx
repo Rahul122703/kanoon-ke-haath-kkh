@@ -7,9 +7,9 @@ const CardReadMore = () => {
   return (
     <div
       className={`w-[300px] p-4 border rounded-lg shadow-lg bg-white  font-montserrat flex justify-center items-center`}>
-      <div className="centerer border border-black flex flex-col justify-center items-center text-6xl">
+      <div className="centerer border border-none flex flex-col justify-center items-center text-6xl ">
         <FaAngleRight />
-        <span className="text-3xl">Read More</span>
+        <span className="text-4xl">Read More</span>
       </div>
     </div>
   );

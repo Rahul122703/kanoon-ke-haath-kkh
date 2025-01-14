@@ -1,6 +1,6 @@
 import React from "react";
 import Card from "../card/card";
-import blogData from "./cardData"; // Import the blog data
+import blogData from "./cardData";
 import CardReadMore from "../card/cardReadMore";
 
 const Cardsection = () => {
@@ -9,16 +9,16 @@ const Cardsection = () => {
       {blogData.map((section) => (
         <div
           key={section.category}
-          className="w-full items-center justify-center border border-black flex flex-col mt-10">
-          <div className="flex flex-row justify-between w-[95%] items-center mb-8 border border-black">
+          className="w-full items-center justify-center border border-none flex flex-col mt-10">
+          <div className="flex flex-row justify-between w-[95%] items-center mb-6 border border-none">
             <h1 className="text-5xl font-normal capitalize">
               {section.category.replace(/([A-Z])/g, " $1")}
             </h1>
             <hr className="flex-1 border-t-1 border-gray-300 ml-8 mr-8" />
           </div>
 
-          <div className="flex gap-6 justify-start border border-blue overflow-x-auto w-full px-4 scrollbar-hide">
-            <div className="flex flex-nowrap gap-6">
+          <div className="flex gap-6 justify-start  overflow-x-auto w-full px-4 scrollbar-hide">
+            <div className="flex flex-nowrap gap-6 h-full p-3">
               {section.cards.map((card) => (
                 <Card
                   key={card.id}

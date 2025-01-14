@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { useGlobalContext } from "../context";
 
 type CardProps = {
   type: "blog" | "product";
@@ -21,11 +20,9 @@ const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`w-[300px] p-4 border rounded-lg shadow-lg bg-white  font-montserrat`}>
-      {/* Placeholder Image */}
+      className={`w-[300px] p-4 border rounded-lg shadow-sm bg-white font-montserrat transform transition-transform duration-300 hover:scale-105 hover:shadow-sm`}>
       <div className="h-60 w-full bg-red-600 mb-4 rounded-lg overflow-hidden"></div>
 
-      {/* Card Content */}
       <h2 className="text-2xl font-normal">{title}</h2>
 
       {type !== "product" && !price && (
