@@ -4,19 +4,19 @@ import React, { useState } from "react";
 import sublinks from "./data";
 import Image from "next/image";
 
-import { Montserrat } from "@next/font/google";
+// import { Montserrat } from "@next/font/google";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+// const montserrat = Montserrat({
+//   subsets: ["latin"],
+//   weight: ["400", "700"],
+// });
 
 import { useGlobalContext } from "../context";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const { isDropdownOpen, setIsDropdownOpen } = useGlobalContext();
+  const { isDropdownOpen, setIsDropdownOpen, montserrat } = useGlobalContext();
 
   const handleDropdownToggle = (page: string | null) => {
     setIsDropdownOpen((prev) => (prev === page ? null : page));

@@ -2,7 +2,7 @@ import React from "react";
 
 const CommentCarousel = () => {
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-gray-200 rounded-xl shadow-md border border-gray-200 flex items-center mt-[5rem]  mb-[5rem] relative">
+    <div className="max-w-4xl mx-auto p-6 bg-gray-200 rounded-xl shadow-md border border-gray-200 flex items-center mt-[5rem]  mb-[2rem] relative">
       <div className="flex-1">
         <p className="text-lg font-medium text-black leading-relaxed">
           <span className="text-2xl font-semibold text-black">“</span>

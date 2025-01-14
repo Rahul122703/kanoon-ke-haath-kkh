@@ -7,6 +7,7 @@ import Hero from "@/components/hero/hero";
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
 import Commentcarousel from "@/components/commentcarousel/commentcarousel";
+import Cardsection from "@/components/cardsection/cardsection";
 
 import { AppProvider } from "@/components/context";
 
@@ -48,6 +49,7 @@ export default function Home() {
         <LanguageSlider />
         <LanguageButtons active={1} />
         <Commentcarousel />
+        <Cardsection />
       </AppProvider>
     </>
   );
