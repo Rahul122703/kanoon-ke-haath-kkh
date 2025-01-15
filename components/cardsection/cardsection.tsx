@@ -11,7 +11,10 @@ const Cardsection = () => {
         <div
           key={section.category}
           className="w-full items-center justify-center border border-none flex flex-col mt-10 ">
-          <div className="flex flex-row justify-between w-[95%] items-center mb-6 border border-none">
+          <div
+            className={`flex flex-row justify-between w-[95%] items-center mb-6 border border-none ${
+              index === 0 ? "flex-wrap" : "none"
+            }`}>
             <h1 className="text-6xl font-normal capitalize">
               {section.category.replace(/([A-Z])/g, " $1")}
             </h1>
