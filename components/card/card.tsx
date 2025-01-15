@@ -20,7 +20,7 @@ const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`w-[300px] p-4 border rounded-lg shadow-sm bg-white font-montserrat transform transition-transform duration-300 hover:scale-105 hover:shadow-sm`}>
+      className={`w-[300px] p-4 border rounded-lg shadow-sm bg-white font-montserrat transform transition-transform duration-300 hover:scale-105 hover:shadow-sm cursor-pointer`}>
       <div className="h-60 w-full bg-red-600 mb-4 rounded-lg overflow-hidden"></div>
 
       <h2 className="text-2xl font-normal">{title}</h2>
@@ -36,7 +36,7 @@ const Card: React.FC<CardProps> = ({
       <p className="text-sm text-gray-500 my-2">{description}</p>
 
       {type === "product" && buttonText && (
-        <button className="bg-blue-500 text-white px-4 py-2 mt-4 rounded hover:bg-blue-600">
+        <button className="bg-blue-500 text-white px-4 py-2 mt-4 rounded hover:bg-blue-600 w-full">
           {buttonText}
         </button>
       )}

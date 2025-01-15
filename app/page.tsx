@@ -8,7 +8,7 @@ import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
 import Commentcarousel from "@/components/commentcarousel/commentcarousel";
 import Cardsection from "@/components/cardsection/cardsection";
-
+import ProductList from "@/components/products/products";
 import { AppProvider } from "@/components/context";
 
 import "./globals.css";
@@ -50,6 +50,7 @@ export default function Home() {
         <LanguageButtons active={1} />
         <Commentcarousel />
         <Cardsection />
+        <ProductList />
       </AppProvider>
     </>
   );
