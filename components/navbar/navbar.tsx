@@ -4,19 +4,21 @@ import React, { useState } from "react";
 import sublinks from "./data";
 import Image from "next/image";
 
-import { Montserrat } from "@next/font/google";
+// import { Montserrat } from "@next/font/google";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+// const montserrat = Montserrat({
+//   subsets: ["latin"],
+//   weight: ["400", "700"],
+// });
+
+import { useGlobalContext } from "../context";
 
 const Navbar = () => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleDropdownToggle = (page: string) => {
-    console.log("hovered");
+  const { isDropdownOpen, setIsDropdownOpen, montserrat } = useGlobalContext();
+
+  const handleDropdownToggle = (page: string | null) => {
     setIsDropdownOpen((prev) => (prev === page ? null : page));
   };
 
@@ -38,7 +40,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex justify-center align-center items-center lg:justify-between  border border-none">
-          <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9">
+          <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9 ">
             {sublinks.map((item) => (
               <li key={item.page} className="relative">
                 <a
@@ -52,7 +54,7 @@ const Navbar = () => {
                 </a>
                 {item.links.length > 0 && (
                   <div
-                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-auto transition-all duration-[0.5s] 1234 overflow-hidden font-montserrat ${
+                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-auto transition-all duration-[0.5s] 1234 overflow-auto font-montserrat ${
                       isDropdownOpen === item.page
                         ? "max-h-[500px] opacity-100 visible"
                         : "max-h-0 opacity-0 invisible"
