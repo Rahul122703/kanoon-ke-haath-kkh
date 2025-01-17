@@ -4,7 +4,7 @@ import { NextAuthOptions } from "next-auth";
 import NextAuth from "next-auth";
 import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!
@@ -13,7 +13,7 @@ const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!
 const authOption: NextAuthOptions={
     session:{
         strategy:'jwt',
-        maxAge: 5, // 1 * 24 * 60 * 60
+        maxAge: 2*60*60, // 1 * 24 * 60 * 60
     },
     providers:[
         // Google Auth
@@ -32,29 +32,29 @@ const authOption: NextAuthOptions={
         CredentialsProvider({
             name: 'Credentials',
             credentials: {
-                email: { label: 'Email', type: 'email' },
-                password: { label: 'Password', type: 'password' },
-            },
-            async authorize(credentials) {
+                username: { label: "Username", type: "text", placeholder: "jsmith" },
+                password: { label: "Password", type: "password" }
+              },
+            async authorize(credentials,req) {
                 if (!credentials) return null;
-                const { email, password } = credentials;
+                const { username, password } = credentials;
             
                 try {
                     const user = await prisma.user.findUnique({
-                        where: { email },
+                        where: { name:username },
                     });
             
                     if (!user) {
                         throw new Error("User not found");
                     }
             
-                    const passwordMatch = bcrypt.compare(password, user.password as string );
+                    const passwordMatch = await bcrypt.compare(password, user.password as string );
                     if (!passwordMatch) {
                         throw new Error("Invalid credentials");
                     }
             
                     return {
-                        id: user.user_id,
+                        id: user.user_id.toString(),
                         name: user.name,
                         email: user.email,
                         avatar: user.avatar,
@@ -117,6 +117,13 @@ const authOption: NextAuthOptions={
             return session;
           }          
     },
+    // pages: {
+    //     // signIn: '/auth/signin',
+    //     // signOut: '/auth/signout',
+    //     // error: '/auth/error', // Error code passed in query string as ?error=
+    //     // verifyRequest: '/auth/verify-request', // (used for check email message)
+    //     // newUser: '/auth/new-user' // New users will be directed here on first sign in (leave the property out if not of interest)
+    //   }
 }
 
 

@@ -1,6 +1,5 @@
 import { getUserSession } from "@/lib/session";
 import Image from 'next/image';
-import Signup from "@/components/auth/signup"
 
 // image not gettig saved
 
@@ -9,24 +8,23 @@ export default async function Home() {
 
     if (!user) {
         return (
-            <main className="">
-                <Signup />
+            <main className="text-white">
+                <a href="/signup">Login/Register</a>
             </main>
         );
     }
 
-    console.log(user,'user')
-
     return (
         <main className="">
-            <h1>Welcome, {user.name}</h1>
-            <p>Your email: {user.email}</p>
-            <Image
-                src={user?.image?? ''}
-                width={100}
-                height={100}
-                alt="Avatar"
-            />
+            <img
+            src={user?.image as string}
+            className="rounded-full h-20 w-20"
+            ></img>
+            <h1 className="text-3xl text-green-500 font-bold">
+            Welcome back, {user?.name}
+            </h1>
+            <p className="text-2xl font-semibold">{user?.email}</p>
+
         </main>
     );
 }

@@ -1,18 +1,33 @@
-import { getUserSession } from "@/lib/session";
+"use client";
 
-export default async function Signup() {
-    const user = await getUserSession();
+import { signIn, signOut, useSession } from "next-auth/react";
+
+import React from "react";
+
+export default function Signup() {
+  const { data: session } = useSession();
     return (
       <>
-        {/*
-          This example requires updating your template:
-  
-          ```
-          <html class="h-full bg-white">
-          <body class="h-full">
-          ```
-        */}
-        <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
+      {session ? (
+        <>
+          <img
+            src={session.user?.image as string}
+            className="rounded-full h-20 w-20"
+          ></img>
+          <h1 className="text-3xl text-green-500 font-bold">
+            Welcome back, {session.user?.name}
+          </h1>
+          <p className="text-2xl font-semibold">{session.user?.email}</p>
+          <button
+            onClick={() => signOut()}
+            className="border border-black rounded-lg bg-red-400 px-5 py-1"
+          >
+            Sign Out
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             <img
               alt="Your Company"
@@ -72,13 +87,16 @@ export default async function Signup() {
                 or
               </div>
               <div>
-                <a href="/api/v1/auth/signin/google" className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Sign in with google</a>
+                <button onClick={()=>signIn("google",{ callbackUrl: "/" })} className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Sign in with google</button>
               </div>
             </form>
   
           </div>
         </div>
-      </>
+        </>
+      )}
+    </>
+      
     )
   }
   
