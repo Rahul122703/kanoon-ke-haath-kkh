@@ -3,6 +3,9 @@ import Image from "next/image";
 
 import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
+import AboutSection from "../components/About/about";
+import Testimonial from "@/components/testimonial/testimonial";
+import Footer from "@/components/footer/footer";
 
 import "./globals.css";
 
@@ -38,6 +41,9 @@ export default function Home() {
     <body className="  ">
       <Navbar />
       <Hero />
+      <AboutSection/>
+      <Testimonial/>
+      <Footer/>
     </body>
   );
 }
