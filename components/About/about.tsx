@@ -1,6 +1,18 @@
-export default function AboutSection() {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-600 to-emerald-400 p-8">
+import React from 'react';
+
+const AboutSection = () => {
+  return (
+    <div 
+      className="font-montserrat bg-gradient-to-br from-emerald-600 to-emerald-400 rounded-tl-[21px]"
+      style={{
+        width: '1432px',
+        height: '793px',
+        position: 'absolute',
+        top: '4941px',
+        left: '49px',
+      }}
+    >
+      <div className="p-8">
         <h1 className="text-white text-5xl font-light mb-16">About Us</h1>
         
         <div className="flex flex-col lg:flex-row gap-8 max-w-6xl items-center">
@@ -32,7 +44,10 @@ export default function AboutSection() {
         </div>
         
         {/* Decorative circle */}
-        <div className="fixed bottom-0 right-0 w-64 h-64 bg-coral-400 rounded-tl-full -z-10" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-coral-400 rounded-tl-full -z-10" />
       </div>
-    )
-  }
+    </div>
+  );
+};
+
+export default AboutSection;
