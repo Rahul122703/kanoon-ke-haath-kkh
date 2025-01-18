@@ -1,4 +1,4 @@
-export const users: { 
+export type UserType = { 
     name: string; 
     background:'PROFESSIONAL' | 'STUDENT' | 'OTHERS';
     organization?: string;
@@ -6,7 +6,8 @@ export const users: {
     email: string;
     password: string;
     state: string
-  }[] = [
+  }
+export const users:UserType [] = [
     {
         name: "Imogene",
         background: "PROFESSIONAL",
