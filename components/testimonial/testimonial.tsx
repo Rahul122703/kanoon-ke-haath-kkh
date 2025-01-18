@@ -1,6 +1,7 @@
-import Image from 'next/image'
+import React from 'react';
+import Image from 'next/image';
 
-export default function TestimonialCard() {
+const TestimonialCard = () => {
   return (
     <div className="relative" style={{ width: '1149px', height: '606px', top: '5911px', left: '196px' }}>
       {/* Main outer rectangle with light blue background */}
@@ -14,8 +15,8 @@ export default function TestimonialCard() {
           style={{
             width: '561px',
             height: '306px',
-            top: '35px', // 5946px - 5911px = 35px (relative positioning)
-            left: '39px', // 235px - 196px = 39px (relative positioning)
+            top: '35px',
+            left: '39px',
           }}
         >
           <Image
@@ -27,46 +28,55 @@ export default function TestimonialCard() {
           />
         </div>
 
-        {/* Rectangle 52 - Quote mark section */}
+        {/* Rectangle 52 - Curved quote mark section */}
         <div 
-          className="absolute rounded-bl-[20px]"
+          className="absolute"
           style={{ 
             width: '483px',
             height: '306px',
-            top: '35px', // 5946px - 5911px = 35px (relative positioning)
-            left: '627px', // 823px - 196px = 627px (relative positioning)
-            backgroundColor: '#4285F4'
+            top: '35px',
+            left: '627px',
+            backgroundColor: '#4285F4',
+            borderRadius: '20px 20px 20px 20px' // Increased curve on bottom-right
           }}
         >
-          <span className="absolute text-white text-[120px] font-serif leading-none top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 mt-[-20px]">
-            "
-          </span>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Image
+              src="/double-quote.svg"
+              alt="Double quote"
+              width={120}
+              height={120}
+              className="opacity-80"
+            />
+          </div>
         </div>
 
         {/* Rectangle 50 - Quote text section */}
         <div 
-          className="absolute rounded-b-[20px]"
+          className="absolute rounded-l-[20px] overflow-hidden"
           style={{ 
             width: '1071px',
             height: '202px',
-            top: '369px', // 6280px - 5911px = 369px (relative positioning)
-            left: '39px', // 235px - 196px = 39px (relative positioning)
+            top: '369px',
+            left: '39px',
             backgroundColor: '#1967D2'
+            
           }}
         >
           <blockquote className="text-white h-full flex flex-col justify-center px-10">
-          <p className="text-2xl font-light text-center leading-relaxed mb-6">
-                We are fortunate to have linguistic diversity in the country.
-                Our linguistic diversity is our strength as our languages
-                symbolize our cultural unity.
-              </p>
-              <footer className="text-xl text-center">
-                - <strong>Former Vice President Venkaiah Naidu</strong>
-              </footer>
+            <p className="text-2xl font-light text-center leading-relaxed mb-6">
+              We are fortunate to have linguistic diversity in the country.
+              Our linguistic diversity is our strength as our languages
+              symbolize our cultural unity.
+            </p>
+            <footer className="text-xl text-center">
+              - <strong>Former Vice President Venkaiah Naidu</strong>
+            </footer>
           </blockquote>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
+export default TestimonialCard;

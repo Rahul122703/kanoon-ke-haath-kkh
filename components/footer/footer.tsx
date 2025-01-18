@@ -58,7 +58,7 @@ export default function Footer() {
           <h3 className="text-lg font-semibold">Contact Us</h3>
         </div>
 
-        <div style={{ position: 'absolute', width: '268px', height: '66px', top: '103px', left: '1220px' }}>
+        <div style={{ position: 'absolute', width: '292px', height: '66px', top: '103px', left: '1187px' }}>
           <div className="space-y-2">
             <p className="flex items-center gap-2">
               <span className="font-medium">📞</span>

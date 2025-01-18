@@ -1,53 +1,138 @@
-import React from 'react';
+import Image from 'next/image'
 
-const AboutSection = () => {
+export default function AboutSection() {
   return (
     <div 
-      className="font-montserrat bg-gradient-to-br from-emerald-600 to-emerald-400 rounded-tl-[21px]"
-      style={{
+      className="relative overflow-hidden"
+      style={{ 
         width: '1432px',
         height: '793px',
-        position: 'absolute',
         top: '4941px',
         left: '49px',
+        borderRadius: '21px 21px 21px 21px',
+        background: 'linear-gradient(108.18deg, #117A41 13.41%, #6CCC7F 96.04%)'
       }}
     >
-      <div className="p-8">
-        <h1 className="text-white text-5xl font-light mb-16">About Us</h1>
-        
-        <div className="flex flex-col lg:flex-row gap-8 max-w-6xl items-center">
-          <div className="w-full lg:w-1/2">
-            <img 
-              src="com.svg" 
-              alt="Students discussing in a classroom setting"
-              className="rounded-3xl w-full h-auto shadow-lg"
-            />
-          </div>
-          
-          <div className="w-full lg:w-1/2 text-white">
-            <h2 className="text-3xl font-bold mb-6 tracking-wide">
-              KANOON KE HAATH
-            </h2>
-            
-            <p className="text-lg leading-relaxed mb-8">
-              We provide legal knowledge in over 11+ languages. We simplify articles, legal
-              acts, judgments, and case studies to help you understand the law. We aim to
-              break language barriers and make legal information easy to understand for
-              everyone. Whether you're a student, professional, or a curious learner, we offer
-              comprehensive legal resources.
-            </p>
-            
-            <button className="bg-emerald-800 hover:bg-emerald-900 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200">
-              LEARN MORE
-            </button>
-          </div>
-        </div>
-        
-        {/* Decorative circle */}
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-coral-400 rounded-tl-full -z-10" />
+      {/* About Us Heading */}
+      <h1 
+        className="absolute text-white font-light"
+        style={{
+          width: '367px',
+          height: '54px',
+          top: '64px',
+          left: '64px',
+          fontSize: '45px',
+          lineHeight: '54px'
+        }}
+      >
+        About Us
+      </h1>
+      
+      {/* Image Container */}
+      <div 
+        className="absolute rounded-[20px] overflow-hidden"
+        style={{
+          width: '446px',
+          height: '446px',
+          top: '130px',
+          left: '266px',
+        }}
+      >
+        <Image
+          src="/com.svg"
+          alt="Students discussing in an educational setting"
+          width={446}
+          height={446}
+          className="object-cover"
+          priority
+        />
       </div>
-    </div>
-  );
-};
+      
+      {/* Content Section */}
+      <div 
+        className="absolute"
+        style={{
+          width: '453px',
+          top: '130px',
+          left: '759px',
+        }}
+      >
+        <h2 
+          className="text-white font-semibold tracking-wide uppercase"
+          style={{
+            width: '387px',
+            height: '48px',
+            fontSize: '32px',
+            lineHeight: '48px'
+          }}
+        >
+          Kanoon Ke Haath
+        </h2>
+        
+        <p 
+          className="text-white/90"
+          style={{
+            width: '453px',
+            marginTop: '16px',
+            fontSize: '18px',
+            lineHeight: '27px'
+          }}
+        >
+          We provide legal knowledge in over 11+ languages. We simplify articles, legal 
+          acts, judgments, and case studies to help you understand the law. We aim to 
+          break language barriers and make legal information easy to understand for 
+          everyone. Whether you're a student, professional, or a curious learner, we offer 
+          comprehensive legal resources.
+        </p>
+        
+        <button 
+          className="absolute text-white font-medium hover:opacity-90 transition-opacity uppercase"
+          style={{
+            width: '273px',
+            height: '73px',
+            left: '0px',
+            top: '382px',
+            backgroundColor: '#056F39',
+            borderRadius: '47px',
+            fontSize: '18px'
+          }}
+        >
+          Learn More
+        </button>
+      </div>
 
-export default AboutSection;
+      {/* Decorative Shape (SVG) */}
+      <div 
+        className="absolute"
+        style={{ 
+          width: '967px',
+          height: '269px',
+          top: '576px',
+          left: '884px',
+        }} 
+      >
+        <Image
+          src="/fo.svg"
+          alt="Decorative shape"
+          width={967}
+          height={269}
+          priority
+        />
+      </div>
+
+      {/* Horizontal Line */}
+      <div 
+        className="absolute"
+        style={{ 
+          width: '1314px',
+          height: '0px',
+          top: '845px',
+          left: '59px',
+          border: '1px solid rgba(0, 0, 0, 0.25)',
+          transform: 'rotate(-0deg)'
+        }} 
+      />
+    </div>
+  )
+}
+
