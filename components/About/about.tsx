@@ -3,7 +3,7 @@ import Image from 'next/image'
 export default function AboutSection() {
   return (
     <div 
-      className="relative overflow-hidden"
+      className="relative overflow-hidden font-montserrat" // Applied the font to the whole component
       style={{ 
         width: '1432px',
         height: '793px',
@@ -135,4 +135,3 @@ export default function AboutSection() {
     </div>
   )
 }
-

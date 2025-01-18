@@ -3,14 +3,17 @@ import Image from 'next/image';
 
 const TestimonialCard = () => {
   return (
-    <div className="relative" style={{ width: '1149px', height: '606px', top: '5911px', left: '196px' }}>
+    <div
+      className="relative font-montserrat"
+      style={{ width: '1149px', height: '606px', top: '5911px', left: '196px' }}
+    >
       {/* Main outer rectangle with light blue background */}
-      <div 
-        className="absolute inset-0 rounded-[20px]" 
+      <div
+        className="absolute inset-0 rounded-[20px]"
         style={{ backgroundColor: '#DBE8FC' }}
       >
         {/* Image section */}
-        <div 
+        <div
           className="absolute rounded-l-[20px] overflow-hidden"
           style={{
             width: '561px',
@@ -29,15 +32,15 @@ const TestimonialCard = () => {
         </div>
 
         {/* Rectangle 52 - Curved quote mark section */}
-        <div 
+        <div
           className="absolute"
-          style={{ 
+          style={{
             width: '483px',
             height: '306px',
             top: '35px',
             left: '627px',
             backgroundColor: '#4285F4',
-            borderRadius: '20px 20px 20px 20px' // Increased curve on bottom-right
+            borderRadius: '20px',
           }}
         >
           <div className="absolute inset-0 flex items-center justify-center">
@@ -52,15 +55,14 @@ const TestimonialCard = () => {
         </div>
 
         {/* Rectangle 50 - Quote text section */}
-        <div 
+        <div
           className="absolute rounded-l-[20px] overflow-hidden"
-          style={{ 
+          style={{
             width: '1071px',
             height: '202px',
             top: '369px',
             left: '39px',
-            backgroundColor: '#1967D2'
-            
+            backgroundColor: '#1967D2',
           }}
         >
           <blockquote className="text-white h-full flex flex-col justify-center px-10">
