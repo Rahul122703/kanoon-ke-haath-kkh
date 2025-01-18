@@ -56,7 +56,7 @@ const TestimonialCard = () => {
 
         {/* Rectangle 50 - Quote text section */}
         <div
-          className="absolute rounded-l-[20px] overflow-hidden"
+          className="absolute rounded-l-[20px] rounded-r-[20px] overflow-hidden"
           style={{
             width: '1071px',
             height: '202px',
@@ -66,12 +66,12 @@ const TestimonialCard = () => {
           }}
         >
           <blockquote className="text-white h-full flex flex-col justify-center px-10">
-            <p className="text-2xl font-light text-center leading-relaxed mb-6">
+            <p className="text-2xl font-light text-center leading-relaxed mb-6 font-montserrat">
               We are fortunate to have linguistic diversity in the country.
               Our linguistic diversity is our strength as our languages
               symbolize our cultural unity.
             </p>
-            <footer className="text-xl text-center">
+            <footer className="text-xl text-center font-montserrat">
               - <strong>Former Vice President Venkaiah Naidu</strong>
             </footer>
           </blockquote>
