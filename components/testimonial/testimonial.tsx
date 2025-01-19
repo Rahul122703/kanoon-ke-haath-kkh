@@ -1,11 +1,33 @@
-import React from 'react';
+'use client'
+
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 const TestimonialCard = () => {
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const baseWidth = 1149;
+      const currentWidth = window.innerWidth;
+      const newScale = Math.min(1, currentWidth / baseWidth);
+      setScale(newScale);
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <div
-      className="relative font-montserrat"
-      style={{ width: '1149px', height: '606px', top: '5911px', left: '196px' }}
+      className="relative font-montserrat mx-auto"
+      style={{
+        width: '1149px',
+        height: '606px',
+        transform: `scale(${scale})`,
+        transformOrigin: 'top left',
+      }}
     >
       {/* Main outer rectangle with light blue background */}
       <div
@@ -82,3 +104,4 @@ const TestimonialCard = () => {
 };
 
 export default TestimonialCard;
+
