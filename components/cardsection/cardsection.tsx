@@ -18,7 +18,7 @@ const Cardsection = () => {
             <h1 className="text-6xl font-normal capitalize">
               {section.category.replace(/([A-Z])/g, " $1")}
             </h1>
-            {index === 0 ? (
+            {index === -1 ? ( //change -1 to 0 to add search bar to the top or index as per the desired location of the search bar
               <SearchBar />
             ) : (
               <hr className="flex-1 border-t-1 border-gray-300 ml-8 mr-[9rem]" />
