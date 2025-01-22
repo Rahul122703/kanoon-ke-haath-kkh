@@ -13,7 +13,7 @@ const Signup = () => {
     <div
       className={`parent border border-red h-[100vh] w-full flex flex-row justify-center items-center font-montserrat ${montserrat?.className} bg-[#F9FCFF]`}>
       <div className="border border-none m-auto max-w-[95%] h-[80%] rounded-3xl overflow-hidden flex flex-col justify-between bg-[#F9FCFF]">
-        <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-white">
+        <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-transparent">
           <div className="border border-none">
             <Image
               src="/resources/kkh_logo.png"
@@ -29,9 +29,9 @@ const Signup = () => {
             a multilingual legal blog
           </div>
         </div>
-        <div className="border-[0.1rem] border-black flex flex-row justify-between h-[80%] mt-[3rem] bg-white overflow-hidden rounded-3xl">
-          <div className="w-[70%] h-full p-2 pr-0">
-            <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full">
+        <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[80%] mt-[3rem]  overflow-hidden rounded-3xl">
+          <div className="w-[70%] h-full p-2 pr-0 bg-[#F9FCFF]">
+            <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full bg-[#F9FCFF]">
               <div className="border border-none text-white font-bold mt-[1rem] ml-[1rem] text-4xl">
                 CREATE AN <br />
                 ACCOUNT
@@ -100,7 +100,7 @@ const Signup = () => {
                 width={70}
                 height={103}
               />
-              <div className="border border-none">
+              <div className="border border-none text-sm">
                 Already have an account
                 <span className="text-blue-500 underline ml-1">Login here</span>
               </div>
