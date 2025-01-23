@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Montserrat } from "@next/font/google";
 const montserrat = Montserrat({
@@ -102,7 +103,9 @@ const Signup = () => {
               />
               <div className="border border-none text-sm">
                 Already have an account
-                <span className="text-blue-500 underline ml-1">Login here</span>
+                <span className="text-blue-500 underline ml-1">
+                  <Link href="/signin">Login here</Link>
+                </span>
               </div>
             </form>
           </div>
