@@ -4,12 +4,17 @@
 //Importing components
 import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
+
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
 import Commentcarousel from "@/components/commentcarousel/commentcarousel";
 import Cardsection from "@/components/cardsection/cardsection";
 import ProductList from "@/components/products/products";
 import { AppProvider } from "@/components/context";
+
+import AboutSection from "../components/About/about";
+import Testimonial from "@/components/testimonial/testimonial";
+import Footer from "@/components/footer/footer";
 
 import "./globals.css";
 
@@ -51,6 +56,9 @@ export default function Home() {
         <Commentcarousel />
         <Cardsection />
         <ProductList />
+        <AboutSection />
+        <Testimonial />
+        <Footer />
       </AppProvider>
     </>
   );
