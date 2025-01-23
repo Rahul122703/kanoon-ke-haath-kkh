@@ -53,22 +53,22 @@ const Signup = () => {
               <input
                 type="text"
                 placeholder="User Name"
-                className="capitalize w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
               <input
                 type="password"
                 placeholder="Password"
-                className="capitalize w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
               <input
                 type="password"
                 placeholder="Confirm Password"
-                className="capitalize w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
               <input
                 type="email"
                 placeholder="Email Address"
-                className="capitalize w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
               <input
                 type="tel"
