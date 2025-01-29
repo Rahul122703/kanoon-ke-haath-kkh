@@ -47,6 +47,10 @@ const authOption: NextAuthOptions={
                     if (!user) {
                         throw new Error("User not found");
                     }
+          
+                    if (!user.verified) {
+                        throw new Error("User not verified");
+                    }
             
                     const passwordMatch = await bcrypt.compare(password, user.password as string );
                     if (!passwordMatch) {

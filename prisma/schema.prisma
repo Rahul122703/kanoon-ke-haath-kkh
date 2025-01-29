@@ -17,12 +17,23 @@ model User {
   organization String?
   mobile       String?
   state        String?
+  verified     Boolean    @default(false) 
   created_at   DateTime   @default(now())
   acts         Acts[]
   articles     Articles[]
   blogs        Blogs[]
   Case         Case[]
   cases        Cases[]
+}
+
+model Otp {
+  id          Int      @id @default(autoincrement())
+  email       String
+  otp         String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([email])
 }
 
 model Blogs {
