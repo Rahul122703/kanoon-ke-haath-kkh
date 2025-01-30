@@ -25,7 +25,7 @@ export async function POST(request) {
     }
 
     // Check if the user is verified
-    if (!user.verified) {
+    if (!user.is_email_verified) {
       // Generate a new OTP or verification token
       const otp = generateOTP(); // Implement this function to generate an OTP
 
@@ -34,7 +34,7 @@ export async function POST(request) {
         where: { id: user.id },
         data: {
           otp,
-          otpExpiresAt: new Date(Date.now() + 10 * 60 * 1000), // OTP expires in 10 minutes
+          expires_at: new Date(Date.now() + 10 * 60 * 1000), // OTP expires in 10 minutes
         },
       });
 

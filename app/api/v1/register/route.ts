@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       data: {
         email,
         otp: hashedOtp,
-        expiresAt: otpExpiresAt,
+        expires_at: otpExpiresAt,
       },
     });
 
@@ -66,7 +66,8 @@ export async function POST(request: Request) {
         email,
         password: await bcrypt.hash(password, 10),
         mobile,
-        verified: false,
+        is_email_verified: false,
+        is_mobile_verified: false
       },
     });
 

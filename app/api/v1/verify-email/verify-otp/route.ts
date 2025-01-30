@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     // Fetch the latest OTP record for the email
     const otpRecord = await prisma.otp.findFirst({
       where: { email },
-      orderBy: { createdAt: 'desc' }, // Use the latest OTP
+      orderBy: { created_at: 'desc' }, // Use the latest OTP
     });
 
     if (!otpRecord) {
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     // OTP is valid - Update user's verified status
     await prisma.user.update({
       where: { email },
-      data: { verified: true },
+      data: { is_email_verified: true },
     });
 
     // Optionally, delete the OTP record to prevent reuse
