@@ -4,12 +4,12 @@ import React, { useState } from "react";
 import sublinks from "./data";
 import Image from "next/image";
 
-// import { Montserrat } from "@next/font/google";
+import { Montserrat } from "@next/font/google";
 
-// const montserrat = Montserrat({
-//   subsets: ["latin"],
-//   weight: ["400", "700"],
-// });
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 import { useGlobalContext } from "../context";
 
@@ -28,7 +28,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat  ${montserrat.className}`}>
+      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat  ${montserrat.className} mb-[5.5rem] `}>
       <div className="max-w-[96vw]  lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
         <div className="border border-none">
           <Image

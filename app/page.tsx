@@ -56,9 +56,6 @@ export default function Home() {
         <Commentcarousel />
         <Cardsection />
         <ProductList />
-        <AboutSection />
-        <Testimonial />
-        <Footer />
       </AppProvider>
     </>
   );
