@@ -109,6 +109,6 @@
       }
     ]
   },
-  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx", "tailwind.config.js", "components/hero/carousel/imageData.tsx", "components/hero/hero.jsx", "components/navbar/navbar.jsx", "app/blog/blogHero.js"],
+  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx", "tailwind.config.js", "components/hero/carousel/imageData.tsx", "components/hero/hero.jsx", "components/navbar/navbar.jsx", "app/blog/blogHero.js", "app/blog/blogInfoCard.jsx"],
   "exclude": ["node_modules"]
 }

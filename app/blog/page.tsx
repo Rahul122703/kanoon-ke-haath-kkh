@@ -14,9 +14,8 @@ const montserrat = Montserrat({
 const Blogs = () => {
   return (
     <AppProvider>
-      <div className={`border border-black  ${montserrat.className}`}>
+      <div className={` ${montserrat.className}`}>
         <Navbar />
-
         <BlogHero />
       </div>
     </AppProvider>
