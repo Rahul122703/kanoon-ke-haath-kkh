@@ -12,9 +12,9 @@ import Cardsection from "@/components/cardsection/cardsection";
 import ProductList from "@/components/products/products";
 import { AppProvider } from "@/components/context";
 
-import AboutSection from "../components/About/about";
-import Testimonial from "@/components/testimonial/testimonial";
-import Footer from "@/components/footer/footer";
+// import AboutSection from "../components/About/about";
+// import Testimonial from "@/components/testimonial/testimonial";
+// import Footer from "@/components/footer/footer";
 
 import "./globals.css";
 

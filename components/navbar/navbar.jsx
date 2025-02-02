@@ -16,10 +16,14 @@ import { useGlobalContext } from "../context";
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const { isDropdownOpen, setIsDropdownOpen, montserrat } = useGlobalContext();
+  const { isDropdownOpen, setIsDropdownOpen } = useGlobalContext();
 
-  const handleDropdownToggle = (page: string | null) => {
+  const handleDropdownToggle = (page) => {
     setIsDropdownOpen((prev) => (prev === page ? null : page));
+  };
+
+  const handleDropdownClose = () => {
+    setIsDropdownOpen(null);
   };
 
   const toggleMobileMenu = () => {
@@ -28,8 +32,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat  ${montserrat.className} mb-[5.5rem] `}>
-      <div className="max-w-[96vw]  lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
+      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat ${montserrat.className} mb-[5.5rem]`}>
+      <div className="max-w-[96vw] lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
         <div className="border border-none">
           <Image
             src="/resources/kkh_logo.png"
@@ -39,10 +43,13 @@ const Navbar = () => {
           />
         </div>
 
-        <div className="flex justify-center align-center items-center lg:justify-between  border border-none">
-          <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9 ">
+        <div className="flex justify-center align-center items-center lg:justify-between border border-none">
+          <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9">
             {sublinks.map((item) => (
-              <li key={item.page} className="relative">
+              <li
+                key={item.page}
+                className="relative"
+                onMouseLeave={handleDropdownClose}>
                 <a
                   href="#"
                   onMouseOver={() => handleDropdownToggle(item.page)}
