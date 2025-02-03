@@ -19,6 +19,7 @@ const blogData = {
   reviewer: "prof. Rahul Sharma",
   lastEdited: "January 30, 2025",
   readingTime: "12 min read",
+  image: "/resources/bloghero/firstimage.jpg",
 };
 
 const languages = [
@@ -110,6 +111,7 @@ const commentsData = [
       "Blog ka content bahut interesting tha! Mujhe is topic par aur bhi blogs padne ka man ho raha hai.",
   },
 ];
+
 const cardData = [
   {
     category: "related blogs",

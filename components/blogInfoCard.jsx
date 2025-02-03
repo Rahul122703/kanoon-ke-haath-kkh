@@ -9,6 +9,7 @@ const BlogCard = ({
   reviewer,
   lastEdited,
   readingTime,
+  image,
 }) => {
   return (
     <div className="w-[95%] mx-auto p-6 flex flex-col justify-center items-center border border-none">
@@ -48,11 +49,7 @@ const BlogCard = ({
 
         {/* Image */}
         <div className="overflow-hidden rounded-xl shadow-[0px_4px_15px_rgba(0,0,0,0.3)] border border-none">
-          <img
-            src="/resources/bloghero/firstimage.jpg"
-            alt="Blog"
-            className="w-full"
-          />
+          <img src={image} alt="Blog" className="w-full" />
         </div>
       </div>
     </div>
