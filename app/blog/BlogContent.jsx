@@ -62,7 +62,7 @@ export default function BlogPage({ chapters }) {
             </h2>
             {/* CHAPTER CONTENT */}
             <div
-              className="text-gray-700 space-y-4"
+              className="text-gray-700 space-y-4 text-justify "
               dangerouslySetInnerHTML={{ __html: chapter.content }}
             />
           </section>
