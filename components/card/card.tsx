@@ -9,6 +9,7 @@ type CardProps = {
   description: string;
   price?: string;
   buttonText?: string;
+  width?: number;
 };
 
 const Card: React.FC<CardProps> = ({
@@ -17,10 +18,11 @@ const Card: React.FC<CardProps> = ({
   description,
   price,
   buttonText,
+  width = 300,
 }) => {
   return (
     <div
-      className={`w-[300px] p-4 border rounded-lg shadow-sm bg-white font-montserrat transform transition-transform duration-300 hover:scale-105 hover:shadow-sm cursor-pointer`}>
+      className={`w-[${width}px] p-4 border rounded-lg shadow-sm bg-white font-montserrat transform transition-transform duration-300 hover:scale-105 hover:shadow-sm cursor-pointer`}>
       <div className="h-60 w-full bg-red-600 mb-4 rounded-lg overflow-hidden"></div>
 
       <h2 className="text-2xl font-normal">{title}</h2>

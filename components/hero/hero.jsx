@@ -62,14 +62,26 @@ function Hero() {
           ref={carouselElement}>
           <Carousel autoSlide={true}>
             {imageData.map((s, index) => (
+              // <div
+              //   key={index}
+              //   className="w-full h-full flex-shrink-0 flex items-center justify-center">
+              //   <img
+              //     src={s}
+              //     className="object-cover h-[38rem] w-full rounded-3xl"
+              //     alt={`carousel-slide-${index}`}
+              //   />
+              // </div>
               <div
                 key={index}
-                className="w-full h-full flex-shrink-0 flex items-center justify-center">
-                <img
-                  src={s}
-                  className="object-cover h-[38rem] w-full rounded-3xl"
-                  alt={`carousel-slide-${index}`}
-                />
+                className="w-full h-full phone-height-carousel flex-shrink-0 flex items-center justify-center z-1">
+                <video
+                  className="object-cover h-[38rem] w-full rounded-3xl z-1"
+                  autoPlay
+                  muted
+                  loop>
+                  <source src={s} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             ))}
           </Carousel>

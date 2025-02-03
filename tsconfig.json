@@ -119,8 +119,8 @@
     "components/hero/hero.jsx",
     "components/navbar/navbar.jsx",
     "app/blog/blogHero.js",
-    "app/blog/blogInfoCard.jsx",
+    "components/blogInfoCard.jsx",
     "app/blog/page.jsx"
-  ],
+, "components/cardsection/cardsection.jsx"  ],
   "exclude": ["node_modules"]
 }

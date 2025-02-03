@@ -45,6 +45,8 @@ import "./globals.css";
 //   );
 // }
 
+import blogData from "../components/cardsection/cardData";
+
 export default function Home() {
   return (
     <>
@@ -54,7 +56,7 @@ export default function Home() {
         <LanguageSlider />
         <LanguageButtons active={1} />
         <Commentcarousel />
-        <Cardsection />
+        <Cardsection cardData={blogData} />
         <ProductList />
       </AppProvider>
     </>
