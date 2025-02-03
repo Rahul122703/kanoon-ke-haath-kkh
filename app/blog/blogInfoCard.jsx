@@ -20,7 +20,7 @@ const BlogCard = ({
       )}
 
       {/* Title */}
-      <h1 className="mt-4 text-5xl font-bold text-center capitalize border border-none">
+      <h1 className="mt-4 text-5xl font-bold text-center capitalize border border-none leading-tight w-full max-w-[1247px] m-auto">
         {title}
       </h1>
 

@@ -12,27 +12,7 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
-const blogData = {
-  mostviewed: true,
-  title: "how to use messaging services for communication effectively",
-  author: "Dr. Rahul Sharma",
-  designation: "Research Scholar",
-  date: "jan 2, 2025",
-  reviewer: "prof. Rahul Sharma",
-  lastEdited: "January 30, 2025",
-  readingTime: "12 min read",
-};
-
-const languages = [
-  "english",
-  "hindi",
-  "telugu",
-  "marathi",
-  "english",
-  "english",
-];
-
-const BlogHero = () => {
+const BlogHero = ({ blogData, languages }) => {
   return (
     <div
       className={`border border-none font-montserrat w-full flex flex-col items-center   mt-[5.5rem] transform translate-x-1/50 ${montserrat.className}`}>
@@ -43,7 +23,7 @@ const BlogHero = () => {
         <hr className="flex-1 border-t-1 border-gray-300 w-full mt-2" />
       </div>
       <Blogcard {...blogData} />
-      <RequiredLanguages languages={languages} />
+      {languages.length && <RequiredLanguages languages={languages} />}
     </div>
   );
 };
