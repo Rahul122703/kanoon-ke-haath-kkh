@@ -6,7 +6,8 @@ import Hero from "@/components/hero/hero";
 import AboutSection from "../components/About/about";
 import Testimonial from "@/components/testimonial/testimonial";
 import Footer from "@/components/footer/footer";
-
+import Sub from "@/components/sub/sub";
+import Pricing from "@/components/pricing/pricing";
 import "./globals.css";
 
 // import CarouselDefault from "../components/hero/carousel/carousel";
@@ -43,6 +44,8 @@ export default function Home() {
       <Hero />
       <AboutSection/>
       <Testimonial/>
+      <Pricing/>
+      <Sub/>
       <Footer/>
     </body>
   );

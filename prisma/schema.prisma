@@ -8,22 +8,36 @@ datasource db {
 }
 
 model User {
-  user_id      Int        @id @default(autoincrement())
+  user_id      Int        @id @default(autoincrement()) // Primary key
   name         String
   email        String     @unique
   password     String?
   avatar       String?
   background   Background?
   organization String?
+<<<<<<< Updated upstream
   mobile       String?
   state        String?
+=======
+  mobile       String
+  email        String?     @unique
+  password     String
+  state        String
+>>>>>>> Stashed changes
   created_at   DateTime   @default(now())
+  
   acts         Acts[]
   articles     Articles[]
   blogs        Blogs[]
   Case         Case[]
   cases        Cases[]
+  username     String?
+  emailVerified DateTime? @map("email_verified")
+  image        String?
+  accounts     Account[]
+  sessions     Session[]
 }
+
 
 model Blogs {
   blog_id      Int      @id @default(autoincrement())
@@ -76,10 +90,11 @@ model Articles {
   reading_time    Int
   reviewer        String
   user_id         Int
-  user            User     @relation(fields: [user_id], references: [user_id])
+  user            User     @relation(fields: [user_id], references: [user_id]) // Fixed reference
 
   @@index([user_id], map: "Articles_user_id_fkey")
 }
+
 
 model Admin {
   admin_id Int    @id @default(autoincrement())
@@ -106,3 +121,4 @@ enum Background {
   STUDENT
   OTHERS
 }
+
