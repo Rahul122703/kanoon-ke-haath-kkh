@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Under Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            padding: 1rem;
+            text-transform: uppercase;
+        }
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 96vw;
+            margin: 0 auto;
+        }
+        .nav-links {
+            display: none;
+        }
+        .mobile-menu-button {
+            display: block;
+            font-size: 1.5rem;
+        }
+        .mobile-menu {
+            display: none;
+            background-color: white;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            margin-top: 80px; /* Adjust based on your navbar height */
+        }
+        .main-content img {
+            max-width: 100%;
+            height: auto;
+        }
+        .main-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 34.87px;
+            letter-spacing: -0.05em;
+            text-align: center;
+            text-decoration: underline;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+            margin-top: 2rem;
+        }
+        .footer {
+            background-color: #EBF3FF;
+            padding: 3rem 1rem;
+            border-top: 1px solid #E5E7EB;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 2rem;
+        }
+        .footer-bar {
+            background: linear-gradient(to right, #6096EC, #1722A3);
+            color: white;
+            padding: 1rem;
+            text-align: right;
+        }
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+            .mobile-menu-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <img src="/resources/kkh_logo.png" alt="KKH_LOGO" width="50" height="73">
+            <ul class="nav-links">
+                <!-- Add your navigation items here -->
+            </ul>
+            <img src="/resources/random_person.png" alt="Profile" width="50" height="73" style="border-radius: 50%;">
+            <button class="mobile-menu-button">☰</button>
+        </div>
+        <div class="mobile-menu">
+            <!-- Add your mobile menu items here -->
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <img src="/public/pnf.png" alt="Page Not Found">
+        <p>Page Under Development</p>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2>KANOON KE HAATH</h2>
+                <p>Bridging laws across languages</p>
+                <img src="/social-icons.svg" alt="Social Media Icons" width="237" height="37">
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Case Commentaries</a></li>
+                    <li><a href="#">Acts</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Articles</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📞 <a href="tel:+917078214478">+917078214478</a></p>
+                <p>✉️ <a href="mailto:lawblogs@kanoonkehaath.in">lawblogs@kanoonkehaath.in</a></p>
+            </div>
+        </div>
+    </footer>
+    <div class="footer-bar">
+        <p>© 2024. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.querySelector('.mobile-menu-button').addEventListener('click', function() {
+            document.querySelector('.mobile-menu').style.display = 
+                document.querySelector('.mobile-menu').style.display === 'block' ? 'none' : 'block';
+        });
+    </script>
+</body>
+</html>
