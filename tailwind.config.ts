@@ -15,6 +15,15 @@ export default {
       fontFamily: {
         montserrat: ["Montserrat"],
       },
+      animation: {
+        "bg-scroll": "bgScroll 10s linear infinite",
+      },
+      keyframes: {
+        bgScroll: {
+          "0%": { backgroundPosition: "100%" },
+          "100%": { backgroundPosition: "0%" },
+        },
+      },
     },
     screens: {
       xs: "480px", // Custom breakpoint for extra small screens

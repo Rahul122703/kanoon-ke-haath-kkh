@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "@/components/navbar/navbar";
+import Navbar from "@/components/navbar/navbar"; // Corrected path
 import Footer from "@/components/footer/footer";
-import { AppProvider } from "@/components/navbar/context";
+import { AppProvider } from "@/components/context"; // Corrected path
 
 const AuthErrorPage = () => {
   return (

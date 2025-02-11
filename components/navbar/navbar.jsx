@@ -11,13 +11,19 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
+import { useGlobalContext } from "../context";
+
 const Navbar = () => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleDropdownToggle = (page: string) => {
-    console.log("hovered");
+  const { isDropdownOpen, setIsDropdownOpen } = useGlobalContext();
+
+  const handleDropdownToggle = (page) => {
     setIsDropdownOpen((prev) => (prev === page ? null : page));
+  };
+
+  const handleDropdownClose = () => {
+    setIsDropdownOpen(null);
   };
 
   const toggleMobileMenu = () => {
@@ -26,8 +32,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat  ${montserrat.className}`}>
-      <div className="max-w-[96vw]  lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
+      className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat ${montserrat.className} mb-[5.5rem]`}>
+      <div className="max-w-[96vw] lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
         <div className="border border-none">
           <Image
             src="/resources/kkh_logo.png"
@@ -37,10 +43,13 @@ const Navbar = () => {
           />
         </div>
 
-        <div className="flex justify-center align-center items-center lg:justify-between  border border-none">
+        <div className="flex justify-center align-center items-center lg:justify-between border border-none">
           <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9">
             {sublinks.map((item) => (
-              <li key={item.page} className="relative">
+              <li
+                key={item.page}
+                className="relative"
+                onMouseLeave={handleDropdownClose}>
                 <a
                   href="#"
                   onMouseOver={() => handleDropdownToggle(item.page)}
@@ -52,7 +61,7 @@ const Navbar = () => {
                 </a>
                 {item.links.length > 0 && (
                   <div
-                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-auto transition-all duration-[0.5s] 1234 overflow-hidden font-montserrat ${
+                    className={`absolute left-0 bg-white shadow-md rounded py-2 w-auto transition-all duration-[0.5s] 1234 overflow-auto font-montserrat ${
                       isDropdownOpen === item.page
                         ? "max-h-[500px] opacity-100 visible"
                         : "max-h-0 opacity-0 invisible"

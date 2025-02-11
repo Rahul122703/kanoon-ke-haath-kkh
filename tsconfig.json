@@ -111,6 +111,18 @@
     
    
   },
-  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx", "tailwind.config.js", "components/hero/carousel/imageData.tsx", "components/hero/hero.jsx"],
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "tailwind.config.js",
+    "components/hero/carousel/imageData.tsx",
+    "components/hero/hero.jsx",
+    "components/navbar/navbar.jsx",
+    "app/blog/blogHero.js",
+    "components/blogInfoCard.jsx",
+    "app/blog/page.jsx"
+, "components/cardsection/cardsection.jsx"  ],
   "exclude": ["node_modules"]
 }
