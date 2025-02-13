@@ -8,6 +8,7 @@ export default function BlogPage({ chapters }) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
+  const navbarHeight = 80; 
 
   useEffect(() => {
     chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
@@ -49,7 +50,11 @@ export default function BlogPage({ chapters }) {
   }, []);
 
   const scrollToChapter = (index) => {
-    chapterRefs.current[index]?.scrollIntoView({ behavior: "smooth" });
+    const element = chapterRefs.current[index];
+    if (element) {
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: elementPosition - navbarHeight, behavior: "smooth" });
+    }
   };
 
   return (
@@ -85,9 +90,7 @@ export default function BlogPage({ chapters }) {
                   <li
                     key={chapter.chapter}
                     className={`p-2 cursor-pointer transition-all ${
-                      activeChapter === chapter.chapter
-                        ? "font-bold"
-                        : "font-normal"
+                      activeChapter === chapter.chapter ? "font-bold" : "font-normal"
                     }`}
                     onClick={() => scrollToChapter(index)}>
                     Chapter {chapter.chapter}
