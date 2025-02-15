@@ -54,7 +54,7 @@ export default function Home() {
         <Navbar />
         <Hero />
         <LanguageSlider />
-        <LanguageButtons active={1} />
+        <LanguageButtons />
         <Commentcarousel />
         <Cardsection cardData={blogData} />
         <ProductList />
