@@ -12,6 +12,27 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      fontFamily: {
+        montserrat: ["Montserrat"],
+      },
+      animation: {
+        "bg-scroll": "bgScroll 10s linear infinite",
+      },
+      keyframes: {
+        bgScroll: {
+          "0%": { backgroundPosition: "100%" },
+          "100%": { backgroundPosition: "0%" },
+        },
+      },
+    },
+    screens: {
+      xs: "480px", // Custom breakpoint for extra small screens
+      sm: "640px", // Default small breakpoint
+      md: "768px", // Default medium breakpoint
+      lg: "1155px", // Default large breakpoint
+      xl: "1280px", // Default extra large breakpoint
+      "2xl": "1536px", // Default 2xl breakpoint
+      "max-md": { max: "767px" }, // Custom max-width for medium screens
     },
   },
   plugins: [],

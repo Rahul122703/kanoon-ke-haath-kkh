@@ -37,6 +37,7 @@ model Otp {
   @@index([email])
 }
 
+
 model Blogs {
   blog_id      Int      @id @default(autoincrement())
   blog_content String
@@ -88,10 +89,11 @@ model Articles {
   reading_time    Int
   reviewer        String
   user_id         Int
-  user            User     @relation(fields: [user_id], references: [user_id])
+  user            User     @relation(fields: [user_id], references: [user_id]) // Fixed reference
 
   @@index([user_id], map: "Articles_user_id_fkey")
 }
+
 
 model Admin {
   admin_id Int    @id @default(autoincrement())
@@ -118,3 +120,4 @@ enum Background {
   STUDENT
   OTHERS
 }
+

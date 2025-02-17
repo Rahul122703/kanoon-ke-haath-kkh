@@ -1,0 +1,105 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+export default function AboutSection() {
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    function handleResize() {
+      setDimensions({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return (
+    <div
+      className={`flex justify center align relative overflow-hidden w-full min-h-screen py-16 px-4 md:px-8 lg:px-16 ${montserrat.className}`}
+      style={{
+        borderRadius: "21px",
+        background: "linear-gradient(108.18deg, #117A41 13.41%, #6CCC7F 96.04%)",
+      }}
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* About Us Heading */}
+        <h1 className="text-white font-light text-4xl md:text-5xl mb-12">
+          About Us
+        </h1>
+
+        <div className="flex flex-col lg:flex-row gap-8 items-center">
+          {/* Image Container */}
+          <div className="w-full lg:w-1/3 rounded-[20px] overflow-hidden">
+            <Image
+              src="/landingpage/aboutusimage.svg"
+              alt="Students discussing in an educational setting"
+              width={446}
+              height={446}
+              className="w-full h-auto object-cover"
+              priority
+            />
+          </div>
+
+          {/* Content Section */}
+          <div className="w-full lg:w-1/2">
+            <h2 className="text-white font-semibold tracking-wide uppercase text-2xl md:text-3xl mb-4">
+              Kanoon Ke Haath
+            </h2>
+
+            <p className="text-white/90 text-base md:text-lg mb-8">
+              We provide legal knowledge in over 11+ languages. We simplify articles, legal
+              acts, judgments, and case studies to help you understand the law. We aim to
+              break language barriers and make legal information easy to understand for
+              everyone. Whether you're a student, professional, or a curious learner, we offer
+              comprehensive legal resources.
+            </p>
+
+            <button className="text-white font-medium hover:opacity-90 transition-opacity uppercase bg-[#056F39] px-8 py-3 rounded-full text-lg">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        {/* Decorative Shape (SVG) */}
+        <div
+          className="absolute right-0 bottom-0 w-full md:w-2/3 lg:w-1/2"
+          style={{
+            maxWidth: "967px",
+            maxHeight: "269px",
+          }}
+        >
+          <Image
+            src="/landingpage/semicircle.svg"
+            alt="Decorative shape"
+            width={967}
+            height={269}
+            className="w-full h-auto"
+            priority
+          />
+        </div>
+
+        {/* Horizontal Line */}
+        <div
+          className="absolute bottom-0 left-0 w-full"
+          style={{
+            borderTop: "1px solid rgba(0, 0, 0, 0.25)",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
