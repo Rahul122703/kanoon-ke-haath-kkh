@@ -71,7 +71,7 @@ const Navbar = () => {
                         key={index}
                         href={link.url}
                         className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-                        {link.icon}
+                        {link.icon && link.icon}
                         <span className="ml-2">{link.label}</span>
                       </a>
                     ))}
@@ -102,7 +102,7 @@ const Navbar = () => {
         className={`lg:hidden mt-4 transition-all duration-[1s] overflow-hidden ${
           isMobileMenuOpen ? "max-h-[1000px]" : "max-h-0"
         }`}>
-        <ul className="space-y-4 bg-white shadow-md rounded-md p-4">
+        <ul className="space-y-4 bg-white shadow-md rounded-md p-4 border border-gray-200">
           {sublinks.map((item) => (
             <li key={item.page} className="relative">
               <a
@@ -126,7 +126,7 @@ const Navbar = () => {
                       <a
                         href={link.url}
                         className="flex items-center text-gray-700">
-                        {link.icon}
+                        {link.icon && link.icon}
                         <span className="ml-2">{link.label}</span>
                       </a>
                     </li>

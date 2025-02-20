@@ -8,34 +8,33 @@ datasource db {
 }
 
 model User {
-  user_id      Int        @id @default(autoincrement())
-  name         String     @unique
-  email        String     @unique
-  password     String?
-  avatar       String?
-  background   Background?
-  organization String?
-<<<<<<< Updated upstream
-  mobile       String?
-  state        String?
-=======
-  mobile       String
-  email        String?     @unique
-  password     String
-  state        String
->>>>>>> Stashed changes
-  created_at   DateTime   @default(now())
-  
-  acts         Acts[]
-  articles     Articles[]
-  blogs        Blogs[]
-  Case         Case[]
-  cases        Cases[]
-  username     String?
-  emailVerified DateTime? @map("email_verified")
-  image        String?
-  accounts     Account[]
-  sessions     Session[]
+  user_id             Int        @id @default(autoincrement())
+  name                String     @unique
+  email               String     @unique
+  password            String?
+  avatar              String?
+  background          Background?
+  organization        String?
+  mobile              String?
+  state               String?
+  is_email_verified   Boolean    @default(false)
+  is_mobile_verified  Boolean    @default(false) 
+  created_at          DateTime   @default(now())
+  acts                Acts[]
+  articles            Articles[]
+  blogs               Blogs[]
+  Case                Case[]
+  cases               Cases[]
+}
+
+model Otp {
+  id          Int      @id @default(autoincrement())
+  email       String
+  otp         String
+  expires_at   DateTime
+  created_at  DateTime @default(now())
+
+  @@index([email])
 }
 
 
@@ -121,4 +120,3 @@ enum Background {
   STUDENT
   OTHERS
 }
-
