@@ -10,16 +10,21 @@ import "./globals.css";
 
 export default function Home() {
   return (
-    <AppProvider> {/* Wrap everything inside AppProvider */}
-      <div>
+    <>
+      <AppProvider>
         <Navbar />
         <Hero />
+        <LanguageSlider />
+        <LanguageButtons />
+        <Commentcarousel />
+        <Cardsection cardData={blogData} />
+        <ProductList />
         <AboutSection />
         <Testimonial />
         <Pricing />
         <Sub />
         <Footer />
-      </div>
-    </AppProvider>
+      </AppProvider>
+    </>
   );
 }
