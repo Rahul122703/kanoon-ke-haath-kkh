@@ -1,6 +1,5 @@
-"use client";
-
-import React, { useState } from "react";
+"use client"
+import React, { useEffect } from "react";
 import languageData from "./languageData";
 
 import { Montserrat } from "@next/font/google";
@@ -10,12 +9,37 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
-const LanguageButtons = () => {
-  const [active, setActive] = useState(1);
+const LanguageButtons = ({ active }) => {
+  useEffect(() => {
+    const addGoogleTranslateScript = () => {
+      const script = document.createElement("script");
+      script.src =
+        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async = true;
+      document.body.appendChild(script);
+
+      window.googleTranslateElementInit = () => {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "hi,gu,ta,te,ml,mr,bn,kn,pa,ur", // Customize as needed
+            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      };
+    };
+
+    addGoogleTranslateScript();
+  }, []);
 
   return (
     <div
-      className={`flex items-center justify-center border border-none mt-[3rem] font-montserrat ${montserrat.className}`}>
+      className={`flex flex-col items-center justify-center border border-none mt-[3rem] font-montserrat ${montserrat.className}`}>
+      
+      {/* Google Translate Button */}
+      <div id="google_translate_element" className="mb-4"></div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4  2xl:grid-cols-4 gap-4 p-4">
         {languageData.map((lang, index) => (
           <div

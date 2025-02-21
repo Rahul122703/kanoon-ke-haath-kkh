@@ -74,8 +74,8 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Login", url: "#" },
-      { label: "Register", url: "#" },
+      { label: "Login", url: "/signin" },
+      { label: "Register", url: "/signup" },
     ],
   },
 ];
