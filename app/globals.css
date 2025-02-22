@@ -49,4 +49,16 @@ body {
   z-index: 1;
 }
 
-
+.custom-border {
+  border-width: 4px;
+  border-style: dashed;
+  border-color: #4470f5;
+  border-image-source: repeating-linear-gradient(
+    90deg,
+    #4470f5 0px,
+    #4470f5 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  border-image-slice: 1;
+}
