@@ -7,13 +7,13 @@ import SearchBar from "../searchbar/searchbar";
 
 const Cardsection = ({ cardData }) => {
   return (
-    <div className="flex flex-col items-center gap-8 border border-black  w-full m-auto mt-6 p-4 font-montserrat bg-white pb-[4rem]">
+    <div className="flex flex-col items-center gap-8 border border-none max-w-[75rem] w-full m-auto mt-6 p-4 font-montserrat bg-white pb-[4rem]">
       {cardData.map((section, index) => (
         <div
           key={section.category}
-          className="w-full items-center justify-center border border-black flex flex-col mt-10 ">
+          className="w-full items-center justify-center border border-none flex flex-col mt-10 ">
           <div
-            className={`flex flex-row justify-between w-[95%] items-center mb-6 border border-black ${
+            className={`flex flex-row justify-between w-[95%] items-center mb-6 border border-none ${
               index === 0 ? "flex-wrap" : "none"
             }`}>
             <h1 className="text-4xl font-bold capitalize">
