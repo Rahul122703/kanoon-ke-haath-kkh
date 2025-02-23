@@ -17,21 +17,22 @@ const SubscribeForm = () => {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4">
-      <div 
+    <div className="w-full max-w-7xl mx-auto px-4 mb-[2.5rem]">
+      <div
         className={`w-full bg-[#FDFDFD] rounded-[32px] ${montserrat.className}`}
         style={{
-          border: "1px solid rgba(0, 0, 0, 0.25)"
-        }}
-      >
+          border: "1px solid rgba(0, 0, 0, 0.25)",
+        }}>
         <div className="px-8 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <h2 className="text-[28px] font-bold leading-tight flex flex-col">
               <span>Subscribe for Legal</span>
               <span>Updates</span>
             </h2>
-            
-            <form onSubmit={handleSubmit} className="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+
+            <form
+              onSubmit={handleSubmit}
+              className="w-full md:w-auto flex flex-col sm:flex-row gap-4">
               <input
                 type="email"
                 value={email}
@@ -44,8 +45,7 @@ const SubscribeForm = () => {
               <button
                 type="submit"
                 className="w-full sm:w-auto px-8 py-3 bg-[#4169E1] text-white font-bold
-                         rounded-full hover:bg-blue-600 transition-colors duration-200"
-              >
+                         rounded-full hover:bg-blue-600 transition-colors duration-200">
                 SUBMIT
               </button>
             </form>

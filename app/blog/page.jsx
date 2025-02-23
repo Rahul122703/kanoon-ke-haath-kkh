@@ -10,6 +10,9 @@ import Comment from "@/components/comment/comment";
 import BlogCard from "@/components/blogcard/blogCards";
 import Loader from "@/components/Loader";
 
+import Sub from "@/components/sub/sub";
+import Footer from "@/components/footer/footer";
+
 const blogData = {
   mostviewed: true,
   title: "how to use messaging services for communication effectively",
@@ -179,6 +182,8 @@ const Blogs = () => {
             </div>
           </div>
           <BlogCard cardData={cardData} />
+          <Sub />
+          <Footer />
         </>
       )}
     </AppProvider>
