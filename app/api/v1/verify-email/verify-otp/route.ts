@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcrypt';
 
-export async function POST(request) {
+export async function POST(request:Request) {
   try {
     const body = await request.json();
     const { otp, hashedOtp, expiresAt } = body;
@@ -23,9 +23,15 @@ export async function POST(request) {
     return NextResponse.json({ message: 'OTP verified successfully!' }, { status: 200 });
   } catch (error) {
     console.error('Error verifying OTP:', error);
+    if (error instanceof Error) {
+      return NextResponse.json(
+        { error: 'Failed to verify OTP', details: error.message },
+        { status: 500 }
+      );
+    }
     return NextResponse.json(
-      { error: 'Failed to verify OTP', details: error.message },
+      { error: 'Failed to verify OTP', details: 'An unknown error occurred' },
       { status: 500 }
-    );
+    );    
   }
 }

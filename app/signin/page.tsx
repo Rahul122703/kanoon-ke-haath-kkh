@@ -1,6 +1,7 @@
 "use client";
-import React,{ useState } from "react";
+import React,{ use, useState } from "react";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/router";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,9 +14,10 @@ const montserrat = Montserrat({
 const Signin = () => {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+  const router = useRouter();
 
   // Login
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: { preventDefault: () => void; }) => {
     e.preventDefault();
 
     const trimmedUsername = username.trim();
@@ -40,7 +42,8 @@ const Signin = () => {
       }
   
       alert("Logged In Successfully!");
-      window.location.href = "/#";
+      router.push('/#');
+      //window.location.href = "/#";
     } catch (error) {
       console.error("Error in logging user:", error);
       alert("Error in logging user. Please try again later.");
