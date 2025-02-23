@@ -31,7 +31,9 @@ export default {
       md: "768px", // Default medium breakpoint
       lg: "1155px", // Default large breakpoint
       xl: "1280px", // Default extra large breakpoint
+
       "2xl": "1536px", // Default 2xl breakpoint
+      "3xl": "1620px",
       "max-md": { max: "767px" }, // Custom max-width for medium screens
     },
   },
