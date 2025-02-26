@@ -1,13 +1,14 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
 import Navbar from "@/components/navbar/navbar";
-
 import UploadCard from "./uploadCard";
-import cardData from "./cardData";
 import Card from "./Card";
-
 import Filters from "./Filters";
-import FiltersData from "./FiltersData";
+import SmallLoader from "./SmallLoader";
 
+import FiltersData from "./FiltersData";
 import { Montserrat } from "@next/font/google";
 import { AppProvider } from "@/components/context";
 
@@ -16,7 +17,37 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
+interface Post {
+  id: number;
+  title: string;
+  body: string;
+}
+
 const UploadBlog: React.FC = () => {
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+
+  // Fetch posts from API
+  const fetchMoreData = async () => {
+    const response = await fetch(
+      `https://jsonplaceholder.typicode.com/posts?_limit=10&_page=${page}`
+    );
+    const data: Post[] = await response.json();
+
+    if (data.length === 0) {
+      setHasMore(false);
+      return;
+    }
+
+    setPosts((prevPosts) => [...prevPosts, ...data]);
+    setPage((prevPage) => prevPage + 1);
+  };
+
+  useEffect(() => {
+    fetchMoreData(); // Initial fetch
+  }, []);
+
   return (
     <AppProvider>
       <Navbar />
@@ -35,11 +66,29 @@ const UploadBlog: React.FC = () => {
         </div>
 
         <div className="flex flex-row justify-between border border-none w-full px-[4rem]">
-          <div className="flex flex-wrap justify-start gap-4 flex-grow border border-none">
-            {cardData.map((currentData, index) => (
-              <Card key={index} {...currentData} />
-            ))}
-          </div>
+          <InfiniteScroll
+            dataLength={posts.length}
+            next={fetchMoreData}
+            hasMore={hasMore}
+            loader={<SmallLoader />}
+            endMessage={
+              <p className="text-center w-full text-gray-500 mt-4">
+                No more posts to display.
+              </p>
+            }
+            className="flex flex-wrap justify-start gap-4 flex-grow border border-none">
+            {posts.map((post) => {
+              console.log(post.id);
+              return (
+                <Card
+                  key={post.id}
+                  imgSrc="/resources/sampleCard2.jpg"
+                  caption={`${post.id}: ${post.title}`}
+                  info={post.body}
+                />
+              );
+            })}
+          </InfiniteScroll>
 
           <div className="border border-none flex flex-col w-[18rem] px-4 sticky top-20 self-start">
             <div className="text-2xl text-black self-start capitalize font-bold">
