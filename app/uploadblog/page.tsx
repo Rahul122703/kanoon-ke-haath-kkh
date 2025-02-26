@@ -29,18 +29,19 @@ const UploadBlog: React.FC = () => {
       </div>
 
       <div
-        className={`font-montserrat flex flex-col items-center border border-black mt-[3rem] transform translate-x-1/50 ${montserrat.className} mx-auto w-full max-w-[105rem]`}>
-        <div className="text-3xl text-black self-start capitalize font-bold my-6">
+        className={`font-montserrat flex flex-col items-center border border-none mt-[3rem] transform translate-x-1/50 ${montserrat.className} mx-auto w-full max-w-[108rem] `}>
+        <div className="text-3xl text-black self-start capitalize font-bold my-6 mx-[4rem]">
           blogs
         </div>
-        <div className="flex flex-row justify-between border border-black w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4   gap-4">
+
+        <div className="flex flex-row justify-between border border-none w-full px-[4rem]">
+          <div className="flex flex-wrap justify-start gap-4 flex-grow border border-none">
             {cardData.map((currentData, index) => (
               <Card key={index} {...currentData} />
             ))}
           </div>
 
-          <div className="border border-black flex flex-col w-[18rem] px-4">
+          <div className="border border-none flex flex-col w-[18rem] px-4 sticky top-20 self-start">
             <div className="text-2xl text-black self-start capitalize font-bold">
               filter
             </div>
