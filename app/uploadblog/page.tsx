@@ -41,7 +41,7 @@ const UploadBlog: React.FC = () => {
           </div>
 
           <div className="border border-black flex flex-col w-[18rem] px-4">
-            <div className="text-xl text-black self-start capitalize font-bold">
+            <div className="text-2xl text-black self-start capitalize font-bold">
               filter
             </div>
             <hr className="border-t border-gray-300 " />
