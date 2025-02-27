@@ -36,6 +36,7 @@ const authOption: NextAuthOptions={
                 password: { label: "Password", type: "password" }
               },
             async authorize(credentials,req) {
+                //console.log(credentials)
                 if (!credentials) return null;
                 const { username, password } = credentials;
             
@@ -46,16 +47,6 @@ const authOption: NextAuthOptions={
             
                     if (!user) {
                         throw new Error("User not found");
-                    }
-          
-                    // Check if the user's email is not verified
-                    if (!user.is_email_verified) {
-                        throw new Error("User email not verified");
-                    }
-                    
-                    // Check if the user's mobile is not verified
-                    if (!user.is_mobile_verified) {
-                        throw new Error("User mobile not verified");
                     }
                     
             
@@ -81,6 +72,7 @@ const authOption: NextAuthOptions={
     ],
     callbacks:{
         async signIn({account, profile}) {
+            console.log('signin',account,profile)
             if (account?.provider === 'google' && profile?.email) {
             // if (!profile?.email){
             //     throw new Error("No Profile")
