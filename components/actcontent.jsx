@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
+
+export default function BlogPage({ chapters }) {
+  const [activeChapter, setActiveChapter] = useState(chapters[0].chapter);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const chapterRefs = useRef([]);
+  const sidebarRef = useRef(null);
+  const navbarHeight = 80;
+
+  useEffect(() => {
+    chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveChapter(entry.target.dataset.chapter);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    chapterRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      chapterRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, [chapters]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (scrollTop / docHeight) * 100;
+      setScrollProgress(scrolled);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToChapter = (index) => {
+    const element = chapterRefs.current[index];
+    if (element) {
+      const elementPosition =
+        element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementPosition - navbarHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
+      <div className="flex  mx-auto mt-10 border border-none">
+        <div className="w-3/4">
+          {chapters.map((chapter, index) => (
+            <section
+              key={chapter.chapter}
+              ref={(el) => (chapterRefs.current[index] = el)}
+              data-chapter={chapter.chapter}
+              className="mb-10 p-6 bg-white rounded-lg">
+              <h2 className="text-2xl font-bold mb-4">
+                Chapter {chapter.chapter}
+              </h2>
+              <div
+                className="text-gray-700 space-y-4 text-justify "
+                dangerouslySetInnerHTML={{ __html: chapter.content }}
+              />
+            </section>
+          ))}
+        </div>
+        <div className="w-auto border border-none" ref={sidebarRef}>
+          <div className="border border-none sticky top-20 p-4 rounded-lg ">
+            <div className="border border-none flex flex-row h-auto">
+              <div className="w-[2.5%] relative rounded-xl overflow-hidden bg-gray-400">
+                <div
+                  className="absolute top-0 w-full bg-black transition-all"
+                  style={{ height: `${scrollProgress}%` }}></div>
+              </div>
+              <ul className="ml-2 flex flex-col justify-center">
+                {chapters.map((chapter, index) => (
+                  <li
+                    key={chapter.chapter}
+                    className={`p-2 cursor-pointer transition-all ${
+                      activeChapter === chapter.chapter
+                        ? "font-bold"
+                        : "font-normal"
+                    }`}
+                    onClick={() => scrollToChapter(index)}>
+                    Chapter {chapter.chapter}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col border border-none py-6 pl-3">
+              <div className="border border-none capitalize font-bold">
+                share
+              </div>
+              <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
+              <div className="flex flex-row  border border-none">
+                <Image
+                  src="/resources/bloghero/facebook.svg"
+                  alt="facebook"
+                  width={30}
+                  height={40}
+                  className="mr-4"
+                />
+                <Image
+                  src="/resources/bloghero/twitter.svg"
+                  alt="twitter"
+                  width={30}
+                  height={40}
+                  className="mr-4"
+                />
+                <Image
+                  src="/resources/bloghero/youtube.svg"
+                  alt="youtube"
+                  width={30}
+                  height={40}
+                  className="mr-4"
+                />
+              </div>
+            </div>
+            <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
+              download
+            </div>
+          </div>
+        </div>
+      </div>
+     
+    </div>
+  );
+}
