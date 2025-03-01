@@ -8,36 +8,21 @@ datasource db {
 }
 
 model User {
-  user_id      Int        @id @default(autoincrement())
-  name         String     @unique
-  email        String     @unique
-  password     String?
-  avatar       String?
-  background   Background?
-  organization String?
-<<<<<<< Updated upstream
-  mobile       String?
-  state        String?
-=======
-  mobile       String
-  email        String?     @unique
-  password     String
-  state        String
->>>>>>> Stashed changes
-  created_at   DateTime   @default(now())
-  
-  acts         Acts[]
-  articles     Articles[]
-  blogs        Blogs[]
-  Case         Case[]
-  cases        Cases[]
-  username     String?
-  emailVerified DateTime? @map("email_verified")
-  image        String?
-  accounts     Account[]
-  sessions     Session[]
+  user_id             Int        @id @default(autoincrement())
+  name                String     @unique
+  email               String     @unique
+  password            String?
+  avatar              String?
+  background          Background?
+  organization        String?
+  state               String?
+  created_at          DateTime   @default(now())
+  acts                Acts[]
+  articles            Articles[]
+  blogs               Blogs[]
+  Case                Case[]
+  cases               Cases[]
 }
-
 
 model Blogs {
   blog_id      Int      @id @default(autoincrement())
@@ -121,4 +106,3 @@ enum Background {
   STUDENT
   OTHERS
 }
-

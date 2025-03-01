@@ -27,18 +27,15 @@ const sublinks = [
     symbol: <FaAngleDown />,
     links: [
       {
-        label: "1. Blogs",
-        icon: <FaGavel />,
+        label: "Blogs",
         url: "#",
       },
       {
-        label: "2. Cases",
-        icon: <FaGavel />,
+        label: "Cases",
         url: "#",
       },
       {
-        label: "3. Acts",
-        icon: <FaGavel />,
+        label: "Acts",
         url: "#",
       },
     ],
@@ -48,9 +45,9 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Product1", icon: <FaShoppingCart />, url: "#" },
-      { label: "Product2", icon: <FaShoppingCart />, url: "#" },
-      { label: "Product3", icon: <FaShoppingCart />, url: "#" },
+      { label: "Product1", url: "#" },
+      { label: "Product2", url: "#" },
+      { label: "Product3", url: "#" },
     ],
   },
   {
@@ -60,17 +57,14 @@ const sublinks = [
     links: [
       {
         label: "Consultation",
-        icon: <FaServicestack />,
         url: "#",
       },
       {
         label: "Representation",
-        icon: <FaServicestack />,
         url: "#",
       },
       {
-        label: "Drafting Documents",
-        icon: <FaServicestack />,
+        label: "Drafting Doc",
         url: "#",
       },
     ],
@@ -80,8 +74,8 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Login", icon: <FaUser />, url: "#" },
-      { label: "Register", icon: <FaUser />, url: "#" },
+      { label: "Login", url: "/signin" },
+      { label: "Register", url: "/signup" },
     ],
   },
 ];
