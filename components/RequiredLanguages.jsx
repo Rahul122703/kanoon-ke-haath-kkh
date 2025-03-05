@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 
 const RequiredLanguages = ({ languages }) => {
-  const [buttonNumber, changeButtonNumber] = useState(-1);
+  const [selectedButton, setSelectedButton] = useState({
+    number: 0,
+    language: "english",
+  });
 
   return (
     <div className="flex flex-col border border-none w-full m-auto bg-gray-200">
@@ -13,11 +16,17 @@ const RequiredLanguages = ({ languages }) => {
             return (
               <button
                 className={`inline-block px-16 py-1 text-sm font-semibold text-black border border-gray-500 rounded-full capitalize border-t-1 my-1 ${
-                  index === buttonNumber ? `bg-gray-300` : `bg-gray-200`
+                  index === selectedButton.number
+                    ? `bg-gray-300`
+                    : `bg-gray-200`
                 }`}
                 key={index}
                 onClick={() => {
-                  changeButtonNumber(index);
+                  setSelectedButton({
+                    number: index,
+                    language: currentItem,
+                  });
+                  console.log(selectedButton);
                 }}>
                 {currentItem}
               </button>

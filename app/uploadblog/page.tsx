@@ -75,13 +75,12 @@ const UploadBlog: React.FC = () => {
                 No more posts to display.
               </p>
             }
-            className="flex flex-wrap justify-start gap-4 flex-grow border border-black p-4">
+            className="flex flex-wrap justify-start gap-4 flex-grow border border-none p-4">
             {posts.map((post, index) => {
-              console.log(post.id);
               return (
                 <Card
                   key={index}
-                  imgSrc="/resources/sampleCard2.jpg"
+                  imgSrc="/resources/uploadblogpage/sampleCard2.jpg"
                   caption={`${post.id}: ${post.title}`}
                   info={post.body}
                 />

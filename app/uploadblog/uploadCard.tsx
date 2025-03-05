@@ -14,7 +14,7 @@ const UploadCard = () => {
     <div className="border border-gray-500 w-[50rem] p-4 rounded-xl shadow-lg  mx-auto flex flex-col justify-between bg-white mb-16">
       <div className="border-[2px] border-dashed border-[#4470F5] flex flex-col justify-center items-center rounded-lg  h-[50%]">
         <Image
-          src="/resources/upload.svg"
+          src="/resources/uploadblogpage/upload.svg"
           alt="upload_button"
           width={50}
           height={73}

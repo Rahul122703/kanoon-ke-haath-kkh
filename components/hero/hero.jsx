@@ -90,7 +90,7 @@ function Hero() {
 
       {/* Semi-circle shape */}
       <img
-        src="/resources/semi-ring.svg"
+        src="/resources/landingpage/semi-ring.svg"
         alt=""
         className="absolute bottom-[-5%] right-[0%] "
       />

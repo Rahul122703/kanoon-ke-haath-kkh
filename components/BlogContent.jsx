@@ -111,21 +111,21 @@ export default function BlogPage({ chapters }) {
               <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
               <div className="flex flex-row  border border-none">
                 <Image
-                  src="/resources/bloghero/facebook.svg"
+                  src="/resources/blogpage/bloghero/facebook.svg"
                   alt="facebook"
                   width={30}
                   height={40}
                   className="mr-4"
                 />
                 <Image
-                  src="/resources/bloghero/twitter.svg"
+                  src="/resources/blogpage/bloghero/twitter.svg"
                   alt="twitter"
                   width={30}
                   height={40}
                   className="mr-4"
                 />
                 <Image
-                  src="/resources/bloghero/youtube.svg"
+                  src="/resources/blogpage/bloghero/youtube.svg"
                   alt="youtube"
                   width={30}
                   height={40}
