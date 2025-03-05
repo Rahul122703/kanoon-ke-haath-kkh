@@ -64,7 +64,7 @@ const UploadBlog: React.FC = () => {
           blogs
         </div>
 
-        <div className="flex flex-row justify-between border border-none w-full px-[4rem]">
+        <div className="flex flex-row justify-between  w-full px-[4rem] border border-none">
           <InfiniteScroll
             dataLength={posts.length}
             next={fetchMoreData}
@@ -75,7 +75,7 @@ const UploadBlog: React.FC = () => {
                 No more posts to display.
               </p>
             }
-            className="flex flex-wrap justify-start gap-4 flex-grow border border-none">
+            className="flex flex-wrap justify-start gap-4 flex-grow border border-black p-4">
             {posts.map((post, index) => {
               console.log(post.id);
               return (
