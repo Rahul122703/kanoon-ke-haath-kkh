@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 
 const RequiredLanguages = ({ languages }) => {
+  const [buttonNumber, changeButtonNumber] = useState(-1);
+
   return (
     <div className="flex flex-col border border-none w-full m-auto bg-gray-200">
       <div className="max-w-[1230px] w-full m-auto border border-none my-4">
@@ -9,11 +11,16 @@ const RequiredLanguages = ({ languages }) => {
         <ul className="border border-none flex flex-row flex-wrap justify-between items-center">
           {languages.map((currentItem, index) => {
             return (
-              <li
-                className="inline-block px-16 py-1 text-sm font-semibold text-black border border-gray-500 bg-gray-200 rounded-full capitalize border-t-1 my-1"
-                key={index}>
+              <button
+                className={`inline-block px-16 py-1 text-sm font-semibold text-black border border-gray-500 rounded-full capitalize border-t-1 my-1 ${
+                  index === buttonNumber ? `bg-gray-300` : `bg-gray-200`
+                }`}
+                key={index}
+                onClick={() => {
+                  changeButtonNumber(index);
+                }}>
                 {currentItem}
-              </li>
+              </button>
             );
           })}
         </ul>
@@ -21,7 +28,5 @@ const RequiredLanguages = ({ languages }) => {
     </div>
   );
 };
-
-
 
 export default RequiredLanguages;

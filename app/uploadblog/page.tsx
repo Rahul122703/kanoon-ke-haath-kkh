@@ -28,10 +28,9 @@ const UploadBlog: React.FC = () => {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
 
-  // Fetch posts from API
   const fetchMoreData = async () => {
     const response = await fetch(
-      `https://jsonplaceholder.typicode.com/posts?_limit=10&_page=${page}`
+      `https://jsonplaceholder.typicode.com/posts?_limit=3&_page=${page}`
     );
     const data: Post[] = await response.json();
 
@@ -77,11 +76,11 @@ const UploadBlog: React.FC = () => {
               </p>
             }
             className="flex flex-wrap justify-start gap-4 flex-grow border border-none">
-            {posts.map((post) => {
+            {posts.map((post, index) => {
               console.log(post.id);
               return (
                 <Card
-                  key={post.id}
+                  key={index}
                   imgSrc="/resources/sampleCard2.jpg"
                   caption={`${post.id}: ${post.title}`}
                   info={post.body}
