@@ -15,10 +15,7 @@ model User {
   avatar              String?
   background          Background?
   organization        String?
-  mobile              String?
   state               String?
-  is_email_verified   Boolean    @default(false)
-  is_mobile_verified  Boolean    @default(false) 
   created_at          DateTime   @default(now())
   acts                Acts[]
   articles            Articles[]
@@ -26,17 +23,6 @@ model User {
   Case                Case[]
   cases               Cases[]
 }
-
-model Otp {
-  id          Int      @id @default(autoincrement())
-  email       String
-  otp         String
-  expires_at   DateTime
-  created_at  DateTime @default(now())
-
-  @@index([email])
-}
-
 
 model Blogs {
   blog_id      Int      @id @default(autoincrement())
