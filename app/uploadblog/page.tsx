@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import Navbar from "@/components/navbar/navbar";
-import UploadCard from "./uploadCard";
-import Card from "./Card";
-import Filters from "./Filters";
-import SmallLoader from "./SmallLoader";
+import UploadCard from "../../components/uploadcard/uploadCard";
+import Card from "@/components/uploadblogcard/Card";
+import Filters from "@/components/blogfilter/Filters";
+import SmallLoader from "@/components/loaders/SmallLoader";
 
 import FiltersData from "./FiltersData";
 import { Montserrat } from "@next/font/google";
