@@ -17,14 +17,14 @@ const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [email, setEmail] = useState("");
   const [otpSent, setOtpSent] = useState(false);
-  const [otp, setOtp] = useState('');
-  const [hashedOtp, setHashedOtp] = useState('');
-  const [expiresAt, setExpiresAt] = useState('');
-  const [isVerified, setIsVerified] = useState(false)
+  const [otp, setOtp] = useState("");
+  const [hashedOtp, setHashedOtp] = useState("");
+  const [expiresAt, setExpiresAt] = useState("");
+  const [isVerified, setIsVerified] = useState(false);
   const router = useRouter();
-  
+
   // Register
-  const handleSubmit = async (e: { preventDefault: () => void; }) => {
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
 
     const trimmedName = name.trim();
@@ -37,17 +37,22 @@ const Signup = () => {
       return;
     }
 
-    if (!trimmedName || !trimmedEmail || !trimmedPassword || !trimmedConfirmPassword) {
+    if (
+      !trimmedName ||
+      !trimmedEmail ||
+      !trimmedPassword ||
+      !trimmedConfirmPassword
+    ) {
       alert("All fields are required!");
       return;
     }
-  
+
     // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     // if (!emailRegex.test(trimmedEmail)) {
     //   alert("Please enter a valid email address.");
     //   return;
     // }
-  
+
     // const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     // if (!passwordRegex.test(trimmedPassword)) {
     //   alert("Password must be at least 8 characters long and include a number and special character.");
@@ -58,7 +63,7 @@ const Signup = () => {
       alert("Passwords do not match!");
       return;
     }
-  
+
     try {
       const response = await fetch("/api/v1/register", {
         method: "POST",
@@ -66,73 +71,76 @@ const Signup = () => {
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
-          password: trimmedPassword
+          password: trimmedPassword,
         }),
       });
-    
+
       const data = await response.json();
-    
+
       if (!response.ok) {
         alert(`Registration failed: ${data.error || "Unknown error"}`);
         return;
       }
-    
+
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl : "/#",
+        callbackUrl: "/#",
         username: trimmedName,
         password: trimmedPassword,
       });
-    
+
       if (result?.error) {
-        alert("Login failed after registration. Please try logging in manually.");
+        alert(
+          "Login failed after registration. Please try logging in manually."
+        );
         return;
       }
-    
+
       alert("Registration successful!");
-      router.push('/#');
+      router.push("/#");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error during registration:", error);
       alert("An error occurred while registering. Please try again later.");
     }
-    
-  }    
-  
+  };
+
   // Send OTP
   const handleSendOtp = async () => {
     if (hashedOtp && expiresAt) {
-      console.log(hashedOtp,expiresAt)
+      console.log(hashedOtp, expiresAt);
       const expiryTime = new Date(expiresAt);
       const currentTime = new Date();
-  
+
       if (currentTime < expiryTime) {
-        alert(`An OTP has already been sent and is valid until ${expiryTime.toLocaleTimeString()}.`);
+        alert(
+          `An OTP has already been sent and is valid until ${expiryTime.toLocaleTimeString()}.`
+        );
         return;
       }
     }
 
     try {
-      const response = await fetch('/api/v1/verify-email/send-otp', {
-        method: 'POST',
+      const response = await fetch("/api/v1/verify-email/send-otp", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ email }),
       });
 
       if (response.ok) {
         const data = await response.json();
-        setHashedOtp(data.hashedOtp); 
+        setHashedOtp(data.hashedOtp);
         setExpiresAt(data.expiresAt);
         setOtpSent(true);
-        alert('OTP sent successfully!');
+        alert("OTP sent successfully!");
       } else {
-        alert('Failed to send OTP');
+        alert("Failed to send OTP");
       }
     } catch (error) {
-      console.error('Error sending OTP:', error);
-      alert('Error sending OTP');
+      console.error("Error sending OTP:", error);
+      alert("Error sending OTP");
     }
   };
 
@@ -143,28 +151,27 @@ const Signup = () => {
       return;
     }
 
-    const response = await fetch('/api/v1/verify-email/verify-otp', {
-      method: 'POST',
+    const response = await fetch("/api/v1/verify-email/verify-otp", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        otp, 
-        hashedOtp, 
-        expiresAt
+        otp,
+        hashedOtp,
+        expiresAt,
       }),
     });
 
     const data = await response.json();
 
     if (response.ok) {
-      setIsVerified(true)
+      setIsVerified(true);
       alert("OTP verified successfully!");
     } else {
       alert(data.error || "Invalid OTP. Please try again.");
     }
   };
-
 
   return (
     <div
@@ -195,8 +202,8 @@ const Signup = () => {
               </div>
               <div className=" relative top-1">
                 <img
-                  src="/resources/signup_page_shape.svg"
-                  alt="KKH_LOGO"
+                  src="/resources/authentication/signup_page_shape.svg"
+                  alt="signup_page_shape"
                   className="object-cover "
                 />
               </div>
@@ -234,7 +241,7 @@ const Signup = () => {
               />
 
               {isVerified ? (
-                <p style={{ color: 'green' }}>Email Verified ✅</p>
+                <p style={{ color: "green" }}>Email Verified ✅</p>
               ) : (
                 <>
                   {otpSent ? (
@@ -266,13 +273,12 @@ const Signup = () => {
                 </>
               )}
 
-
               {/* <input
                 type="tel"
                 placeholder="Phone Number"
                 className="capitalize w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               /> */}
-              
+
               <label>
                 <input type="checkbox" />
                 <span style={{ fontSize: "0.7rem", marginLeft: "0.25rem" }}>
@@ -297,7 +303,7 @@ const Signup = () => {
                 alt="KKH_LOGO"
                 width={70}
                 height={103}
-                style={{ cursor : 'pointer' }}
+                style={{ cursor: "pointer" }}
                 onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
