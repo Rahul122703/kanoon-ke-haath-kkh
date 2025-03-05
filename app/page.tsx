@@ -15,6 +15,8 @@ import Footer from "@/components/footer/footer";
 
 import "./globals.css";
 
+import head from "next/head";
+
 export default function Home() {
   return (
     <>
