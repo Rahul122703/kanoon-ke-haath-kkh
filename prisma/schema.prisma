@@ -7,6 +7,8 @@ datasource db {
   url      = env("MYSQL_LOCAL_DB_URL")
 }
 
+//core tables 
+
 model User {
   user_id             Int        @id @default(autoincrement())
   name                String     @unique
@@ -20,22 +22,44 @@ model User {
   acts                Acts[]
   articles            Articles[]
   blogs               Blogs[]
-  Case                Case[]
   cases               Cases[]
+}
+
+model Categories {
+  category_id Int     @id @default(autoincrement())
+  name        String 
+  slug        String  @unique
+
+  Blog_Categories Blog_Categories[]
+}
+
+model Tags {
+  tag_id      Int     @id @default(autoincrement())
+  name        String 
+  slug        String  @unique
+
+  Blog_Tags Blog_Tags[]
 }
 
 model Blogs {
   blog_id      Int      @id @default(autoincrement())
-  blog_content String
+
+  status       Boolean  @default(true)
+  views        Int      @default(0)
+  likes        Int      @default(0)
+
   publish_date DateTime @default(now())
   score        Float
   tracking_id  Int
   reading_time Int
   reviewer     String
+
   user_id      Int
   user         User     @relation(fields: [user_id], references: [user_id])
 
   @@index([user_id], map: "Blogs_user_id_fkey")
+  Blog_Categories Blog_Categories[]
+  Blog_Tags Blog_Tags[]
 }
 
 model Cases {
@@ -88,21 +112,33 @@ model Admin {
   password String
 }
 
-model Case {
-  id           Int    @id @default(autoincrement())
-  case_content String
-  tracking_id  String
-  reading_time Int
-  reviewer     String
-  user_id      Int
-  score        Int
-  User         User   @relation(fields: [user_id], references: [user_id])
-
-  @@index([user_id], map: "Case_user_id_fkey")
-}
-
 enum Background {
   PROFESSIONAL
   STUDENT
   OTHERS
 }
+
+//relationship tables
+
+model Blog_Categories {
+  blog_category_id  Int     @id @default(autoincrement())
+  blog_id           Int     
+  category_id       Int
+  
+  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
+  category    Categories    @relation(fields: [category_id],references: [category_id])
+  @@index([blog_id], map: "Blogs_user_id_fkey")
+
+}
+
+model Blog_Tags {
+  blog_tag_id  Int     @id @default(autoincrement())
+  blog_id      Int     
+  tag_id       Int
+  
+  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
+  category    Tags          @relation(fields: [tag_id],references: [tag_id])
+  @@index([blog_id], map: "Blogs_user_id_fkey")
+
+}
+
