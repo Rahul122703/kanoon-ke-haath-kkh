@@ -39,7 +39,12 @@ export default function ChapterEditor() {
       content: quillInstances[index]?.root.innerHTML || "",
     }));
 
-    console.log("Posted Data:", postedData);
+    // Save to localStorage
+    localStorage.setItem("blogChapters", JSON.stringify(postedData));
+
+    // Navigate to /blog
+    window.location.href = "/blog";
+    console.log("Raw Chapter Data:", postedData);
   };
 
   return (

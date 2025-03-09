@@ -63,8 +63,8 @@ export default function BlogPage({ chapters }) {
 
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
-      <div className="flex  mx-auto mt-10 border border-none">
-        <div className="w-3/4">
+      <div className="flex  mx-auto mt-10 border border-none w-full">
+        <div className="w-3/4 border border-none">
           {chapters.map((chapter, index) => (
             <section
               key={chapter.chapter}

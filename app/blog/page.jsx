@@ -153,11 +153,17 @@ const cardData = [
 
 const Blogs = () => {
   const [loading, setLoading] = useState(true);
+  const [chapters, setChapters] = useState([]);
 
   useEffect(() => {
     setTimeout(() => {
       setLoading(false);
     }, 500);
+
+    const storedChapters = localStorage.getItem("blogChapters");
+    if (storedChapters) {
+      setChapters(JSON.parse(storedChapters));
+    }
   }, []);
 
   return (
@@ -171,7 +177,7 @@ const Blogs = () => {
           <BlogContent chapters={chapters} />
           <div className="flex flex-col border border-none max-w-[75rem] w-full m-auto mt-6 p-4">
             <span className="font-bold text-3xl">Comments</span>
-            <div className="flex flex-row overflow-x-scroll w-full p-2 rounded-lg border border-none scrollbar-hide ">
+            <div className="flex flex-row overflow-x-scroll w-full p-2 rounded-lg border border-none scrollbar-hide">
               {commentsData.map((comment, index) => (
                 <Comment
                   key={index}
