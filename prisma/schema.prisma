@@ -60,6 +60,19 @@ model Blogs {
   @@index([user_id], map: "Blogs_user_id_fkey")
   Blog_Categories Blog_Categories[]
   Blog_Tags Blog_Tags[]
+  Translations Translations[]
+}
+
+model Translations {
+  translation_id  Int @id @default(autoincrement())
+  blog_id         Int
+  language_code   Languages
+  title           String
+  content         Json
+
+  @@index([blog_id], map: "Blogs_id_fkey")
+  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
+
 }
 
 model Cases {
@@ -118,6 +131,15 @@ enum Background {
   OTHERS
 }
 
+enum Languages {
+  en
+  hi
+  gu
+  bn
+  ta
+  pn
+}
+
 //relationship tables
 
 model Blog_Categories {
@@ -127,7 +149,7 @@ model Blog_Categories {
   
   blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
   category    Categories    @relation(fields: [category_id],references: [category_id])
-  @@index([blog_id], map: "Blogs_user_id_fkey")
+  @@index([blog_id], map: "Blogs_id_fkey")
 
 }
 
@@ -138,7 +160,7 @@ model Blog_Tags {
   
   blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
   category    Tags          @relation(fields: [tag_id],references: [tag_id])
-  @@index([blog_id], map: "Blogs_user_id_fkey")
+  @@index([blog_id], map: "Blogs_id_fkey")
 
 }
 
