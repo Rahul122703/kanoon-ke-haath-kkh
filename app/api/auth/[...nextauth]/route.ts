@@ -48,16 +48,6 @@ const authOption: NextAuthOptions={
                     if (!user) {
                         throw new Error("User not found");
                     }
-          
-                    // Check if the user's email is not verified
-                    if (!user.is_email_verified) {
-                        throw new Error("User email not verified");
-                    }
-                    
-                    // Check if the user's mobile is not verified
-                    if (!user.is_mobile_verified) {
-                        throw new Error("User mobile not verified");
-                    }
                     
             
                     const passwordMatch = await bcrypt.compare(password, user.password as string );

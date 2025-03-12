@@ -5,8 +5,6 @@ export type UserType = {
     email: string;
     password: string;
     state: string
-    is_email_verified : Boolean
-    is_mobile_verified : Boolean
   }
 export const users:UserType [] = [
     {
@@ -15,9 +13,7 @@ export const users:UserType [] = [
         organization: "Brekke LLC",
         email: "Carter_Romaguera@yahoo.com",
         password: "12345678",
-        state: "Heaney and Sons",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Heaney and Sons"
     },
     {
         name: "Ashlynn",
@@ -25,9 +21,7 @@ export const users:UserType [] = [
         organization: "Abshire, O'Reilly and Mohr",
         email: "Keanu_Conn37@yahoo.com",
         password: "12345678",
-        state: "Hickle - Farrell",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Hickle - Farrell"
     },
     {
         name: "Columbus",
@@ -35,9 +29,7 @@ export const users:UserType [] = [
         organization: "Reichel - Lebsack",
         email: "Gwen.Herman@yahoo.com",
         password: "12345678",
-        state: "Greenholt Group",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Greenholt Group"
     },
     {
         name: "Juanita",
@@ -45,9 +37,7 @@ export const users:UserType [] = [
         organization: "Christiansen, Sauer and Hilll",
         email: "Westley_Herzog78@hotmail.com",
         password: "12345678",
-        state: "Blick, Huel and Boyer",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Blick, Huel and Boyer"
     },
     {
         name: "Ena",
@@ -55,9 +45,7 @@ export const users:UserType [] = [
         organization: "Barrows - Mills",
         email: "Demond48@hotmail.com",
         password: "12345678",
-        state: "Stark and Sons",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Stark and Sons"
     },
     {
         name: "Stacy",
@@ -65,9 +53,7 @@ export const users:UserType [] = [
         organization: "Mann - Smitham",
         email: "Shana_Bechtelar27@yahoo.com",
         password: "12345678",
-        state: "Turcotte Group",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Turcotte Group"
     },
     {
         name: "Milton",
@@ -75,9 +61,7 @@ export const users:UserType [] = [
         organization: "Krajcik and Sons",
         email: "Vincenzo2@gmail.com",
         password: "12345678",
-        state: "Casper Inc",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Casper Inc"
     },
     {
         name: "Jarret",
@@ -85,27 +69,21 @@ export const users:UserType [] = [
         organization: "Ebert, Cartwright and Kilback",
         email: "Houston_OHara@yahoo.com",
         password: "12345678",
-        state: "Rodriguez, Davis and Schulist",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Rodriguez, Davis and Schulist"
     },
     {
         name: "Vanessa",
         background: "STUDENT",
         email: "Eileen.Kilback21@hotmail.com",
         password: "12345678",
-        state: "Rutherford - Braun",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Rutherford - Braun"
     },
     {
         name: "Wilfred",
         background: "OTHERS",
         email: "Myrtis15@gmail.com",
         password: "12345678",
-        state: "Murphy, Balistreri and Yundt",
-        is_email_verified : true,
-        is_mobile_verified : true
+        state: "Murphy, Balistreri and Yundt"
     }
 ];
 
