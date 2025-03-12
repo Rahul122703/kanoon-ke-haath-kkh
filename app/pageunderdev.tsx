@@ -25,7 +25,7 @@ const UnderDevelopmentPage = () => {
 
         <main className="flex-grow flex flex-col justify-center items-center p-8 mt-20">
           <Image
-            src="/resources/pageunderdev.svg"
+            src="/resources/pages/pageunderdev.svg"
             alt="Page Under Development"
             width={400}
             height={300}

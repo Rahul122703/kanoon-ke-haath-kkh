@@ -1,0 +1,28 @@
+<svg width="1542" height="868" viewBox="0 0 1542 868" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_992_428" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="163" y="343" width="1885" height="525">
+<rect x="163" y="343.795" width="1884.41" height="524.205" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_992_428)">
+<circle cx="1080.35" cy="1266.21" r="772.433" stroke="url(#paint0_linear_992_428)" stroke-width="138"/>
+</g>
+<mask id="mask1_992_428" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-518" y="0" width="1886" height="525">
+<rect x="1295.41" y="452.205" width="1740.41" height="380.205" transform="rotate(-180 1295.41 452.205)" fill="#D9D9D9" stroke="url(#paint1_linear_992_428)" stroke-width="144"/>
+</mask>
+<g mask="url(#mask1_992_428)">
+<circle cx="450.058" cy="-398.209" r="769.433" transform="rotate(-180 450.058 -398.209)" stroke="url(#paint2_linear_992_428)" stroke-width="144"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_992_428" x1="238.919" y1="1146" x2="2006.56" y2="1175.11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#056F39"/>
+<stop offset="1" stop-color="#98F49D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_992_428" x1="1367.41" y1="748.864" x2="3340.37" y2="865.633" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA67F"/>
+<stop offset="1" stop-color="#FF6C20"/>
+</linearGradient>
+<linearGradient id="paint2_linear_992_428" x1="-391.375" y1="-518.413" x2="1376.27" y2="-489.311" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA67F"/>
+<stop offset="1" stop-color="#FF6C20"/>
+</linearGradient>
+</defs>
+</svg>

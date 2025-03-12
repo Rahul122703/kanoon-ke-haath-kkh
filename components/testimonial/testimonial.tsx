@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const TestimonialCard = () => {
   return (
-    <div className="flex flex-col w-full max-w-[1149px] mx-auto p-[30px] bg-[#DBE8FC] rounded-2xl shadow-lg">
+    <div className="flex flex-col w-full max-w-[1149px] mx-auto p-[30px] bg-[#DBE8FC] rounded-2xl shadow-lg mt-12">
       {/* Top Section: President Image + Quote Box */}
       <div className="flex flex-col md:flex-row w-full gap-[30px] mb-[30px]">
         {/* President Box */}

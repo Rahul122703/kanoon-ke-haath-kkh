@@ -9,7 +9,6 @@ import BlogContent from "@/components/BlogContent";
 import Comment from "@/components/comment/comment";
 import BlogCard from "@/components/blogcard/blogCards";
 import Loader from "@/components/Loader";
-
 const blogData = {
   mostviewed: true,
   title: "how to use messaging services for communication effectively",
@@ -114,32 +113,32 @@ const commentsData = [
 
 const cardData = [
   {
-    category: "related blogs",
+    category: "related Articles",
     cards: [
       {
         id: 1,
-        title: "Name of the Blog",
+        title: "Name of the Articles",
         description:
           "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
         image: "path/to/image1.jpg",
       },
       {
         id: 2,
-        title: "Name of the Blog",
+        title: "Name of the Articles",
         description:
           "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
         image: "path/to/image2.jpg",
       },
       {
         id: 3,
-        title: "Name of the Blog",
+        title: "Name of the Articles",
         description:
           "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
         image: "path/to/image3.jpg",
       },
       {
         id: 4,
-        title: "Name of the Blog",
+        title: "Name of the Articles",
         description:
           "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
         image: "path/to/image4.jpg",

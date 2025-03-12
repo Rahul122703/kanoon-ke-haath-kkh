@@ -2,14 +2,25 @@
 
 export default function ContactUs() {
   return (
-    <div className="flex items-center justify-center min-h-screen relative">
+    <div
+      className="flex items-center justify-center min-h-screen relative overflow-hidden"
+      style={{
+        backgroundImage: "url('/bg.svg')", // Background SVG from public folder
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      {/* Background Elements */}
+      
+
       {/* Main Card */}
       <div className="w-full max-w-[985px] rounded-[31px] bg-[#FDFDFD] shadow-lg border border-[#00000040] relative z-10 mx-4">
         <div className="flex flex-col md:flex-row">
           
           {/* Left Section - Contact Text */}
           <div className="w-full md:w-1/2 p-10 md:p-12">
-            <h2 className="font-montserrat font-medium text-[48px] leading-[49.23px] tracking-[-0.05em] text-black mb-4">
+            <h2 className="font-montserrat font-medium text-[48px] leading-[49.23px] tracking-[-0.05em] text-black mb-6">
               Contact Us
             </h2>
             <p className="font-montserrat font-normal text-[24px] leading-[30.48px] tracking-[-0.05em] text-black">
@@ -20,19 +31,18 @@ export default function ContactUs() {
               understand the law.
             </p>
           </div>
-          
-          {/* Vertical Divider - Matches Given Specs */}
-          <div 
+
+          {/* Vertical Divider */}
+          <div
             className="hidden md:block w-[1px] bg-[#00000040] border border-[#00000040] my-auto"
             style={{
-              height: "468px",  // Matched height
+              height: "468px",
               position: "relative",
               left: "0px",
-              transform: "rotate(0deg)" // Keep it vertical
+              transform: "rotate(0deg)",
             }}
-          >
-          </div>
-          
+          ></div>
+
           {/* Right Section - Form */}
           <div className="w-full md:w-1/2 p-10 md:p-12">
             <form className="flex flex-col w-full">
@@ -68,7 +78,7 @@ export default function ContactUs() {
               </div>
             </form>
           </div>
-          
+
         </div>
       </div>
     </div>
