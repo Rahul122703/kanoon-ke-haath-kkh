@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { QuillDeltaToHtmlConverter } from "quill-delta-to-html"; //used this library to render the json ejected data.
 
 export default function BlogPage({ chapters }) {
-  const [activeChapter, setActiveChapter] = useState(chapters[0].chapter);
+  const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
@@ -61,9 +62,22 @@ export default function BlogPage({ chapters }) {
     }
   };
 
+  // Convert Delta content to HTML
+  const convertDeltaToHTML = (delta) => {
+    try {
+      const converter = new QuillDeltaToHtmlConverter(delta.ops, {});
+      return converter.convert();
+    } catch (error) {
+      console.error("Error converting delta to HTML:", error);
+      return "<p>Invalid content</p>";
+    }
+  };
+
+  console.log("Chapters:", chapters);
+
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
-      <div className="flex  mx-auto mt-10 border border-none w-full">
+      <div className="flex mx-auto mt-10 border border-none w-full">
         <div className="w-3/4 border border-none">
           {chapters.map((chapter, index) => (
             <section
@@ -75,14 +89,18 @@ export default function BlogPage({ chapters }) {
                 Chapter {chapter.chapter}
               </h2>
               <div
-                className="text-gray-700 space-y-4 text-justify "
-                dangerouslySetInnerHTML={{ __html: chapter.content }}
+                className="text-gray-700 space-y-4 text-justify"
+                dangerouslySetInnerHTML={{
+                  //used this method to render the delta format of the ejection
+                  __html: convertDeltaToHTML(chapter.content),
+                }}
               />
             </section>
           ))}
         </div>
+
         <div className="w-auto border border-none" ref={sidebarRef}>
-          <div className="border border-none sticky top-20 p-4 rounded-lg ">
+          <div className="border border-none sticky top-20 p-4 rounded-lg">
             <div className="border border-none flex flex-row h-auto">
               <div className="w-[2.5%] relative rounded-xl overflow-hidden bg-gray-400">
                 <div
@@ -104,12 +122,13 @@ export default function BlogPage({ chapters }) {
                 ))}
               </ul>
             </div>
+
             <div className="flex flex-col border border-none py-6 pl-3">
               <div className="border border-none capitalize font-bold">
-                share
+                Share
               </div>
               <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
-              <div className="flex flex-row  border border-none">
+              <div className="flex flex-row border border-none">
                 <Image
                   src="/resources/blogpage/bloghero/facebook.svg"
                   alt="facebook"
@@ -133,17 +152,19 @@ export default function BlogPage({ chapters }) {
                 />
               </div>
             </div>
+
             <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
               download
             </div>
           </div>
         </div>
       </div>
-      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto">
+
+      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto mt-6">
         <span className="font-bold">Disclaimer</span>
         <br />
         The views expressed in this blog do not necessarily align with the views
-        of the Vidhi Center for Legal Policy
+        of the Vidhi Center for Legal Policy.
       </div>
     </div>
   );

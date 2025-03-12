@@ -14,9 +14,12 @@ export default function ChapterEditor() {
 
       const instances = chapters.map((_, index) => {
         if (!editorRefs.current[index]) return null;
-        return new Quill(editorRefs.current[index], {
+
+        const quill = new Quill(editorRefs.current[index], {
           theme: "snow",
         });
+
+        return quill;
       });
 
       setQuillInstances(instances);
@@ -36,15 +39,17 @@ export default function ChapterEditor() {
   const handleSubmit = () => {
     const postedData = chapters.map((chapter, index) => ({
       chapter: chapter.chapter.toString(),
-      content: quillInstances[index]?.root.innerHTML || "",
+      content: quillInstances[index]?.getContents() || {},
     }));
 
-    // Save to localStorage
+    // Print Delta content in console
+    console.log("Delta JSON Chapter Data:", postedData);
+
+    // Save Delta content to localStorage
     localStorage.setItem("blogChapters", JSON.stringify(postedData));
 
     // Navigate to /blog
     window.location.href = "/blog";
-    console.log("Raw Chapter Data:", postedData);
   };
 
   return (
