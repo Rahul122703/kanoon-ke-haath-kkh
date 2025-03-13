@@ -49,4 +49,27 @@ body {
   z-index: 1;
 }
 
+/* hiding googletranslattor header */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+.skiptranslate iframe {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  font-size: 0px;
+}
+
+#google_translate_element .goog-te-gadget > div {
+  display: inline-block;
+}
+
+#google_translate_element select {
+  font-size: 16px; 
+  border: 1px solid #ccc;
+  padding: 5px;
+  border-radius: 4px;
+}
 
