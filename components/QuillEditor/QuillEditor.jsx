@@ -17,6 +17,23 @@ export default function ChapterEditor() {
 
         const quill = new Quill(editorRefs.current[index], {
           theme: "snow",
+          modules: {
+            toolbar: {
+              container: [
+                [{ font: [] }, { size: [] }],
+                ["bold", "italic", "underline", "strike"],
+                [{ color: [] }, { background: [] }],
+                [{ script: "super" }, { script: "sub" }],
+                [{ header: 1 }, { header: 2 }],
+                ["blockquote", "code-block"],
+                [{ list: "ordered" }, { list: "bullet" }],
+                [{ indent: "-1" }, { indent: "+1" }],
+                [{ align: [] }, { direction: "rtl" }],
+                ["link", "image", "video", "formula"],
+                ["clean"],
+              ],
+            },
+          },
         });
 
         return quill;
@@ -42,13 +59,8 @@ export default function ChapterEditor() {
       content: quillInstances[index]?.getContents() || {},
     }));
 
-    // Print Delta content in console
     console.log("Delta JSON Chapter Data:", postedData);
-
-    // Save Delta content to localStorage
     localStorage.setItem("blogChapters", JSON.stringify(postedData));
-
-    // Navigate to /blog
     window.location.href = "/blog";
   };
 
