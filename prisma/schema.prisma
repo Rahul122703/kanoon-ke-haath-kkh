@@ -13,6 +13,7 @@ model User {
   user_id             Int        @id @default(autoincrement())
   name                String     @unique
   email               String     @unique
+  role                Role       @default(USER)
   password            String?
   avatar              String?
   background          Background?
@@ -118,17 +119,15 @@ model Articles {
 }
 
 
-model Admin {
-  admin_id Int    @id @default(autoincrement())
-  name     String
-  email    String
-  password String
-}
-
 enum Background {
   PROFESSIONAL
   STUDENT
   OTHERS
+}
+
+enum Role {
+  USER
+  ADMIN
 }
 
 enum Languages {
@@ -164,3 +163,9 @@ model Blog_Tags {
 
 }
 
+
+
+enum Role {
+  USER
+  ADMIN
+}
