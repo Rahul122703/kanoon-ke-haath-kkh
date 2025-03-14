@@ -32,6 +32,9 @@ export default function ChapterEditor() {
                 ["link", "image", "video", "formula"],
                 ["clean"],
               ],
+              handlers: {
+                image: () => imageHandler(quill),
+              },
             },
           },
         });
@@ -44,6 +47,43 @@ export default function ChapterEditor() {
 
     initEditors();
   }, [chapters.length]);
+
+   // Image Upload Handler for Cloudinary
+   const imageHandler = async (quill) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", "your_upload_preset"); // Replace with your Cloudinary preset
+      formData.append("cloud_name", "your_cloud_name"); // Replace with your Cloudinary cloud name
+
+      try {
+        const response = await fetch(
+          "/api/v1/image-upload", // Replace with your Cloudinary endpoint
+          {
+            method: "POST",
+            body: formData,
+          }
+        );
+
+        const data = await response.json();
+        const imageUrl = data.secure_url;
+
+        // Insert uploaded image into Quill editor
+        const range = quill.getSelection();
+        quill.insertEmbed(range.index, "image", imageUrl);
+      } catch (error) {
+        console.error("Image upload failed:", error);
+      }
+    };
+  };
 
   const addChapter = () => {
     const nextChapterNumber = chapters.length + 1;
