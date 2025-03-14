@@ -162,10 +162,3 @@ model Blog_Tags {
   @@index([blog_id], map: "Blogs_id_fkey")
 
 }
-
-
-
-enum Role {
-  USER
-  ADMIN
-}
