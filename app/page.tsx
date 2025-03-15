@@ -8,7 +8,7 @@ import Cardsection from "@/components/cardsection/cardsection";
 import ProductList from "@/components/products/products";
 import AboutSection from "@/components/About/about";
 import Testimonial from "@/components/testimonial/testimonial";
-import Pricing from "@/components/pricing/pricing";
+import ContactUs from "@/components/contactus/contactus";
 import Sub from "@/components/sub/sub";
 import Footer from "@/components/footer/footer";
 
@@ -27,9 +27,9 @@ export default function Home() {
         <Commentcarousel />
         <Cardsection cardData={[]} />
         <ProductList />
-        <AboutSection />
+        <AboutSection/>
         <Testimonial />
-        <Pricing />
+        <ContactUs/>
         <Sub />
         <Footer />
       </AppProvider>

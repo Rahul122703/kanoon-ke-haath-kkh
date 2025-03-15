@@ -6,7 +6,7 @@ import productData from "./productsData";
 
 const ProductList = () => {
   return (
-    <div className="flex-colborder border border-none mb-[5rem] relative">
+    <div id="products" className="flex-colborder border border-none mb-[5rem] relative">
       <div className=" inline-flex flex-row absolute top-[-15%] right-[9%]">
         <img
           src="/resources/smallrectangle.svg"
