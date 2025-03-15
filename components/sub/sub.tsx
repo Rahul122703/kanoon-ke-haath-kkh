@@ -19,7 +19,7 @@ const SubscribeForm = () => {
 
   return (
     <div
-      className={`w-full max-w-[1422px] mx-auto rounded-[32px] flex flex-col md:flex-row items-center justify-between gap-6 px-4 sm:px-6 md:px-[40px] py-6 md:py-0 md:h-[118px] bg-[#FDFDFD] shadow-md ${montserrat.className} mb-10`} 
+      className={`w-full max-w-[1422px] mx-auto rounded-[32px] flex flex-col md:flex-row items-center justify-between gap-6 px-4 sm:px-6 md:px-[40px] py-6 md:py-0 md:h-[100px] bg-[#FDFDFD] shadow-md ${montserrat.className} mb-10`} 
       style={{ border: "1px solid #00000040" }}
     >
       {/* Subscribe Text */}
