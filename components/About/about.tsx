@@ -100,7 +100,7 @@ export default function AboutSection() {
       </div>
 
       {/* Horizontal Line */}
-      <div className="w-full h-[1px] bg-[#D9D9D9]"></div>
+      {/* <div className="w-full h-[1px] bg-[#D9D9D9]"></div> */}
     </div>
   )
 }
