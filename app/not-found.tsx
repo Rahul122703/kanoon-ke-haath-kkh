@@ -12,7 +12,7 @@ const NotFoundPage = () => {
         <Navbar />
         <main className="flex-grow flex flex-col justify-center items-center p-8 mt-20">
           <Image
-            src="/resources/pagenotfound.svg"
+            src="/resources/pages/pagenotfound.svg"
             alt="Page Not Found"
             width={400}
             height={300}
@@ -20,7 +20,7 @@ const NotFoundPage = () => {
             priority
           />
           <Image
-            src="/resources/pagenotfoundtext.svg"
+            src="/resources/pages/pagenotfoundtext.svg"
             alt="Page Not Found Text"
             width={400}
             height={100}

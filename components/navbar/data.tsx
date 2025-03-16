@@ -17,10 +17,12 @@ const sublinks = [
   {
     page: "Home",
     links: [],
+    url: "/"
   },
   {
     page: "About",
     links: [],
+    url: "/#about"
   },
   {
     page: "legal resources",
@@ -28,7 +30,7 @@ const sublinks = [
     links: [
       {
         label: "Blogs",
-        url: "#",
+        url: "/blog",
       },
       {
         label: "Cases",
@@ -45,9 +47,9 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Product1", url: "#" },
-      { label: "Product2", url: "#" },
-      { label: "Product3", url: "#" },
+      { label: "Product1", url: "#products" },
+      { label: "Product2", url: "#products" },
+      { label: "Product3", url: "#products" },
     ],
   },
   {

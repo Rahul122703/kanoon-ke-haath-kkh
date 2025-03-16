@@ -12,9 +12,13 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
-      fontFamily: {
-        montserrat: ["Montserrat"],
-      },
+      
+        fontFamily: {
+          montserrat: ["Montserrat", "sans-serif"], 
+        },
+        
+      
+      
       animation: {
         "bg-scroll": "bgScroll 10s linear infinite",
       },
