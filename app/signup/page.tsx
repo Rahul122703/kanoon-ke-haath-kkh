@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import {signIn} from "next-auth/react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,10 +21,10 @@ const Signup = () => {
   const [hashedOtp, setHashedOtp] = useState('');
   const [expiresAt, setExpiresAt] = useState('');
   const [isVerified, setIsVerified] = useState(false)
-
-
+  const router = useRouter();
+  
   // Register
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: { preventDefault: () => void; }) => {
     e.preventDefault();
 
     const trimmedName = name.trim();
@@ -41,17 +42,17 @@ const Signup = () => {
       return;
     }
   
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedEmail)) {
-      alert("Please enter a valid email address.");
-      return;
-    }
+    // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // if (!emailRegex.test(trimmedEmail)) {
+    //   alert("Please enter a valid email address.");
+    //   return;
+    // }
   
-    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (!passwordRegex.test(trimmedPassword)) {
-      alert("Password must be at least 8 characters long and include a number and special character.");
-      return;
-    }
+    // const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    // if (!passwordRegex.test(trimmedPassword)) {
+    //   alert("Password must be at least 8 characters long and include a number and special character.");
+    //   return;
+    // }
 
     if (trimmedPassword !== trimmedConfirmPassword) {
       alert("Passwords do not match!");
@@ -89,7 +90,8 @@ const Signup = () => {
       }
     
       alert("Registration successful!");
-      window.location.href = "/#";
+      router.push('/#');
+      //window.location.href = "/#";
     } catch (error) {
       console.error("Error during registration:", error);
       alert("An error occurred while registering. Please try again later.");

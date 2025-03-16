@@ -11,6 +11,8 @@ import Testimonial from "@/components/testimonial/testimonial";
 import Pricing from "@/components/pricing/pricing";
 import Sub from "@/components/sub/sub";
 import Footer from "@/components/footer/footer";
+
+
 import "./globals.css";
 
 
@@ -21,7 +23,7 @@ export default function Home() {
         <Navbar />
         <Hero />
         <LanguageSlider />
-        <LanguageButtons active={true}/>
+        <LanguageButtons />
         <CommentCarousel />
         <Cardsection cardData={[]} />
         <ProductList />

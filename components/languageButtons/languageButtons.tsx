@@ -9,7 +9,6 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
-// ✅ Extend Window Interface Properly
 declare global {
   interface Window {
     google?: {
@@ -27,7 +26,6 @@ const LanguageButtons = () => {
   useEffect(() => {
     const addGoogleTranslateScript = () => {
       if (typeof window !== "undefined" && !window.googleTranslateElementInit) {
-        // ✅ Assign the function explicitly to avoid TypeScript error
         (window as any).googleTranslateElementInit = () => {
           if (window.google?.translate?.TranslateElement) {
             new window.google.translate.TranslateElement(
