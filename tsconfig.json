@@ -123,6 +123,6 @@
     "app/blog/blogHero.js",
     "components/blogInfoCard.jsx",
     "app/blog/page.jsx"
-, "components/cardsection/cardsection.jsx"  ],
+, "components/cardsection/cardsection.jsx", "app/postblog/page.jsx"  ],
   "exclude": ["node_modules"]
 }
