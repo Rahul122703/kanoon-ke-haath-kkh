@@ -14,7 +14,7 @@ const ServerError500Page = () => {
         
         <main className="flex-grow flex flex-col justify-center items-center p-8 mt-20">
           <Image
-            src="/resources/servererror500.svg"
+            src="/resources/pages/servererror500.svg"
             alt="Server Error"
             width={400}
             height={300}

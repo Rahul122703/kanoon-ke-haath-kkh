@@ -8,13 +8,13 @@ import Cardsection from "@/components/blogcard/blogCards";
 import ProductList from "@/components/products/products";
 import AboutSection from "@/components/About/about";
 import Testimonial from "@/components/testimonial/testimonial";
-import Pricing from "@/components/pricing/pricing";
+import ContactUs from "@/components/contactus/contactus";
 import Sub from "@/components/sub/sub";
 import Footer from "@/components/footer/footer";
 
-
 import "./globals.css";
 
+import head from "next/head";
 
 export default function Home() {
   return (
@@ -26,10 +26,11 @@ export default function Home() {
         <LanguageButtons />
         <CommentCarousel />
         <Cardsection cardData={[]} />
+
         <ProductList />
-        <AboutSection />
+        <AboutSection/>
         <Testimonial />
-        <Pricing />
+        <ContactUs/>
         <Sub />
         <Footer />
       </AppProvider>

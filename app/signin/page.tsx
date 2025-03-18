@@ -1,7 +1,7 @@
 "use client";
-import React,{ use, useState } from "react";
+import React, { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,12 +12,12 @@ const montserrat = Montserrat({
 });
 
 const Signin = () => {
-  const [username, setUsername] = useState("")
-  const [password, setPassword] = useState("")
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const router = useRouter();
 
   // Login
-  const handleSubmit = async (e: { preventDefault: () => void; }) => {
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
 
     const trimmedUsername = username.trim();
@@ -31,25 +31,24 @@ const Signin = () => {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl :"/#",
+        callbackUrl: "/#",
         username: trimmedUsername,
         password: trimmedPassword,
       });
-  
+
       if (result?.error) {
         alert(`Login failed: ${result.error}`);
         return;
       }
-  
+
       alert("Logged In Successfully!");
-      router.push('/#');
+      router.push("/#");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error in logging user:", error);
       alert("Error in logging user. Please try again later.");
     }
-  };  
-
+  };
 
   return (
     <div
@@ -81,7 +80,7 @@ const Signin = () => {
               </div>
               <div className=" relative top-1">
                 <img
-                  src="/resources/signin_page_shape.svg"
+                  src="/resources/authentication/signin_page_shape.svg"
                   alt="KKH_LOGO"
                   className="object-cover "
                 />
@@ -121,11 +120,11 @@ const Signin = () => {
               </div>
 
               <Image
-                src="/resources/google_signup_page.png"
+                src="/resources/authentication/google_signup_page.png"
                 alt="KKH_LOGO"
                 width={70}
                 height={103}
-                style={{ cursor : 'pointer' }}
+                style={{ cursor: "pointer" }}
                 onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
