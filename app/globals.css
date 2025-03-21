@@ -53,16 +53,27 @@ body::-webkit-scrollbar {
   z-index: 1;
 }
 
-.custom-border {
-  border-width: 4px;
-  border-style: dashed;
-  border-color: #4470f5;
-  border-image-source: repeating-linear-gradient(
-    90deg,
-    #4470f5 0px,
-    #4470f5 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  border-image-slice: 1;
+/* hiding googletranslattor header */
+.goog-te-banner-frame {
+  display: none !important;
 }
+
+.skiptranslate iframe {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  font-size: 0px;
+}
+
+#google_translate_element .goog-te-gadget > div {
+  display: inline-block;
+}
+
+#google_translate_element select {
+  font-size: 16px; 
+  border: 1px solid #ccc;
+  padding: 5px;
+  border-radius: 4px;
+}
+
