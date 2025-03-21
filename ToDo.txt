@@ -1,0 +1,90 @@
+22^ March 25
+use latest env gist try run
+
+add one test user
+add categories & tags
+write latest todo.md
+raise pr both api and this data from your branch check your current branch
+
+12^ March 25
+API for blogs infinte ->
+draw.sql ready
+- seed.ts and data.ts -> cross check meaning from yashas like status what value will come and all
+- add infinite scroll for cards
+- enable api for cards & fetch blogdata
+
+localhost/uploadblog
+
+- edit migrations
+- integration frontend - apis
+
+9^ March 25
+- data.ts blogs
+
+^5 March 25 
+- updated schema, migrations changes after yashsh changes
+- backend api that send blogs batches 10 work with Rahul get or post (write api)
+- research about apis
+- refer rahuls branch for code
+
+
+^2 March 25
+
+- Json
+- Prisma JSON Structure
+- Translation Table
+- Tags, Categories Different
+
+- blogs api send in chunks instead of pagination (infinite scrolling)
+
+
+^26 Feb 25
+
+- default icon in avatar
+- remove case model
+- multiple lang
+(filtering : model changes, blog saving space -longtext in mysql db - prisma update)
+jsonplaceolder typicode 
+
+
+^22 Feb 25
+
+(npx prisma studio for view db)
+prisma generative uml - for viz for prisma
+- Update schema(remove otp model, & data seed file) before merge PR
+- add typescript in apis
+- why again hash otp again?
+- ToDo.md : (add issues, errors, future improvements) create, typescript, error alerts proper
+- error alerts call from file siglesource for every message constant.js file
+keep it for now (no necesary for now)
+
+- keep commits all one by one not all at onece okay
+
+future
+# onboard apis
+# api/search filter
+
+
+^16 Feb 25
+
+Email
+# connect register api & login
+# validate all fileds - password, email, (zod) 
+# alternative for usestate
+# New branch for lang & commit-push (ask yashas)
+### Email Verification
+
+Flow
+- take email
+- use api to send otp
+- save hashed otp to useState or on cache or session on browser with expiry time
+- verify otp using otp
+==== if successful remove is_email_verified & otp model
+
+* Check Security 
+* Check Overall issues
+* Then only finalize
+
+### Add Google Translator on Homepage
+
+connect when click on lang button

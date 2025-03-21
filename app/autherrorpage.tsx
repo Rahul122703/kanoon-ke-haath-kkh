@@ -13,7 +13,7 @@ const AuthErrorPage = () => {
         
         <main className="flex-grow flex flex-col justify-center items-center p-8 mt-20">
           <Image 
-            src="/resources/autherror.svg" 
+            src="/resources/pages/autherror.svg" 
             alt="Authentication Error" 
             width={400} 
             height={300} 
@@ -21,7 +21,7 @@ const AuthErrorPage = () => {
             priority
           />
           <Image 
-            src="/resources/autherrortext.svg" 
+            src="/resources/pages/autherrortext.svg" 
             alt="Authentication Error Text" 
             width={400} 
             height={100} 
