@@ -1,5 +1,7 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +12,44 @@ const montserrat = Montserrat({
 });
 
 const Signin = () => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const router = useRouter();
+
+  // Login
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+
+    const trimmedUsername = username.trim();
+    const trimmedPassword = password.trim();
+
+    if (!trimmedUsername || !trimmedPassword) {
+      alert("Please fill in all required fields");
+      return;
+    }
+
+    try {
+      const result = await signIn("credentials", {
+        redirect: false,
+        callbackUrl: "/#",
+        username: trimmedUsername,
+        password: trimmedPassword,
+      });
+
+      if (result?.error) {
+        alert(`Login failed: ${result.error}`);
+        return;
+      }
+
+      alert("Logged In Successfully!");
+      router.push("/#");
+      //window.location.href = "/#";
+    } catch (error) {
+      console.error("Error in logging user:", error);
+      alert("Error in logging user. Please try again later.");
+    }
+  };
+
   return (
     <div
       className={`parent border border-red h-[100vh] w-full flex flex-row justify-center items-center font-montserrat ${montserrat?.className} bg-[#F9FCFF]`}>
@@ -40,7 +80,7 @@ const Signin = () => {
               </div>
               <div className=" relative top-1">
                 <img
-                  src="/resources/signin_page_shape.svg"
+                  src="/resources/authentication/signin_page_shape.svg"
                   alt="KKH_LOGO"
                   className="object-cover "
                 />
@@ -53,16 +93,18 @@ const Signin = () => {
             </div>
             <form
               action=""
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
               className="flex flex-col items-center justify-evenly px-3 border border-none h-full w-full">
               <input
                 type="text"
                 placeholder="User Name"
+                onChange={(e) => setUsername(e.target.value)}
                 className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
               <input
                 type="password"
                 placeholder="Password"
+                onChange={(e) => setPassword(e.target.value)}
                 className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
 
@@ -78,11 +120,14 @@ const Signin = () => {
               </div>
 
               <Image
-                src="/resources/google_signup_page.png"
+                src="/resources/authentication/google_signup_page.png"
                 alt="KKH_LOGO"
                 width={70}
                 height={103}
+                style={{ cursor: "pointer" }}
+                onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
+
               <div className="border border-none text-sm">
                 Create a new account
                 <span className="text-blue-500 underline ml-1">

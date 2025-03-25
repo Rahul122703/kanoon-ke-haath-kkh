@@ -1,81 +1,49 @@
+"use client";
 import React from "react";
 import Image from "next/image";
 
 const TestimonialCard = () => {
   return (
-    <div
-      className="relative font-montserrat m-auto"
-      style={{
-        width: "1149px",
-        height: "606px",
-        top: "15rem",
-        // left: "196px",
-      }}>
-      {/* Main outer rectangle with light blue background */}
-      <div
-        className="absolute inset-0 rounded-[20px]"
-        style={{ backgroundColor: "#DBE8FC" }}>
-        {/* Image section */}
-        <div
-          className="absolute rounded-l-[20px] overflow-hidden"
-          style={{
-            width: "561px",
-            height: "306px",
-            top: "35px",
-            left: "39px",
-          }}>
+    <div className="flex flex-col w-full max-w-[1149px] mx-auto p-[30px] bg-[#DBE8FC] rounded-2xl shadow-lg mt-12">
+      {/* Top Section: President Image + Quote Box */}
+      <div className="flex flex-col md:flex-row w-full gap-[30px] mb-[30px]">
+        {/* President Box */}
+        <div className="flex-1 md:w-[600px] h-[306px] rounded-2xl overflow-hidden">
           <Image
-            src="/co.svg"
-            alt="Former Vice President giving a speech"
-            fill
-            className="object-cover"
-            priority
+            src="/landingpage/formervicepresident.svg"
+            alt="Former Vice President"
+            width={600}
+            height={306}
+            className="w-full h-full object-cover"
           />
         </div>
 
-        {/* Rectangle 52 - Curved quote mark section */}
-        <div
-          className="absolute"
-          style={{
-            width: "483px",
-            height: "306px",
-            top: "35px",
-            left: "627px",
-            backgroundColor: "#4285F4",
-            borderRadius: "20px",
-          }}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Image
-              src="/double-quote.svg"
-              alt="Double quote"
-              width={120}
-              height={120}
-              className="opacity-80"
-            />
-          </div>
+        {/* Quote Box */}
+        <div className="flex-1 md:w-[444px] h-[306px] bg-[#6096EC] rounded-2xl flex items-center justify-center">
+          <Image
+            src="/landingpage/double-quote.svg"
+            alt="Quote"
+            width={90}
+            height={90}
+            className="object-contain"
+          />
         </div>
+      </div>
 
-        {/* Rectangle 50 - Quote text section */}
-        <div
-          className="absolute rounded-l-[20px] rounded-r-[20px] overflow-hidden"
-          style={{
-            width: "1071px",
-            height: "202px",
-            top: "369px",
-            left: "39px",
-            backgroundColor: "#1967D2",
-          }}>
-          <blockquote className="text-white h-full flex flex-col justify-center px-10">
-            <p className="text-2xl font-light text-center leading-relaxed mb-6 font-montserrat">
-              We are fortunate to have linguistic diversity in the country. Our
-              linguistic diversity is our strength as our languages symbolize
-              our cultural unity.
-            </p>
-            <footer className="text-xl text-center font-montserrat">
-              - <strong>Former Vice President Venkaiah Naidu</strong>
-            </footer>
-          </blockquote>
-        </div>
+      {/* Bottom Section: Quote Text */}
+      <div className="flex flex-col justify-center items-center w-full p-6 bg-[#1967D2] text-center rounded-2xl">
+        <p className="text-white text-lg md:text-xl leading-snug">
+          We are fortunate to have linguistic diversity in the country.
+        </p>
+        <p className="text-white text-lg md:text-xl leading-snug">
+          Our linguistic diversity is our strength as our languages
+        </p>
+        <p className="text-white text-lg md:text-xl leading-snug">
+          symbolize our cultural unity.
+        </p>
+        <p className="text-white text-lg md:text-xl font-bold mt-2">
+          - Former Vice President Venkaiah Naidu
+        </p>
       </div>
     </div>
   );

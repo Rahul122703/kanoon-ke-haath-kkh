@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import sublinks from "./data";
 import Image from "next/image";
 
@@ -15,6 +16,7 @@ import { useGlobalContext } from "../context";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const router = useRouter();
 
   const { isDropdownOpen, setIsDropdownOpen } = useGlobalContext();
 
@@ -28,6 +30,55 @@ const Navbar = () => {
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
+  };
+
+  const handleLinkClick = (url) => {
+    if (!url) return;
+
+    // Get the current pathname
+    const currentPath = window.location.pathname;
+    
+    if (url === '/') {
+      router.push('/');
+    } else if (url.startsWith('/#')) {
+      if (currentPath === '/') {
+        // If we're already on home page, just scroll
+        const element = document.querySelector(url.substring(2));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // If we're on another page, navigate then scroll
+        router.push('/').then(() => {
+          setTimeout(() => {
+            const element = document.querySelector(url.substring(2));
+            if (element) {
+              element.scrollIntoView({ behavior: 'smooth' });
+            }
+          }, 100);
+        });
+      }
+    } else if (url.startsWith('#')) {
+      if (currentPath === '/') {
+        // If we're on home page, just scroll
+        const element = document.querySelector(url);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // If we're on another page, navigate then scroll
+        router.push('/').then(() => {
+          setTimeout(() => {
+            const element = document.querySelector(url);
+            if (element) {
+              element.scrollIntoView({ behavior: 'smooth' });
+            }
+          }, 100);
+        });
+      }
+    } else if (url.startsWith('/')) {
+      router.push(url);
+    }
   };
 
   return (
@@ -51,7 +102,8 @@ const Navbar = () => {
                 className="relative"
                 onMouseLeave={handleDropdownClose}>
                 <a
-                  href="#"
+                  href={item.url || "#"}
+                  onClick={(e) => handleLinkClick(item.url)}
                   onMouseOver={() => handleDropdownToggle(item.page)}
                   className={` ${
                     item.tailwindClass ||
@@ -69,9 +121,9 @@ const Navbar = () => {
                     {item.links.map((link, index) => (
                       <a
                         key={index}
-                        href={link.url}
-                        className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100">
-                        {link.icon}
+                        onClick={() => handleLinkClick(link.url)}
+                        className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer">
+                        {link.icon && link.icon}
                         <span className="ml-2">{link.label}</span>
                       </a>
                     ))}
@@ -102,12 +154,12 @@ const Navbar = () => {
         className={`lg:hidden mt-4 transition-all duration-[1s] overflow-hidden ${
           isMobileMenuOpen ? "max-h-[1000px]" : "max-h-0"
         }`}>
-        <ul className="space-y-4 bg-white shadow-md rounded-md p-4">
+        <ul className="space-y-4 bg-white shadow-md rounded-md p-4 border border-gray-200">
           {sublinks.map((item) => (
             <li key={item.page} className="relative">
               <a
-                href="#"
-                onClick={() => handleDropdownToggle(item.page)}
+                href={item.url || "#"}
+                onClick={(e) => handleLinkClick(item.url)}
                 className={` ${
                   item.tailwindClass ||
                   "text-gray-800 hover:text-blue-500 font-normal flex flex-row items-center"
@@ -124,9 +176,9 @@ const Navbar = () => {
                   {item.links.map((link, index) => (
                     <li key={index}>
                       <a
-                        href={link.url}
-                        className="flex items-center text-gray-700">
-                        {link.icon}
+                        onClick={() => handleLinkClick(link.url)}
+                        className="flex items-center text-gray-700 cursor-pointer">
+                        {link.icon && link.icon}
                         <span className="ml-2">{link.label}</span>
                       </a>
                     </li>

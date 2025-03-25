@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { QuillDeltaToHtmlConverter } from "quill-delta-to-html"; //used this library to render the json ejected data.
 
 export default function BlogPage({ chapters }) {
-  const [activeChapter, setActiveChapter] = useState(chapters[0].chapter);
+  const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
+  const navbarHeight = 80;
 
   useEffect(() => {
     chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
@@ -48,10 +50,35 @@ export default function BlogPage({ chapters }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToChapter = (index) => {
+    const element = chapterRefs.current[index];
+    if (element) {
+      const elementPosition =
+        element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementPosition - navbarHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  // Convert Delta content to HTML
+  const convertDeltaToHTML = (delta) => {
+    try {
+      const converter = new QuillDeltaToHtmlConverter(delta.ops, {});
+      return converter.convert();
+    } catch (error) {
+      console.error("Error converting delta to HTML:", error);
+      return "<p>Invalid content</p>";
+    }
+  };
+
+  console.log("Chapters:", chapters);
+
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
-      <div className="flex  mx-auto mt-10 border border-none">
-        <div className="w-3/4">
+      <div className="flex mx-auto mt-10 border border-none w-full">
+        <div className="w-3/4 border border-none">
           {chapters.map((chapter, index) => (
             <section
               key={chapter.chapter}
@@ -61,61 +88,63 @@ export default function BlogPage({ chapters }) {
               <h2 className="text-2xl font-bold mb-4">
                 Chapter {chapter.chapter}
               </h2>
-              {/* CHAPTER CONTENT */}
               <div
-                className="text-gray-700 space-y-4 text-justify "
-                dangerouslySetInnerHTML={{ __html: chapter.content }}
+                className="text-gray-700 space-y-4 text-justify"
+                dangerouslySetInnerHTML={{
+                  //used this method to render the delta format of the ejection
+                  __html: convertDeltaToHTML(chapter.content),
+                }}
               />
             </section>
           ))}
         </div>
+
         <div className="w-auto border border-none" ref={sidebarRef}>
-          {/* STICKY SIDEBAR FOR CHAPTERS  */}
-          <div className="border border-none sticky top-20 p-4 rounded-lg ">
+          <div className="border border-none sticky top-20 p-4 rounded-lg">
             <div className="border border-none flex flex-row h-auto">
               <div className="w-[2.5%] relative rounded-xl overflow-hidden bg-gray-400">
-                {/* LOADING METER */}
                 <div
                   className="absolute top-0 w-full bg-black transition-all"
                   style={{ height: `${scrollProgress}%` }}></div>
               </div>
               <ul className="ml-2 flex flex-col justify-center">
-                {/* CHAPTERS */}
-                {chapters.map((chapter) => (
+                {chapters.map((chapter, index) => (
                   <li
                     key={chapter.chapter}
                     className={`p-2 cursor-pointer transition-all ${
                       activeChapter === chapter.chapter
                         ? "font-bold"
                         : "font-normal"
-                    }`}>
+                    }`}
+                    onClick={() => scrollToChapter(index)}>
                     Chapter {chapter.chapter}
                   </li>
                 ))}
               </ul>
             </div>
+
             <div className="flex flex-col border border-none py-6 pl-3">
               <div className="border border-none capitalize font-bold">
-                share
+                Share
               </div>
               <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
-              <div className="flex flex-row  border border-none">
+              <div className="flex flex-row border border-none">
                 <Image
-                  src="/resources/bloghero/facebook.svg"
+                  src="/resources/blogpage/bloghero/facebook.svg"
                   alt="facebook"
                   width={30}
                   height={40}
                   className="mr-4"
                 />
                 <Image
-                  src="/resources/bloghero/twitter.svg"
+                  src="/resources/blogpage/bloghero/twitter.svg"
                   alt="twitter"
                   width={30}
                   height={40}
                   className="mr-4"
                 />
                 <Image
-                  src="/resources/bloghero/youtube.svg"
+                  src="/resources/blogpage/bloghero/youtube.svg"
                   alt="youtube"
                   width={30}
                   height={40}
@@ -123,6 +152,7 @@ export default function BlogPage({ chapters }) {
                 />
               </div>
             </div>
+
             <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
               download
             </div>
@@ -130,11 +160,11 @@ export default function BlogPage({ chapters }) {
         </div>
       </div>
 
-      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto">
+      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto mt-6">
         <span className="font-bold">Disclaimer</span>
         <br />
         The views expressed in this blog do not necessarily align with the views
-        of the Vidhi Center for Legal Policy
+        of the Vidhi Center for Legal Policy.
       </div>
     </div>
   );

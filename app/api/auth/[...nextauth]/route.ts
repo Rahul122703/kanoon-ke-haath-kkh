@@ -36,6 +36,7 @@ const authOption: NextAuthOptions={
                 password: { label: "Password", type: "password" }
               },
             async authorize(credentials,req) {
+                //console.log(credentials)
                 if (!credentials) return null;
                 const { username, password } = credentials;
             
@@ -47,6 +48,7 @@ const authOption: NextAuthOptions={
                     if (!user) {
                         throw new Error("User not found");
                     }
+                    
             
                     const passwordMatch = await bcrypt.compare(password, user.password as string );
                     if (!passwordMatch) {
@@ -70,6 +72,7 @@ const authOption: NextAuthOptions={
     ],
     callbacks:{
         async signIn({account, profile}) {
+            console.log('signin',account,profile)
             if (account?.provider === 'google' && profile?.email) {
             // if (!profile?.email){
             //     throw new Error("No Profile")

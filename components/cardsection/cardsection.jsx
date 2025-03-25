@@ -6,7 +6,6 @@ import CardReadMore from "../card/cardReadMore";
 import SearchBar from "../searchbar/searchbar";
 
 const Cardsection = ({ cardData }) => {
-  console.log(cardData);
   return (
     <div className="flex flex-col items-center gap-8 border border-green w-full m-auto font-montserrat bg-[#F6F6F6] pb-[4rem]">
       {cardData.map((section, index) => (
