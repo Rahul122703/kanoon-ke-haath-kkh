@@ -11,6 +11,7 @@ import SmallLoader from "@/components/loaders/SmallLoader";
 import FiltersData from "./FiltersData";
 import { Montserrat } from "@next/font/google";
 import { AppProvider } from "@/components/context";
+import { useSession } from "next-auth/react";  //  Import session hook
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -24,6 +25,9 @@ interface Post {
 }
 
 const UploadBlog: React.FC = () => {
+  const { data: session } = useSession();  //  Get session data
+  const isAdmin = session?.user?.role === "admin";  //  Check if user is admin
+
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -52,19 +56,27 @@ const UploadBlog: React.FC = () => {
       <Navbar />
       <div
         className={`font-montserrat w-full flex flex-col items-center border border-none mt-[5.1rem] transform translate-x-1/50 ${montserrat.className} bg-[#f9fcff]`}>
+
         <div className="font-normal mt-4">A MULTILINGUAL LEGAL BLOG</div>
         <hr className="flex-1 border-t-1 border-gray-400 w-full mt-2" />
         <div className="font-bold mt-4 mb-6 text-2xl">Upload the Blog</div>
-        <UploadCard />
+
+        {/* Show Upload Form Only for Admins */}
+        {isAdmin ? (
+          <UploadCard />
+        ) : (
+          <p className="text-red-500">Only admins can upload blogs.</p>
+        )}
+
       </div>
 
       <div
         className={`font-montserrat flex flex-col items-center border border-none mt-[3rem] transform translate-x-1/50 ${montserrat.className} mx-auto w-full max-w-[108rem] `}>
         <div className="text-3xl text-black self-start capitalize font-bold my-6 mx-[4rem]">
-          blogs
+          Blogs
         </div>
 
-        <div className="flex flex-row justify-between  w-full px-[4rem] border border-none">
+        <div className="flex flex-row justify-between w-full px-[4rem] border border-none">
           <InfiniteScroll
             dataLength={posts.length}
             next={fetchMoreData}
@@ -90,7 +102,7 @@ const UploadBlog: React.FC = () => {
 
           <div className="border border-none flex flex-col w-[18rem] px-4 sticky top-20 self-start">
             <div className="text-2xl text-black self-start capitalize font-bold">
-              filter
+              Filter
             </div>
             <hr className="border-t border-gray-300 " />
             <Filters FiltersData={FiltersData} />

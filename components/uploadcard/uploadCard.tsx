@@ -2,6 +2,23 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import { title } from "process";
+import { Content } from "@next/font/google";
+
+const handleUpload = async () => {
+  const response = await fetch("/api/uploadblog", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, content}),
+  });
+
+  const data = await response.json();
+  if (response.ok) {
+      alert("Blog uploaded successfully!");
+  } else {
+      alert(data.error || "Failed to upload blog.");
+  }
+};
 
 const UploadCard = () => {
   const fileInputRef = useRef(null);

@@ -1,134 +1,100 @@
-import  prisma  from '@/lib/prisma';
-import { session } from '@/lib/session';
+import prisma from '@/lib/prisma';
 import { NextAuthOptions } from "next-auth";
 import NextAuth from "next-auth";
 import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcrypt';
 
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!;
 
-
-const authOption: NextAuthOptions={
-    session:{
-        strategy:'jwt',
-        maxAge: 2*60*60, // 1 * 24 * 60 * 60
+export const authOption: NextAuthOptions = {  // Ensure it's exported properly
+    session: {
+        strategy: 'jwt',
+        maxAge: 2 * 60 * 60, // 2 hours
     },
-    providers:[
-        // Google Auth
+    providers: [
         GoogleProvider({
-            clientId:GOOGLE_CLIENT_ID,
-            clientSecret:GOOGLE_CLIENT_SECRET,
+            clientId: GOOGLE_CLIENT_ID,
+            clientSecret: GOOGLE_CLIENT_SECRET,
             authorization: {
                 params: {
-                  prompt: "consent",
-                  access_type: "offline",
-                  response_type: "code"
+                    prompt: "consent",
+                    access_type: "offline",
+                    response_type: "code"
                 },
             }
         }),
-        // Email-Pass Auth
         CredentialsProvider({
             name: 'Credentials',
             credentials: {
-                username: { label: "Username", type: "text", placeholder: "jsmith" },
+                email: { label: "Email", type: "text", placeholder: "jsmith" },
                 password: { label: "Password", type: "password" }
-              },
-            async authorize(credentials,req) {
-                //console.log(credentials)
+            },
+            async authorize(credentials) {
                 if (!credentials) return null;
-                const { username, password } = credentials;
-            
+                const { email, password } = credentials;
+
                 try {
                     const user = await prisma.user.findUnique({
-                        where: { name:username },
+                        where: { email },
                     });
-            
+
                     if (!user) {
+                        console.log("User not found in DB");
                         throw new Error("User not found");
                     }
-                    
-            
-                    const passwordMatch = await bcrypt.compare(password, user.password as string );
-                    if (!passwordMatch) {
-                        throw new Error("Invalid credentials");
+
+                    const isValidPassword = await bcrypt.compare(password, user.password);
+                    if (!isValidPassword) {
+                        console.error("Invalid password for:", email);
+                        return null;
                     }
-            
+
                     return {
                         id: user.user_id.toString(),
                         name: user.name,
                         email: user.email,
                         avatar: user.avatar,
+                        role: user.role,  // Include role in user object
                     };
                 } catch (error) {
                     console.error("Authorization error:", error);
                     throw new Error("Invalid credentials");
                 }
             }
-                       
         }),
-
     ],
-    callbacks:{
-        async signIn({account, profile}) {
-            console.log('signin',account,profile)
-            if (account?.provider === 'google' && profile?.email) {
-            // if (!profile?.email){
-            //     throw new Error("No Profile")
-            // }
-
-            await prisma.user.upsert({
-                where:{
-                    email: profile.email,
-                },
-                create: {
-                    email: profile.email,
-                    name: profile.name as string, 
-                    avatar: profile.image,
-                },
-                update: {
-                    name: profile.name,
-                    avatar: profile.image,
-                },
-            })
-        }
-            
-            return true
-        },
-
+    callbacks: {
         async jwt({ token, user }) {
             if (user) {
                 const dbUser = await prisma.user.findUnique({
                     where: { email: token.email as string },
                 });
                 if (dbUser) {
-                    token.id = dbUser.user_id;
+                    token.id = Number(dbUser.user_id);
+                    token.role = dbUser.role; // Store role in JWT
                 }
             }
             return token;
         },
 
-
-        async session({ session, token }: any) {
+        async session({ session, token }) {
             if (token?.id) {
-              session.user = {
-                ...session.user,
-                user_id: token.id,
-              };
+                session.user = {
+                    ...session.user,
+                    user_id: Number(token.id),
+                    role: token.role, // Ensure role is stored in session
+                };  
             }
             return session;
-          }          
+        }
     },
     pages: {
         signIn: '/signup',
-        // signOut: '/auth/signout',
-        // error: '/auth/error', // Error code passed in query string as ?error=
-        // verifyRequest: '/auth/verify-request', // (used for check email message)
-        // newUser: '/auth/new-user' // New users will be directed here on first sign in (leave the property out if not of interest)
-      }
-}
+    }
+};
 
-
-const handler = NextAuth(authOption)
-export { handler as GET, handler as POST }
+const handler = NextAuth(authOption);
+export { handler as GET, handler as POST };
+export default authOption; // Ensure default export for `import authOption from ...`
