@@ -29,9 +29,10 @@ const UploadBlog: React.FC = () => {
   const [hasMore, setHasMore] = useState(true);
 
   const fetchMoreData = async () => {
-    const response = await fetch(
-      `https://jsonplaceholder.typicode.com/posts?_limit=3&_page=${page}`
-    );
+    // const response = await fetch(
+    //   `https://jsonplaceholder.typicode.com/posts?_limit=3&_page=${page}`
+    // );
+    const response = await fetch(`/api/v1/blogs?page=${page}&limit=3`);
     const data: Post[] = await response.json();
 
     if (data.length === 0) {
