@@ -60,6 +60,7 @@ const authOption: NextAuthOptions={
                         name: user.name,
                         email: user.email,
                         avatar: user.avatar,
+                        role: user.role,
                     };
                 } catch (error) {
                     console.error("Authorization error:", error);
@@ -104,6 +105,7 @@ const authOption: NextAuthOptions={
                 });
                 if (dbUser) {
                     token.id = dbUser.user_id;
+                    token.role = dbUser.role;
                 }
             }
             return token;
@@ -115,6 +117,7 @@ const authOption: NextAuthOptions={
               session.user = {
                 ...session.user,
                 user_id: token.id,
+                role: token.role
               };
             }
             return session;
