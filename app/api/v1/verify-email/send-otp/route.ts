@@ -16,7 +16,7 @@ export async function POST(request:Request) {
 
     // Resend API
     const response = await resend.emails.send({
-      from: 'KKH <onboarding@resend.dev>',
+      from: 'KKH <onboarding@kanoonkehaath.in>',  //<onboarding@resend.dev>
       to: [email],
       subject: 'Verify Your Email',
       react: await EmailTemplate({ firstName: email, otp }),
