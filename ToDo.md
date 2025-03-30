@@ -2,7 +2,8 @@
 
 # Add here Issues/Errors/Future Enhancements
 
-- Follow Typescript 
-- Error Msg from constant.js, should be properly structured & understandable.
-- Alternative for saving hashedOTP in frontend rather than useState
-- Email Auth Provider
+- Follow TypeScript best practices
+- Ensure error messages in constant.js are structured & clear
+- Alternative for storing hashed OTP in frontend instead of useState
+- Implement email authentication provider
+- API free quota trigger handling(vercel)
