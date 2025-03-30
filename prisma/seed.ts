@@ -14,33 +14,12 @@ async function hashPasswords(users: UserType[]) {
   );
 }
 
+
+
 async function main() { 
+  //run npx prisma migrate dev for inititalizing new schema then npx prisma db seed for seeding
+  //npx prisma migrate reset for resetting if you have the updated schema it also runds the seed file for you  
   try {
-    await prisma.translations.deleteMany();
-    await prisma.blog_Categories.deleteMany();
-    await prisma.blog_Tags.deleteMany();
-    await prisma.categories.deleteMany();
-    await prisma.tags.deleteMany();
-    await prisma.cases.deleteMany();
-    await prisma.acts.deleteMany();
-    await prisma.articles.deleteMany();
-    await prisma.blogs.deleteMany();
-    await prisma.user.deleteMany();
-    console.log("Previous data removed");
-
-    // Reset auto-increment sequences
-    await prisma.$executeRaw`ALTER TABLE User AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Blogs AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Cases AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Acts AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Articles AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Translations AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Categories AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Tags AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Blog_Categories AUTO_INCREMENT = 1`;
-    await prisma.$executeRaw`ALTER TABLE Blog_Tags AUTO_INCREMENT = 1`;
-    console.log("Auto-increment sequences reset successfully");
-
     const user_data = await hashPasswords(users);
     await prisma.user.createMany({ data: user_data });
     await prisma.blogs.createMany({ data: blogs });
