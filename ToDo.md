@@ -7,3 +7,4 @@
 - Alternative for storing hashed OTP in frontend instead of useState
 - Implement email authentication provider
 - API free quota trigger handling(vercel)
+- No logout option available 
