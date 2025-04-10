@@ -11,7 +11,7 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ imgSrc, caption, info }) => {
   const truncateText = (text: string, limit: number) =>
-    text.length > limit ? text.slice(0, limit) + "..." : text;
+    text?.length > limit ? text.slice(0, limit) + "..." : text;
 
   return (
     <div
