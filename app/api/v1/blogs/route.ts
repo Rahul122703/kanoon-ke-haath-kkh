@@ -5,60 +5,39 @@ import { authOption } from "@/app/api/auth/[...nextauth]/route";
 
 const prisma = new PrismaClient();
 
+// GET paginated blogs
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get("page") || "1", 10);
+    const limit = 3;
+    const skip = (page - 1) * limit;
 
-// import { PrismaClient } from "@prisma/client";
-// import { NextResponse } from "next/server";
+    const blogs = await prisma.blogs.findMany({
+      where: { status: true },
+      select: {
+        blog_id: true,
+        Translations: {
+          where: { language_code: "en" },
+          select: { title: true, content: true },
+        },
+      },
+      skip,
+      take: limit,
+      orderBy: { publish_date: "asc" },
+    });
 
-// const prisma = new PrismaClient();
+    const formattedBlogs = blogs.map((blog) => ({
+      id: blog.blog_id,
+      title: blog.Translations[0]?.title || "Untitled",
+      body: blog.Translations[0]?.content || "No content",
+    }));
 
-// // GET paginated blogs for infinite scrolling
-// export async function GET(req: Request) {
-//   try {
-//     const { searchParams } = new URL(req.url);
-//     const page = parseInt(searchParams.get("page") || "1", 10);
-//     const limit = 3;
-//     const skip = (page - 1) * limit;
-
-//     const blogs = await prisma.blogs.findMany({
-//       where: { status: true },
-//       select: {
-//         blog_id: true,
-//         Translations: {
-//           where: { language_code: "en" },
-//           select: { title: true, content: true },
-//         },
-//       },
-//       skip,
-//       take: limit,
-//       orderBy: { publish_date: "asc" },
-//     });
-
-//     const formattedBlogs = blogs.map((blog) => ({
-//       id: blog.blog_id,
-//       title: blog.Translations[0]?.title || "Untitled",
-//       body: blog.Translations[0]?.content || "No content",
-//     }));
-
-//     return NextResponse.json(formattedBlogs, { status: 200 });
-//   } catch (error) {
-//     console.error("Error fetching blogs:", error);
-//     return NextResponse.json([], { status: 500 });
-//   }
-// }
-
-
-// GET & POST Existing APIs
-
-
-// GET all blogs
-export async function GET() {
-  const blogs = await prisma.blogs.findMany();
-
-  if (blogs.length === 0) {
-    return NextResponse.json({ message: "No data in blogs" });
+    return NextResponse.json(formattedBlogs, { status: 200 });
+  } catch (error) {
+    console.error("Error fetching blogs:", error);
+    return NextResponse.json([], { status: 500 });
   }
-
-  return NextResponse.json(blogs);
 }
 
 // POST a new blog
