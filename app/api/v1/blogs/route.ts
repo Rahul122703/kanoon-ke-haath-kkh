@@ -64,22 +64,22 @@ export async function GET() {
 // POST a new blog
 export async function POST(request: Request) {
   try {
-    const sessoin = await getServerSession(authOption)
-    console.log("This is the session: ", sessoin)
+    const session = await getServerSession(authOption)
+    console.log("This is the session: ", session)
     
     // Parse the request body
     const body = await request.json();
 
     console.log("Request Body:", body);
 
-    if(!sessoin || !sessoin.user){
+    if(!session || !session.user){
       return NextResponse.json(
         { error: "Login first." },
         { status: 400 }
       );
     }
 
-    if(sessoin.user.role != 'ADMIN'){
+    if(session.user.role != 'ADMIN'){
       return NextResponse.json(
         { error: "You're not an admin so you can't access this route" },
         { status: 400 }

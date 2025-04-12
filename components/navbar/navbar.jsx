@@ -4,21 +4,36 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import sublinks from "./data";
 import Image from "next/image";
-
+import { signOut, useSession } from "next-auth/react";
 import { Montserrat } from "@next/font/google";
+import { useGlobalContext } from "../context";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "700"],
 });
 
-import { useGlobalContext } from "../context";
-
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
-
+  const { data: session } = useSession(); //  Get session
   const { isDropdownOpen, setIsDropdownOpen } = useGlobalContext();
+
+  const new_sublinks = sublinks.reduce((acc, item) => {
+    // Skip login/register if user is logged in
+    if (item.page.toLowerCase() === "login/register" && session) return acc;
+  
+    acc.push(item);
+    return acc;
+  }, []);
+
+  if (session) { // add logout button to the sublinks if the user is logged in 
+    new_sublinks.push({
+      page: "Logout",
+      links: [],
+      url: '/signout'
+    });
+  }
 
   const handleDropdownToggle = (page) => {
     setIsDropdownOpen((prev) => (prev === page ? null : page));
@@ -35,50 +50,56 @@ const Navbar = () => {
   const handleLinkClick = (url) => {
     if (!url) return;
 
-    // Get the current pathname
     const currentPath = window.location.pathname;
-    
-    if (url === '/') {
-      router.push('/');
-    } else if (url.startsWith('/#')) {
-      if (currentPath === '/') {
-        // If we're already on home page, just scroll
+
+    if (url === "/") {
+      router.push("/");
+    } else if (url.startsWith("/#")) {
+      if (currentPath === "/") {
         const element = document.querySelector(url.substring(2));
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
-        // If we're on another page, navigate then scroll
-        router.push('/').then(() => {
+        router.push("/").then(() => {
           setTimeout(() => {
             const element = document.querySelector(url.substring(2));
             if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
+              element.scrollIntoView({ behavior: "smooth" });
             }
           }, 100);
         });
       }
-    } else if (url.startsWith('#')) {
-      if (currentPath === '/') {
-        // If we're on home page, just scroll
+    } else if (url.startsWith("#")) {
+      if (currentPath === "/") {
         const element = document.querySelector(url);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
-        // If we're on another page, navigate then scroll
-        router.push('/').then(() => {
+        router.push("/").then(() => {
           setTimeout(() => {
             const element = document.querySelector(url);
             if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
+              element.scrollIntoView({ behavior: "smooth" });
             }
           }, 100);
         });
       }
-    } else if (url.startsWith('/')) {
-      router.push(url);
+    } else if (url.startsWith("/")) {
+
+      if(url == '/signout'){
+        handleLogout()
+        router.push('/')
+      }
+      else{
+        router.push(url);
+      }
     }
+  };
+
+  const handleLogout = () => {
+    signOut(); // Log the user out
   };
 
   return (
@@ -96,16 +117,19 @@ const Navbar = () => {
 
         <div className="flex justify-center align-center items-center lg:justify-between border border-none">
           <ul className="hidden lg:flex space-x-6 items-center border border-none lg:mr-9">
-            {sublinks.map((item) => (
+            {new_sublinks.map((item) => (
               <li
                 key={item.page}
                 className="relative"
                 onMouseLeave={handleDropdownClose}>
                 <a
                   href={item.url || "#"}
-                  onClick={(e) => handleLinkClick(item.url)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(item.url);
+                  }}
                   onMouseOver={() => handleDropdownToggle(item.page)}
-                  className={` ${
+                  className={`${
                     item.tailwindClass ||
                     "text-gray-800 hover:text-blue-500 font-normal flex flex-row items-center font-montserrat"
                   }`}>
@@ -131,7 +155,8 @@ const Navbar = () => {
                 )}
               </li>
             ))}
-          </ul>
+          </ul> 
+
           <div>
             <Image
               src="/resources/random_person.png"
@@ -150,17 +175,21 @@ const Navbar = () => {
         </button>
       </div>
 
+      {/* Mobile menu */}
       <div
         className={`lg:hidden mt-4 transition-all duration-[1s] overflow-hidden ${
           isMobileMenuOpen ? "max-h-[1000px]" : "max-h-0"
         }`}>
         <ul className="space-y-4 bg-white shadow-md rounded-md p-4 border border-gray-200">
-          {sublinks.map((item) => (
+          {new_sublinks.map((item) => (
             <li key={item.page} className="relative">
               <a
                 href={item.url || "#"}
-                onClick={(e) => handleLinkClick(item.url)}
-                className={` ${
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(item.url);
+                }}
+                className={`${
                   item.tailwindClass ||
                   "text-gray-800 hover:text-blue-500 font-normal flex flex-row items-center"
                 }`}>
