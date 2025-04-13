@@ -70,7 +70,7 @@ const Signin = () => {
             a multilingual legal blog
           </div>
         </div>
-        <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[60%] mt-[3rem]  overflow-hidden rounded-3xl">
+        <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[70%] mt-[3rem]  overflow-hidden rounded-3xl">
           <div className="w-[70%] h-full p-2 pr-0 bg-[#F9FCFF]">
             <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full bg-[#F9FCFF]">
               <div className="border border-none text-white font-bold mt-[1rem] ml-[1rem] text-4xl uppercase">
@@ -128,7 +128,7 @@ const Signin = () => {
                 onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
-              <div className="border border-none text-sm">
+              <div className="border border-none text-sm mb-5">
                 Create a new account
                 <span className="text-blue-500 underline ml-1">
                   <Link href="/signup">Click here</Link>

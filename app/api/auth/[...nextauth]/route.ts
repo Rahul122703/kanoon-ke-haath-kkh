@@ -10,7 +10,7 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!
 
 
-const authOption: NextAuthOptions={
+export const authOption: NextAuthOptions={
     session:{
         strategy:'jwt',
         maxAge: 2*60*60, // 1 * 24 * 60 * 60
@@ -60,6 +60,7 @@ const authOption: NextAuthOptions={
                         name: user.name,
                         email: user.email,
                         avatar: user.avatar,
+                        role: user.role,
                     };
                 } catch (error) {
                     console.error("Authorization error:", error);
@@ -104,6 +105,7 @@ const authOption: NextAuthOptions={
                 });
                 if (dbUser) {
                     token.id = dbUser.user_id;
+                    token.role = dbUser.role;
                 }
             }
             return token;
@@ -115,6 +117,7 @@ const authOption: NextAuthOptions={
               session.user = {
                 ...session.user,
                 user_id: token.id,
+                role: token.role
               };
             }
             return session;
