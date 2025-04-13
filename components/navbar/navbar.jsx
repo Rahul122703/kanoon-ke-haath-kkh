@@ -159,7 +159,7 @@ const Navbar = () => {
 
           <div>
             <Image
-              src="/resources/random_person.png"
+              src={session?.user?.avatar || "/resources/default_avatar.png"}
               alt="KKH_LOGO"
               width={50}
               height={73}
