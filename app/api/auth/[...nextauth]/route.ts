@@ -114,7 +114,7 @@ export const authOptions: NextAuthOptions = {
     }
 };
 
-// ✅ Export named methods instead of default export
+//Export named methods instead of default export
 const handler = NextAuth(authOptions);
 export const GET = handler;
 export const POST = handler;

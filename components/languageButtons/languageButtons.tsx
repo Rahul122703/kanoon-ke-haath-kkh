@@ -26,7 +26,7 @@ const LanguageButtons = () => {
   useEffect(() => {
     const addGoogleTranslateScript = () => {
       if (typeof window !== "undefined" && !window.googleTranslateElementInit) {
-        (window as any).googleTranslateElementInit = () => {
+        window.googleTranslateElementInit = () => {
           if (window.google?.translate?.TranslateElement) {
             new window.google.translate.TranslateElement(
               { pageLanguage: "en" },
@@ -34,7 +34,7 @@ const LanguageButtons = () => {
             );
           }
         };
-
+  
         const script = document.createElement("script");
         script.src =
           "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
@@ -42,18 +42,37 @@ const LanguageButtons = () => {
         document.body.appendChild(script);
       }
     };
-
+  
     addGoogleTranslateScript();
+  
+    // Load previously selected language
+    const savedLangCode = localStorage.getItem("selectedLangCode");
+    const savedLangIndex = localStorage.getItem("selectedLangIndex");
+  
+    if (savedLangCode && savedLangIndex) {
+      setActive(Number(savedLangIndex));
+      const interval = setInterval(() => {
+        const googleFrame = document.querySelector(".goog-te-combo") as HTMLSelectElement;
+        if (googleFrame) {
+          googleFrame.value = savedLangCode;
+          googleFrame.dispatchEvent(new Event("change"));
+          clearInterval(interval);
+        }
+      }, 500); // Wait for the dropdown to render
+    }
   }, []);
-
+  
   const handleLanguageChange = (langCode: string, index: number) => {
     setActive(index);
+    localStorage.setItem("selectedLangCode", langCode);
+    localStorage.setItem("selectedLangIndex", index.toString());
+  
     const googleFrame = document.querySelector(".goog-te-combo") as HTMLSelectElement;
     if (googleFrame) {
       googleFrame.value = langCode;
       googleFrame.dispatchEvent(new Event("change"));
     }
-  };
+  }; 
 
   return (
     <div className={`flex flex-col items-center mt-[3rem] font-montserrat ${montserrat.className}`}>
