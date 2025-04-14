@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import { Montserrat } from "@next/font/google";
 const montserrat = Montserrat({
@@ -15,7 +16,7 @@ const Signin = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
-
+  const [showPassword, setShowPassword] = useState(false);
   // Login
   const handleSubmit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -101,16 +102,24 @@ const Signin = () => {
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
-              <input
-                type="password"
-                placeholder="Password"
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
-              />
+              <div className="border border-none flex flex-row justify-between w-full relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password" //123
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                />
+                <button
+                  type="button"
+                  className="border border-none absolute right-2"
+                  onClick={() =>
+                    setShowPassword((currentStateValue) => !currentStateValue)
+                  }>
+                  {showPassword ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
 
-              <button
-                type="submit"
-                className="bg-[#4470F5] text-white font-bold uppercase py-1 px-28 rounded-2xl">
+              <button className="bg-[#4470F5] text-white font-bold uppercase py-1 px-28 rounded-2xl">
                 Submit
               </button>
               <div className="border border-none capitalize font-bold mt-[1rem] flex items-center justify-center w-full">

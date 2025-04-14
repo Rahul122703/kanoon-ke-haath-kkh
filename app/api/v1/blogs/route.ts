@@ -74,8 +74,6 @@ export async function POST(request: Request) {
 
     // Validate required fields (excluding reviewer)
     if (
-      !tracking_id ||
-      !reading_time ||
       !user_id ||
       !translation?.language_code ||
       !translation?.title ||
@@ -96,7 +94,7 @@ export async function POST(request: Request) {
         publish_date: publish_date ? new Date(publish_date) : new Date(),
         score: score || 0.0,
         tracking_id,
-        reading_time,
+        reading_time: reading_time || 0,
         reviewer: reviewer || "",
         user_id,
         Translations: {
