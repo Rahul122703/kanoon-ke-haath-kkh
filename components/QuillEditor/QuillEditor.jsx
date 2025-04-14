@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import "quill/dist/quill.snow.css";
 
-export default function ChapterEditor() {
+export default function ChapterEditor({ userId }) {
   const [chapters, setChapters] = useState([{ chapter: 1, content: "" }]);
   const editorRefs = useRef([]);
   const [quillInstances, setQuillInstances] = useState([]);
-  const [title, setTitle] = useState(""); // State for blog title
-  const [reviewer, setReviewer] = useState(""); // State for reviewer
-  const [readingTime, setReadingTime] = useState(0); // State for reading time
+  const [title, setTitle] = useState("");
+  const [reviewer, setReviewer] = useState("");
+  const [readingTime, setReadingTime] = useState(0);
 
   useEffect(() => {
     const initEditors = async () => {
@@ -51,7 +51,6 @@ export default function ChapterEditor() {
     initEditors();
   }, [chapters.length]);
 
-  // Image Upload Handler for Cloudinary
   const imageHandler = async (quill) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
@@ -64,22 +63,18 @@ export default function ChapterEditor() {
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("upload_preset", "your_upload_preset"); // Replace with your Cloudinary preset
-      formData.append("cloud_name", "your_cloud_name"); // Replace with your Cloudinary cloud name
+      formData.append("upload_preset", "your_upload_preset");
+      formData.append("cloud_name", "your_cloud_name");
 
       try {
-        const response = await fetch(
-          "/api/v1/image-upload", // Replace with your Cloudinary endpoint
-          {
-            method: "POST",
-            body: formData,
-          }
-        );
+        const response = await fetch("/api/v1/image-upload", {
+          method: "POST",
+          body: formData,
+        });
 
         const data = await response.json();
         const imageUrl = data.secure_url;
 
-        // Insert uploaded image into Quill editor
         const range = quill.getSelection();
         quill.insertEmbed(range.index, "image", imageUrl);
       } catch (error) {
@@ -89,11 +84,7 @@ export default function ChapterEditor() {
   };
 
   const addChapter = () => {
-    const nextChapterNumber = chapters.length + 1;
-    setChapters((prev) => [
-      ...prev,
-      { chapter: nextChapterNumber, content: "" },
-    ]);
+    setChapters((prev) => [...prev, { chapter: prev.length + 1, content: "" }]);
   };
 
   const handleSubmit = async () => {
@@ -102,21 +93,19 @@ export default function ChapterEditor() {
       content: quillInstances[index]?.getContents() || {},
     }));
 
-    // Data to be sent to the API
     const blogData = {
-      title,
+      tracking_id: 123,
       reviewer,
       reading_time: readingTime,
-      tracking_id: 123,
-      user_id: 1,
+      title,
+      user_id: userId,
       translation: {
         language_code: "en",
-        title: title,
+        title,
         content: postedData,
       },
     };
 
-    // Send the data to the API
     try {
       const response = await fetch("/api/v1/blogs", {
         method: "POST",
@@ -127,15 +116,14 @@ export default function ChapterEditor() {
       });
 
       const result = await response.json();
+
       if (response.ok) {
-        console.log("Blog created successfully:", result);
-        // Redirect or notify the user
-        window.location.href = "/blog"; // Redirect to the blog page
+        console.log("Blog created:", result);
       } else {
-        console.error("Error creating blog:", result);
+        console.error("Failed:", result);
       }
     } catch (error) {
-      console.error("Error posting data to the API:", error);
+      console.error("Error:", error);
     }
   };
 
@@ -146,59 +134,57 @@ export default function ChapterEditor() {
           Create Blog Chapters
         </h1>
 
-        {/* New Inputs Section */}
         <div className="mb-6 space-y-4">
           <div>
             <label
-              className="block text-gray-700 font-medium mb-1"
-              htmlFor="title">
+              htmlFor="title"
+              className="block text-gray-700 font-medium mb-1">
               Blog Title
             </label>
             <input
-              type="text"
               id="title"
+              type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
               placeholder="Enter blog title"
             />
           </div>
 
           <div>
             <label
-              className="block text-gray-700 font-medium mb-1"
-              htmlFor="reviewer">
+              htmlFor="reviewer"
+              className="block text-gray-700 font-medium mb-1">
               Reviewer
             </label>
             <input
-              type="text"
               id="reviewer"
+              type="text"
               value={reviewer}
               onChange={(e) => setReviewer(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
               placeholder="Enter reviewer name"
             />
           </div>
 
           <div>
             <label
-              className="block text-gray-700 font-medium mb-1"
-              htmlFor="readingTime">
+              htmlFor="readingTime"
+              className="block text-gray-700 font-medium mb-1">
               Reading Time (in minutes)
             </label>
             <input
-              type="number"
               id="readingTime"
+              type="number"
               value={readingTime}
               onChange={(e) => setReadingTime(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. 5"
               min="1"
             />
           </div>
         </div>
 
-        {/* Chapter Editors */}
         {chapters.map((chapter, index) => (
           <div
             key={index}
@@ -216,12 +202,12 @@ export default function ChapterEditor() {
         <div className="flex justify-between items-center mt-6">
           <button
             onClick={addChapter}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md shadow-md transition duration-200">
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md shadow-md">
             + Add Chapter
           </button>
           <button
             onClick={handleSubmit}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md shadow-md transition duration-200">
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md shadow-md">
             Submit
           </button>
         </div>
