@@ -241,8 +241,8 @@ const Signup = () => {
               <div className="border border-none flex flex-row justify-between w-full relative">
                 <input
                   type={showPassword2 ? "text" : "password"}
-                  placeholder="Password" //123
-                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Confirm password" //123
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
                 />
                 <button
