@@ -73,13 +73,13 @@ const LanguageButtons = () => {
               className={`rounded-full px-4 py-2 w-full text-center ${
                 index === active ? "bg-[#4470F5] text-white" : "bg-white"
               }`}>
-              <span className={`text-lg font-medium ${index === active ? "text-white" : "text-black-500"}`}>
+              <span className={`text-lg font-medium notranslate ${index === active ? "text-white" : "text-black-500"}`}>
                 {lang.languageNameInEnglish}
               </span>
               {lang.nativeScript && (
                 <>
                   {" | "}
-                  <span className={`font-semibold ${index === active ? "text-white" : "text-black-500"}`}>
+                  <span className={`font-semibold notranslate ${index === active ? "text-white" : "text-black-500"}`}>
                     {lang.nativeScript}
                   </span>
                 </>

@@ -5,18 +5,18 @@ import GoogleProvider from 'next-auth/providers/google';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcrypt';
 
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!;
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!;
-
-export const authOption: NextAuthOptions = {  // Ensure it's exported properly
+export const authOptions: NextAuthOptions = {
     session: {
         strategy: 'jwt',
         maxAge: 2 * 60 * 60, // 2 hours
     },
+   // jwt: {
+     //   encryption: false,  // Add this line
+      //},
     providers: [
         GoogleProvider({
-            clientId: GOOGLE_CLIENT_ID,
-            clientSecret: GOOGLE_CLIENT_SECRET,
+            clientId: process.env.GOOGLE_CLIENT_ID!,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
             authorization: {
                 params: {
                     prompt: "consent",
@@ -28,52 +28,71 @@ export const authOption: NextAuthOptions = {  // Ensure it's exported properly
         CredentialsProvider({
             name: 'Credentials',
             credentials: {
-                email: { label: "Email", type: "text", placeholder: "jsmith" },
+                email: { label: "Email", type: "text", placeholder: "jsmith@example.com" },
                 password: { label: "Password", type: "password" }
             },
-            async authorize(credentials) {
-                if (!credentials) return null;
-                const { email, password } = credentials;
-
+            async authorize(credentials: { email?: string; password?: string; username?: string }) {
+                console.log("Received credentials:", credentials);
+            
+                // Extract email properly, supporting both `email` and `username`
+                const email = credentials.email || (credentials as any).username; // Type assertion for flexibility
+                const password = credentials.password;
+            
+                if (!email || !password) {
+                    console.error("Missing email or password.");
+                    return null;
+                }
+            
                 try {
                     const user = await prisma.user.findUnique({
                         where: { email },
                     });
-
+            
                     if (!user) {
-                        console.log("User not found in DB");
-                        throw new Error("User not found");
-                    }
-
-                    const isValidPassword = await bcrypt.compare(password, user.password);
-                    if (!isValidPassword) {
-                        console.error("Invalid password for:", email);
+                        console.log("User not found in DB:", email);
                         return null;
                     }
-
+            
+                    if (!user.password) {
+                        console.error("User does not have a password set:", email);
+                        return null;
+                    }
+            
+                    const isValidPassword = await bcrypt.compare(password, user.password);
+                    if (!isValidPassword) {
+                        console.error("Invalid password for user:", email);
+                        return null;
+                    }
+            
+                    console.log("User authenticated:", email);
                     return {
                         id: user.user_id.toString(),
                         name: user.name,
                         email: user.email,
                         avatar: user.avatar,
-                        role: user.role,  // Include role in user object
+                        role: user.role,
                     };
                 } catch (error) {
                     console.error("Authorization error:", error);
-                    throw new Error("Invalid credentials");
+                    return null;
                 }
             }
+            
         }),
     ],
     callbacks: {
         async jwt({ token, user }) {
-            if (user) {
-                const dbUser = await prisma.user.findUnique({
-                    where: { email: token.email as string },
-                });
-                if (dbUser) {
-                    token.id = Number(dbUser.user_id);
-                    token.role = dbUser.role; // Store role in JWT
+            if (user?.email) {
+                try {
+                    const dbUser = await prisma.user.findUnique({
+                        where: { email: user.email },
+                    });
+                    if (dbUser) {
+                        token.id = dbUser.user_id.toString();
+                        token.role = dbUser.role;
+                    }
+                } catch (error) {
+                    console.error("Error fetching user from database in JWT callback:", error);
                 }
             }
             return token;
@@ -84,8 +103,8 @@ export const authOption: NextAuthOptions = {  // Ensure it's exported properly
                 session.user = {
                     ...session.user,
                     user_id: Number(token.id),
-                    role: token.role, // Ensure role is stored in session
-                };  
+                    role: token.role,
+                };
             }
             return session;
         }
@@ -95,6 +114,7 @@ export const authOption: NextAuthOptions = {  // Ensure it's exported properly
     }
 };
 
-const handler = NextAuth(authOption);
-export { handler as GET, handler as POST };
-export default authOption; // Ensure default export for `import authOption from ...`
+// ✅ Export named methods instead of default export
+const handler = NextAuth(authOptions);
+export const GET = handler;
+export const POST = handler;

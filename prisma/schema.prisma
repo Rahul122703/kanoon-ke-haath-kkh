@@ -7,90 +7,7 @@ datasource db {
   url      = env("MYSQL_LOCAL_DB_URL")
 }
 
-//core tables 
-
-model User {
-  user_id             Int        @id @default(autoincrement())
-  name                String     @unique
-  email               String     @unique
-  role                Role       @default(USER)
-  password            String?
-  avatar              String?
-  background          Background?
-  organization        String?
-  state               String?
-  created_at          DateTime   @default(now())
-  acts                Acts[]
-  articles            Articles[]
-  blogs               Blogs[]
-  cases               Cases[]
-}
-
-model Categories {
-  category_id Int     @id @default(autoincrement())
-  name        String 
-  slug        String  @unique
-
-  Blog_Categories Blog_Categories[]
-}
-
-model Tags {
-  tag_id      Int     @id @default(autoincrement())
-  name        String 
-  slug        String  @unique
-
-  Blog_Tags Blog_Tags[]
-}
-
-model Blogs {
-  blog_id      Int      @id @default(autoincrement())
-  title        String
-  status       Boolean  @default(true)
-  views        Int      @default(0)
-  likes        Int      @default(0)
-
-  publish_date DateTime @default(now())
-  score        Float
-  tracking_id  Int
-  reading_time Int
-  reviewer     String
-
-  user_id      Int
-  user         User     @relation(fields: [user_id], references: [user_id])
-
-  @@index([user_id], map: "Blogs_user_id_fkey")
-  Blog_Categories Blog_Categories[]
-  Blog_Tags Blog_Tags[]
-  Translations Translations[]
-}
-
-model Translations {
-  translation_id  Int @id @default(autoincrement())
-  blog_id         Int
-  language_code   Languages
-  title           String
-  content         Json
-
-  @@index([blog_id], map: "Blogs_id_fkey")
-  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
-
-}
-
-model Cases {
-  case_id      Int      @id @default(autoincrement())
-  case_content String
-  publish_date DateTime @default(now())
-  score        Float
-  tracking_id  Int
-  reading_time Int
-  reviewer     String
-  user_id      Int
-  user         User     @relation(fields: [user_id], references: [user_id])
-
-  @@index([user_id], map: "Cases_user_id_fkey")
-}
-
-model Acts {
+model acts {
   act_id       Int      @id @default(autoincrement())
   act_content  String
   publish_date DateTime @default(now())
@@ -99,12 +16,12 @@ model Acts {
   reading_time Int
   reviewer     String
   user_id      Int
-  user         User     @relation(fields: [user_id], references: [user_id])
+  user         user     @relation(fields: [user_id], references: [user_id], map: "Acts_user_id_fkey")
 
   @@index([user_id], map: "Acts_user_id_fkey")
 }
 
-model Articles {
+model articles {
   article_id      Int      @id @default(autoincrement())
   article_content String
   publish_date    DateTime @default(now())
@@ -113,24 +30,110 @@ model Articles {
   reading_time    Int
   reviewer        String
   user_id         Int
-  user            User     @relation(fields: [user_id], references: [user_id]) // Fixed reference
+  user            user     @relation(fields: [user_id], references: [user_id], map: "Articles_user_id_fkey")
 
   @@index([user_id], map: "Articles_user_id_fkey")
 }
 
+model blog_categories {
+  blog_category_id Int        @id @default(autoincrement())
+  blog_id          Int
+  category_id      Int
+  blogs            blogs      @relation(fields: [blog_id], references: [blog_id], map: "Blog_Categories_blog_id_fkey")
+  categories       categories @relation(fields: [category_id], references: [category_id], map: "Blog_Categories_category_id_fkey")
 
-enum Background {
-  PROFESSIONAL
-  STUDENT
-  OTHERS
+  @@index([category_id], map: "Blog_Categories_category_id_fkey")
+  @@index([blog_id], map: "Blogs_id_fkey")
 }
 
-enum Role {
-  USER
-  ADMIN
+model blog_tags {
+  blog_tag_id Int   @id @default(autoincrement())
+  blog_id     Int
+  tag_id      Int
+  blogs       blogs @relation(fields: [blog_id], references: [blog_id], map: "Blog_Tags_blog_id_fkey")
+  tags        tags  @relation(fields: [tag_id], references: [tag_id], map: "Blog_Tags_tag_id_fkey")
+
+  @@index([tag_id], map: "Blog_Tags_tag_id_fkey")
+  @@index([blog_id], map: "Blogs_id_fkey")
 }
 
-enum Languages {
+model blogs {
+  blog_id         Int               @id @default(autoincrement())
+  publish_date    DateTime          @default(now())
+  score           Float
+  tracking_id     Int
+  reading_time    Int
+  reviewer        String
+  user_id         Int
+  likes           Int               @default(0)
+  status          Boolean           @default(true)
+  title           String?
+  views           Int               @default(0)
+  blog_categories blog_categories[]
+  blog_tags       blog_tags[]
+  user            user              @relation(fields: [user_id], references: [user_id], map: "Blogs_user_id_fkey")
+  translations    translations[]
+
+  @@index([user_id], map: "Blogs_user_id_fkey")
+}
+
+model cases {
+  case_id      Int      @id @default(autoincrement())
+  case_content String
+  publish_date DateTime @default(now())
+  score        Float
+  tracking_id  Int
+  reading_time Int
+  reviewer     String
+  user_id      Int
+  user         user     @relation(fields: [user_id], references: [user_id], map: "Cases_user_id_fkey")
+
+  @@index([user_id], map: "Cases_user_id_fkey")
+}
+
+model categories {
+  category_id     Int               @id @default(autoincrement())
+  name            String
+  slug            String            @unique(map: "Categories_slug_key")
+  blog_categories blog_categories[]
+}
+
+model tags {
+  tag_id    Int         @id @default(autoincrement())
+  name      String
+  slug      String      @unique(map: "Tags_slug_key")
+  blog_tags blog_tags[]
+}
+
+model translations {
+  translation_id Int                        @id @default(autoincrement())
+  blog_id        Int
+  language_code  translations_language_code
+  title          String?
+  content        Json
+  blogs          blogs                      @relation(fields: [blog_id], references: [blog_id], map: "Translations_blog_id_fkey")
+
+  @@index([blog_id], map: "Blogs_id_fkey")
+}
+
+model user {
+  user_id      Int              @id @default(autoincrement())
+  name         String           @unique(map: "User_name_key")
+  background   user_background?
+  organization String?
+  email        String           @unique(map: "User_email_key")
+  password     String?
+  state        String?
+  created_at   DateTime         @default(now())
+  avatar       String?
+  role         user_role        @default(USER)
+  acts         acts[]
+  articles     articles[]
+  blogs        blogs[]
+  cases        cases[]
+}
+
+enum translations_language_code {
   en
   hi
   gu
@@ -139,26 +142,13 @@ enum Languages {
   pn
 }
 
-//relationship tables
-
-model Blog_Categories {
-  blog_category_id  Int     @id @default(autoincrement())
-  blog_id           Int     
-  category_id       Int
-  
-  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
-  category    Categories    @relation(fields: [category_id],references: [category_id])
-  @@index([blog_id], map: "Blogs_id_fkey")
-
+enum user_background {
+  PROFESSIONAL
+  STUDENT
+  OTHERS
 }
 
-model Blog_Tags {
-  blog_tag_id  Int     @id @default(autoincrement())
-  blog_id      Int     
-  tag_id       Int
-  
-  blog        Blogs         @relation(fields: [blog_id],references: [blog_id])
-  category    Tags          @relation(fields: [tag_id],references: [tag_id])
-  @@index([blog_id], map: "Blogs_id_fkey")
-
+enum user_role {
+  USER
+  ADMIN
 }

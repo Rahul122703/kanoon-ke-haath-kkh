@@ -1,43 +1,57 @@
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
-const { blogs, translations, categories, tags, blogCategories, blogTags } = require("./data/data");
-const { users } = require("./data/people");
-import { UserType } from "./data/people";
-import bcrypt from 'bcrypt';
+import { PrismaClient } from "@prisma/client";
+import { users } from "./data/people";
+import bcrypt from "bcrypt";
 
-async function hashPasswords(users: UserType[]) {
-  return await Promise.all(
-    users.map(async (user: UserType) => {
-      const hashedPassword = await bcrypt.hash(user.password, 10);
-      return { ...user, password: hashedPassword };
-    })
-  );
+const prisma = new PrismaClient();
+
+async function hashPasswords(usersData: typeof users) {
+    return Promise.all(usersData.map(async user => ({
+        ...user,
+        password: await bcrypt.hash(user.password, 10),
+    })));
 }
 
+async function main() {
+    console.log("Seeding database...");
 
+    try {
+        // Delete existing data
+        await prisma.blogs.deleteMany(); // Ensure no foreign key issues
+        await prisma.user.deleteMany(); 
 
-async function main() { 
-  //run npx prisma migrate dev for inititalizing new schema then npx prisma db seed for seeding
-  //npx prisma migrate reset for resetting if you have the updated schema it also runds the seed file for you  
-  try {
-    const user_data = await hashPasswords(users);
-    await prisma.user.createMany({ data: user_data });
-    await prisma.blogs.createMany({ data: blogs });
-    await prisma.translations.createMany({ data: translations });
-    await prisma.categories.createMany({ data: categories });
-    await prisma.tags.createMany({ data: tags });
-    await prisma.blog_Categories.createMany({ data: blogCategories });
-    await prisma.blog_Tags.createMany({ data: blogTags });
-    // await prisma.cases.createMany({ data: cases });
-    // await prisma.acts.createMany({ data: acts });
-    // await prisma.articles.createMany({ data: articles });
-    console.log("Data seeded successfully");
-  } catch (err) {
-    console.error("Seeding failed:", err);
-    throw err; // Re-throw to stop execution and show the error in the terminal
-  } finally {
-    await prisma.$disconnect();
-  }
+        // Hash passwords
+        const user_data = await hashPasswords(users);
+        
+        // Insert users
+        const createdUsers = await prisma.user.createMany({ data: user_data });
+        console.log(`${createdUsers.count} users created.`);
+
+        // Fetch users to get their IDs
+        const allUsers = await prisma.user.findMany();
+
+        // Prepare blog data (modify as needed)
+        const blogsData = allUsers.map(user => ({
+            title: "Sample Blog Post",
+            publish_date: new Date(),
+            score: Math.random() * 5,
+            tracking_id: Math.floor(Math.random() * 1000),
+            reading_time: Math.floor(Math.random() * 10) + 5,
+            reviewer: user.name,
+            user_id: user.user_id, // Ensure user_id exists
+            likes: 0,
+            status: true,
+            views: 0,
+        }));
+
+        // Insert blog posts
+        const createdBlogs = await prisma.blogs.createMany({ data: blogsData });
+        console.log(`${createdBlogs.count} blogs created.`);
+
+    } catch (error) {
+        console.error("Error seeding database:", error);
+    } finally {
+        await prisma.$disconnect();
+    }
 }
 
 main();
