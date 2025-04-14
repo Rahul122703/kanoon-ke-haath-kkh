@@ -40,92 +40,88 @@ export async function GET(request: Request) {
   }
 }
 
-// POST a new blog
+// POST a new blog and its translation
 export async function POST(request: Request) {
   try {
-    const session = await getServerSession(authOption)
-    console.log("This is the session: ", session)
-    
-    // Parse the request body
+    const session = await getServerSession(authOption);
+    console.log("This is the session: ", session);
+
+    if (!session || !session.user) {
+      return NextResponse.json({ error: "Login first." }, { status: 401 });
+    }
+
+    if (session.user.role !== "ADMIN") {
+      return NextResponse.json(
+        {
+          error: "You're not an admin so you can't access this route",
+        },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
-
     console.log("Request Body:", body);
 
-    if(!session || !session.user){
-      return NextResponse.json(
-        { error: "Login first." },
-        { status: 400 }
-      );
-    }
-
-    if(session.user.role != 'ADMIN'){
-      return NextResponse.json(
-        { error: "You're not an admin so you can't access this route" },
-        { status: 400 }
-      );
-    }
-
-    // Log the request body to debug
-    console.log("Request Body:", body);
-
-    // Check if body is null or undefined
-    if (!body || typeof body !== "object") {
-      return NextResponse.json(
-        { error: true, message: "No data received or invalid format" },
-        { status: 200 }
-      );
-    }
-
-    // Check if all required fields are provided
     const {
-      blog_content,
       publish_date,
       score,
       tracking_id,
       reading_time,
       reviewer,
       user_id,
+      translation, // { language_code, title, content }
     } = body;
 
+    // Validate required fields (excluding reviewer)
     if (
-      !blog_content ||
       !tracking_id ||
       !reading_time ||
-      !reviewer ||
-      !user_id
+      !user_id ||
+      !translation?.language_code ||
+      !translation?.title ||
+      !translation?.content
     ) {
       return NextResponse.json(
-        { error: true, message: "Missing required fields" },
-        { status: 200 }
+        {
+          error: true,
+          message: "Missing required fields",
+        },
+        { status: 400 }
       );
     }
 
-    // Proceed to create the blog in the database
+    // Create blog and translation together
     const newBlog = await prisma.blogs.create({
       data: {
-        // blog_content,    # We don't have this currently in our schema
-        publish_date: publish_date || new Date(),
+        publish_date: publish_date ? new Date(publish_date) : new Date(),
         score: score || 0.0,
         tracking_id,
         reading_time,
-        reviewer,
+        reviewer: reviewer || "",
         user_id,
+        Translations: {
+          create: {
+            language_code: translation.language_code,
+            title: translation.title,
+            content: translation.content, // Should be valid JSON
+          },
+        },
+      },
+      include: {
+        Translations: true,
       },
     });
 
-    return NextResponse.json(newBlog);
+    return NextResponse.json(newBlog, { status: 201 });
   } catch (error) {
-    // Log error for debugging
     console.error("Error processing request:", error);
-
-    // Return a detailed error response with a 200 status
     return NextResponse.json(
       {
         error: true,
-        message: "Failed to process request",
-        details: error || "Unknown error",
+        message: "Failed to create blog",
+        details: error instanceof Error ? error.message : error,
       },
-      { status: 200 }
+      { status: 500 }
     );
   }
 }

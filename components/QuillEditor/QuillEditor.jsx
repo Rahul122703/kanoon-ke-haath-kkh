@@ -7,6 +7,9 @@ export default function ChapterEditor() {
   const [chapters, setChapters] = useState([{ chapter: 1, content: "" }]);
   const editorRefs = useRef([]);
   const [quillInstances, setQuillInstances] = useState([]);
+  const [title, setTitle] = useState(""); // State for blog title
+  const [reviewer, setReviewer] = useState(""); // State for reviewer
+  const [readingTime, setReadingTime] = useState(0); // State for reading time
 
   useEffect(() => {
     const initEditors = async () => {
@@ -48,8 +51,8 @@ export default function ChapterEditor() {
     initEditors();
   }, [chapters.length]);
 
-   // Image Upload Handler for Cloudinary
-   const imageHandler = async (quill) => {
+  // Image Upload Handler for Cloudinary
+  const imageHandler = async (quill) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
     input.setAttribute("accept", "image/*");
@@ -93,15 +96,47 @@ export default function ChapterEditor() {
     ]);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const postedData = chapters.map((chapter, index) => ({
       chapter: chapter.chapter.toString(),
       content: quillInstances[index]?.getContents() || {},
     }));
 
-    console.log("Delta JSON Chapter Data:", postedData);
-    localStorage.setItem("blogChapters", JSON.stringify(postedData));
-    window.location.href = "/blog";
+    // Data to be sent to the API
+    const blogData = {
+      title,
+      reviewer,
+      reading_time: readingTime,
+      tracking_id: 123,
+      user_id: 1,
+      translation: {
+        language_code: "en",
+        title: title,
+        content: postedData,
+      },
+    };
+
+    // Send the data to the API
+    try {
+      const response = await fetch("/api/v1/blogs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(blogData),
+      });
+
+      const result = await response.json();
+      if (response.ok) {
+        console.log("Blog created successfully:", result);
+        // Redirect or notify the user
+        window.location.href = "/blog"; // Redirect to the blog page
+      } else {
+        console.error("Error creating blog:", result);
+      }
+    } catch (error) {
+      console.error("Error posting data to the API:", error);
+    }
   };
 
   return (
@@ -111,6 +146,59 @@ export default function ChapterEditor() {
           Create Blog Chapters
         </h1>
 
+        {/* New Inputs Section */}
+        <div className="mb-6 space-y-4">
+          <div>
+            <label
+              className="block text-gray-700 font-medium mb-1"
+              htmlFor="title">
+              Blog Title
+            </label>
+            <input
+              type="text"
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Enter blog title"
+            />
+          </div>
+
+          <div>
+            <label
+              className="block text-gray-700 font-medium mb-1"
+              htmlFor="reviewer">
+              Reviewer
+            </label>
+            <input
+              type="text"
+              id="reviewer"
+              value={reviewer}
+              onChange={(e) => setReviewer(e.target.value)}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Enter reviewer name"
+            />
+          </div>
+
+          <div>
+            <label
+              className="block text-gray-700 font-medium mb-1"
+              htmlFor="readingTime">
+              Reading Time (in minutes)
+            </label>
+            <input
+              type="number"
+              id="readingTime"
+              value={readingTime}
+              onChange={(e) => setReadingTime(Number(e.target.value))}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. 5"
+              min="1"
+            />
+          </div>
+        </div>
+
+        {/* Chapter Editors */}
         {chapters.map((chapter, index) => (
           <div
             key={index}
