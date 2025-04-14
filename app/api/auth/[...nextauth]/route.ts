@@ -9,10 +9,10 @@ import bcrypt from "bcrypt";
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!;
 
-const authOption: NextAuthOptions = {
+export const authOption: NextAuthOptions = {
   session: {
     strategy: "jwt",
-    maxAge: 2 * 60 * 60,
+    maxAge: 2 * 60 * 60, // 1 * 24 * 60 * 60
   },
   providers: [
     // Google Auth
@@ -61,6 +61,7 @@ const authOption: NextAuthOptions = {
             name: user.name,
             email: user.email,
             avatar: user.avatar,
+            role: user.role,
           };
         } catch (error) {
           console.error("Authorization error:", error);
@@ -83,11 +84,11 @@ const authOption: NextAuthOptions = {
           },
           create: {
             email: profile.email,
-            name: finalName,
+            name: profile.name as string,
             avatar: profile.image,
           },
           update: {
-            name: finalName,
+            name: profile.name,
             avatar: profile.image,
           },
         });
@@ -103,6 +104,7 @@ const authOption: NextAuthOptions = {
         });
         if (dbUser) {
           token.id = dbUser.user_id;
+          token.role = dbUser.role;
         }
       }
       return token;
@@ -113,6 +115,7 @@ const authOption: NextAuthOptions = {
         session.user = {
           ...session.user,
           user_id: token.id,
+          role: token.role,
         };
       }
       return session;
@@ -128,4 +131,4 @@ const authOption: NextAuthOptions = {
 };
 
 const handler = NextAuth(authOption);
-export { handler as GET, handler as POST, authOption };
+export { handler as GET, handler as POST };
