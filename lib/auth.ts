@@ -47,7 +47,7 @@ export const authOptions: NextAuthOptions = {
         }
 
         // Verify the password
-        const isValidPassword = await compare(credentials.password, user.password);
+        const isValidPassword = await compare(credentials.password, user.password as string);
         if (!isValidPassword) {
           throw new Error("Invalid password");
         }
@@ -57,6 +57,7 @@ export const authOptions: NextAuthOptions = {
           id: user.user_id.toString(), // Convert id to string
           name: user.name,
           email: user.email,
+          role: user.role,
         };
       },
     }),

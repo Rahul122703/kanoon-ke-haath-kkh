@@ -6,4 +6,4 @@
 - Ensure error messages in constant.js are structured & clear
 - Alternative for storing hashed OTP in frontend instead of useState
 - Implement email authentication provider
-- API free quota trigger handling(vercel)
+- API free quota trigger handling(vercel) 
