@@ -32,7 +32,11 @@ const InformationPage = () => {
 
     setIsSubmitting(true)
     setError("")
-
+    const backgroundMapping: Record<string, string> = {
+      "student": "STUDENT",
+      "professional": "PROFESSIONAL",
+      "other": "OTHERS"
+    }
     try {
       const response = await fetch("/api/v1/information/update", {
         method: "POST",
@@ -40,7 +44,7 @@ const InformationPage = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          background: selectedBackground,
+          background: backgroundMapping[selectedBackground] || selectedBackground,
           organization: organization.trim(),
         }),
       })
@@ -51,7 +55,7 @@ const InformationPage = () => {
         throw new Error(data.error || data.message || "Failed to update information")
       }
 
-      router.push("/dashboard")
+      router.push("/")
     } catch (error) {
       console.error("Error updating information:", error)
       setError(error instanceof Error ? error.message : "Failed to update information. Please try again.")
