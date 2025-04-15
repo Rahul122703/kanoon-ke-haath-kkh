@@ -1,3 +1,3 @@
 export { default } from "next-auth/middleware"
 
-export const config = { matcher: ["/articles"] }
+export const config = { matcher: ["/articles", "/information"] }

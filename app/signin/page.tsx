@@ -31,7 +31,7 @@ const Signin = () => {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl: "/#",
+        callbackUrl: "/information",
         username: trimmedUsername,
         password: trimmedPassword,
       });
@@ -42,8 +42,7 @@ const Signin = () => {
       }
 
       alert("Logged In Successfully!");
-      router.push("/#");
-      //window.location.href = "/#";
+      router.push("/information");
     } catch (error) {
       console.error("Error in logging user:", error);
       alert("Error in logging user. Please try again later.");
@@ -125,7 +124,7 @@ const Signin = () => {
                 width={70}
                 height={103}
                 style={{ cursor: "pointer" }}
-                onClick={() => signIn("google", { callbackUrl: "/#" })}
+                onClick={() => signIn("google", { callbackUrl: "/information" })}
               />
 
               <div className="border border-none text-sm">

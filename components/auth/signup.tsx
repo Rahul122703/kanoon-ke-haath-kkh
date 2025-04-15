@@ -111,7 +111,7 @@ export default async function Signup() {
                 <div className="text-white flex justify-center">or</div>
                 <div>
                   <button
-                    onClick={() => signIn("google")}
+                    onClick={() => signIn("google", { callbackUrl: "/information" })}
                     className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                     Sign in with google
                   </button>
