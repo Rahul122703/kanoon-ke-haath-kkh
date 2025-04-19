@@ -19,11 +19,11 @@ const sublinks = [
     links: [],
     url: "/"
   },
-  {
-    page: "About",
-    links: [],
-    url: "/#about"
-  },
+  // {
+  //   page: "About",
+  //   links: [],
+  //   url: "/#about"
+  // },
   {
     page: "legal resources",
     symbol: <FaAngleDown />,
@@ -34,11 +34,13 @@ const sublinks = [
       },
       {
         label: "Cases",
-        url: "#",
+        // url: "#",
+        url: "/under-development",
       },
       {
         label: "Acts",
-        url: "#",
+        // url: "#",
+        url: "/under-development",
       },
     ],
   },
@@ -47,9 +49,21 @@ const sublinks = [
     symbol: <FaAngleDown />,
 
     links: [
-      { label: "Product1", url: "#products" },
-      { label: "Product2", url: "#products" },
-      { label: "Product3", url: "#products" },
+      { 
+        label: "Product1", 
+        // url: "#products" 
+        url: "/under-development",
+      },
+      { 
+        label: "Product2", 
+        // url: "#products" 
+        url: "/under-development",
+      },
+      { 
+        label: "Product3", 
+        // url: "#products" 
+        url: "/under-development",
+      },
     ],
   },
   {
@@ -59,15 +73,18 @@ const sublinks = [
     links: [
       {
         label: "Consultation",
-        url: "#",
+        // url: "#",
+        url: "/under-development",
       },
       {
         label: "Representation",
-        url: "#",
+        // url: "#",
+        url: "/under-development",
       },
       {
         label: "Drafting Doc",
-        url: "#",
+        // url: "#",
+        url: "/under-development",
       },
     ],
   },

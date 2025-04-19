@@ -73,7 +73,7 @@ export default function BlogPage({ chapters }) {
     }
   };
 
-  console.log("Chapters:", chapters);
+  // console.log("Chapters:", chapters);
 
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
