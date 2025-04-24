@@ -84,7 +84,6 @@ const UploadBlog: React.FC = () => {
       // Add all active filters to query params
       Object.entries(filters).forEach(([key, values]) => {
         if (values.length > 0) {
-          console.log(key, values, "This is the key and values")
           queryParams.append(key, values.join(','));
         }
       });

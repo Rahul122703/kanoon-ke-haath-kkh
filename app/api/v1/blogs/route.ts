@@ -2,54 +2,16 @@ import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOption } from "@/app/api/auth/[...nextauth]/route";
-import { NextApiRequest, NextApiResponse } from "next";
 
 const prisma = new PrismaClient();
-
-// GET paginated blogs
-// export async function GET(request: Request) {
-//   try {
-//     const { searchParams } = new URL(request.url);
-//     const page = parseInt(searchParams.get("page") || "1", 10);
-//     const limit = 3;
-//     const skip = (page - 1) * limit;
-
-//     const blogs = await prisma.blogs.findMany({
-//       where: { status: true },
-//       select: {
-//         blog_id: true,
-//         Translations: {
-//           where: { language_code: "en" },
-//           select: { title: true, content: true },
-//         },
-//       },
-//       skip,
-//       take: limit,
-//       orderBy: { publish_date: "asc" },
-//     });
-
-//     const formattedBlogs = blogs.map((blog) => ({
-//       id: blog.blog_id,
-//       title: blog.Translations[0]?.title || "Untitled",
-//       body: blog.Translations[0]?.content || "No content",
-//     }));
-
-//     return NextResponse.json(formattedBlogs, { status: 200 });
-//   } catch (error) {
-//     console.error("Error fetching blogs:", error);
-//     return NextResponse.json([], { status: 500 });
-//   }
-// }
 
 export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
-  console.log(searchParams, "This is the query params")
   const page = parseInt(searchParams.get("page") as string) || 1;
   const limit = parseInt(searchParams.get("limit") as string) || 10;
   const skip = (page - 1) * limit;
 
-  console.log(searchParams.get("categories")?.split(','), "This is the categories using split")
 
   // Parse filter parameters
   const categories = searchParams.get("categories")?.split(',')
@@ -181,7 +143,6 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    console.log(blogs, "This is the blogs")
 
     // Transform data for frontend
     const transformedBlogs = blogs.map(blog => {
@@ -227,12 +188,10 @@ export async function GET(req: NextRequest) {
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOption)
-    console.log("This is the session: ", session)
     
     // Parse the request body
     const body = await request.json();
 
-    console.log("Request Body:", body);
 
     if(!session || !session.user){
       return NextResponse.json(
@@ -248,8 +207,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Log the request body to debug
-    console.log("Request Body:", body);
 
     // Check if body is null or undefined
     if (!body || typeof body !== "object") {
