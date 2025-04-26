@@ -21,7 +21,7 @@ declare global {
 }
 
 const LanguageButtons = () => {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(5);
 
   useEffect(() => {
     const addGoogleTranslateScript = () => {
