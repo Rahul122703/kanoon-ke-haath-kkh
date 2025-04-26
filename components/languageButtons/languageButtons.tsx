@@ -56,6 +56,7 @@ const LanguageButtons = () => {
   };
 
   return (
+  <div className="notranslate">
     <div className={`flex flex-col items-center mt-[3rem] font-montserrat ${montserrat.className}`}>
       <div id="google_translate_element" className="hidden"></div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-4 gap-4 p-4">
@@ -89,6 +90,7 @@ const LanguageButtons = () => {
         ))}
       </div>
     </div>
+  </div>
   );
 };
 

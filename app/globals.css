@@ -86,4 +86,9 @@ div#goog-gt-tt * {
   display: none !important;
 }
 
+/*disable translation*/
+.notranslate {
+  translate: no !important;
+}
+
 
