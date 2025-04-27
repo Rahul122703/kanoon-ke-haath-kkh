@@ -69,6 +69,7 @@ export async function POST(request: Request) {
       reading_time,
       reviewer,
       user_id,
+      thumbnail, // <- added thumbnail here
       translation, // { language_code, title, content }
     } = body;
 
@@ -97,6 +98,9 @@ export async function POST(request: Request) {
         reading_time: reading_time || 0,
         reviewer: reviewer || "",
         user_id,
+        thumbnail:
+          thumbnail ||
+          "https://res.cloudinary.com/dfxtsaanc/image/upload/v1732276270/cld-sample-4.jpg", // <- added thumbnail field in database
         Translations: {
           create: {
             language_code: translation.language_code,
