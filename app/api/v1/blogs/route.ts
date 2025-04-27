@@ -1,76 +1,197 @@
 import { PrismaClient } from "@prisma/client";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOption } from "@/app/api/auth/[...nextauth]/route";
 
 const prisma = new PrismaClient();
 
+export async function GET(req: NextRequest) {
 
-// import { PrismaClient } from "@prisma/client";
-// import { NextResponse } from "next/server";
-
-// const prisma = new PrismaClient();
-
-// // GET paginated blogs for infinite scrolling
-// export async function GET(req: Request) {
-//   try {
-//     const { searchParams } = new URL(req.url);
-//     const page = parseInt(searchParams.get("page") || "1", 10);
-//     const limit = 3;
-//     const skip = (page - 1) * limit;
-
-//     const blogs = await prisma.blogs.findMany({
-//       where: { status: true },
-//       select: {
-//         blog_id: true,
-//         Translations: {
-//           where: { language_code: "en" },
-//           select: { title: true, content: true },
-//         },
-//       },
-//       skip,
-//       take: limit,
-//       orderBy: { publish_date: "asc" },
-//     });
-
-//     const formattedBlogs = blogs.map((blog) => ({
-//       id: blog.blog_id,
-//       title: blog.Translations[0]?.title || "Untitled",
-//       body: blog.Translations[0]?.content || "No content",
-//     }));
-
-//     return NextResponse.json(formattedBlogs, { status: 200 });
-//   } catch (error) {
-//     console.error("Error fetching blogs:", error);
-//     return NextResponse.json([], { status: 500 });
-//   }
-// }
+  const { searchParams } = new URL(req.url);
+  const page = parseInt(searchParams.get("page") as string) || 1;
+  const limit = parseInt(searchParams.get("limit") as string) || 10;
+  const skip = (page - 1) * limit;
 
 
-// GET & POST Existing APIs
+  // Parse filter parameters
+  const categories = searchParams.get("categories")?.split(',')
+    ? Array.isArray(searchParams.get("categories")?.split(',')) 
+      ? searchParams.get("categories")?.split(',')
+      : [searchParams.get("categories") as string]
+    : [];
+    
+  const years = searchParams.get("yearOfJudgment")
+    ? Array.isArray(searchParams.get("yearOfJudgment"))
+      ? searchParams.get("yearOfJudgment")
+      : [searchParams.get("yearOfJudgment") as string]
+    : [];
+    
+  const courtTypes = searchParams.get("courtType")
+    ? Array.isArray(searchParams.get("courtType"))
+      ? searchParams.get("courtType")
+      : [searchParams.get("courtType") as string]
+    : [];
+    
+  const authors = searchParams.get('author')
+    ? Array.isArray(searchParams.get('author'))
+      ? searchParams.get('author')
+      : [searchParams.get('author') as string]
+    : [];
+
+  try {
+    // Build where conditions based on filters
+    const whereConditions: any = { status: true };
+    
+    // Filter by categories if specified
+    if (categories && categories.length > 0) {
+      whereConditions.Blog_Categories = {
+        some: {
+          category: {
+            name: {
+              in: categories
+            }
+          }
+        }
+      };
+    }
+    
+    // Year filtering requires date range logic
+    if (years && years.length > 1) {
+      const dateRanges: any[] = [];
+      
+      years.forEach(year => {
+        if (year === '2020-2015') {
+          // Special case for range
+          dateRanges.push({
+            publish_date: {
+              gte: new Date('2015-01-01'),
+              lte: new Date('2020-12-31')
+            }
+          });
+        } else {
+          // Single year
+          dateRanges.push({
+            publish_date: {
+              gte: new Date(`${year}-01-01`),
+              lte: new Date(`${year}-12-31`)
+            }
+          });
+        }
+      });
+      
+      if (dateRanges.length > 0) {
+        whereConditions.OR = dateRanges;
+      }
+    }
+    
+    // Court type and author filters would require additional fields in your schema
+    // For example, you might need to add a courtType field to Blogs model
+    // or join with another table that contains this information
+    
+    // For demonstration, let's assume we add these fields to our query if needed
+    if (courtTypes && courtTypes.length > 0) {
+      // This assumes you've added a courtType field to your Blogs model
+      // Adjust according to your actual schema
+      whereConditions.courtType = {
+        in: courtTypes
+      };
+    }
+    
+    if (authors && authors.length > 0) {
+      // This assumes different author types are stored in user.role or similar
+      whereConditions.user = {
+        role: {
+          in: authors
+        }
+      };
+    }
+
+    // Query blogs with filters
+    const blogs = await prisma.blogs.findMany({
+      where: whereConditions,
+      include: {
+        user: {
+          select: {
+            name: true,
+            avatar: true,
+          },
+        },
+        Translations: {
+          where: {
+            language_code: 'en', // Default to English
+          },
+          select: {
+            title: true,
+            content: true,
+          },
+        },
+        Blog_Categories: {
+          include: {
+            category: true,
+          },
+        },
+        Blog_Tags: {
+          include: {
+            category: true, // This is actually the tag relation
+          },
+        },
+      },
+      skip,
+      take: limit,
+      orderBy: {
+        publish_date: 'desc',
+      },
+    });
 
 
-// GET all blogs
-export async function GET() {
-  const blogs = await prisma.blogs.findMany();
+    // Transform data for frontend
+    const transformedBlogs = blogs.map(blog => {
+      const translation = blog.Translations[0] || null;
+      
+      return {
+        id: blog.blog_id,
+        title: translation?.title || 'Untitled',
+        body: translation?.content ? JSON.stringify(translation.content) : '',
+        author: blog.user.name,
+        authorAvatar: blog.user.avatar,
+        publishDate: blog.publish_date,
+        categories: blog.Blog_Categories.map(bc => bc.category.name),
+        tags: blog.Blog_Tags.map(bt => bt.category.name),
+        views: blog.views,
+        likes: blog.likes,
+      };
+    });
 
-  if (blogs.length === 0) {
-    return NextResponse.json({ message: "No data in blogs" });
+    // Get total count for pagination
+    const totalCount = await prisma.blogs.count({
+      where: whereConditions,
+    });
+
+    return NextResponse.json({
+      data: transformedBlogs,
+      pagination: {
+        total: totalCount,
+        pages: Math.ceil(totalCount / limit),
+        currentPage: page,
+        perPage: limit,
+        hasMore: page * limit < totalCount,
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching blogs:", error);
+    return NextResponse.json({ message: "Server error", error: String(error) });
   }
 
-  return NextResponse.json(blogs);
 }
 
 // POST a new blog
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOption)
-    console.log("This is the session: ", session)
     
     // Parse the request body
     const body = await request.json();
 
-    console.log("Request Body:", body);
 
     if(!session || !session.user){
       return NextResponse.json(
@@ -86,8 +207,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Log the request body to debug
-    console.log("Request Body:", body);
 
     // Check if body is null or undefined
     if (!body || typeof body !== "object") {

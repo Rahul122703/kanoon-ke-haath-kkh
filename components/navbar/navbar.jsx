@@ -77,7 +77,8 @@ const Navbar = () => {
           element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
-        router.push("/").then(() => {
+        router.push("/")
+        .then(() => {
           setTimeout(() => {
             const element = document.querySelector(url);
             if (element) {
@@ -145,7 +146,7 @@ const Navbar = () => {
                     {item.links.map((link, index) => (
                       <a
                         key={index}
-                        onClick={() => handleLinkClick(link.url)}
+                        onClick={() => handleLinkClick(link?.url)}
                         className="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 cursor-pointer">
                         {link.icon && link.icon}
                         <span className="ml-2">{link.label}</span>
@@ -159,7 +160,7 @@ const Navbar = () => {
 
           <div>
             <Image
-              src="/resources/random_person.png"
+              src={session?.user?.avatar || "/resources/default_avatar.png"}
               alt="KKH_LOGO"
               width={50}
               height={73}
