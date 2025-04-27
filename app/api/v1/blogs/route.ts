@@ -17,6 +17,7 @@ export async function GET(request: Request) {
       where: { status: true },
       select: {
         blog_id: true,
+        thumbnail: true, // 🛑 Added thumbnail selection
         Translations: {
           where: { language_code: "en" },
           select: { title: true, content: true },
@@ -31,6 +32,7 @@ export async function GET(request: Request) {
       id: blog.blog_id,
       title: blog.Translations[0]?.title || "Untitled",
       body: blog.Translations[0]?.content || "No content",
+      thumbnail: blog.thumbnail, // 🛑 Added thumbnail in response
     }));
 
     return NextResponse.json(formattedBlogs, { status: 200 });

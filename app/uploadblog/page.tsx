@@ -78,10 +78,11 @@ const UploadBlog: React.FC = () => {
             }
             className="flex flex-wrap justify-start gap-4 flex-grow border border-none p-4">
             {posts.map((post, index) => {
+              console.log("hey this is the post", post);
               return (
                 <Card
                   key={index}
-                  imgSrc="/resources/uploadblogpage/sampleCard2.jpg"
+                  imgSrc={post.thumbnail}
                   caption={`${post.id}: ${post.title}`}
                   info={post.body}
                 />
