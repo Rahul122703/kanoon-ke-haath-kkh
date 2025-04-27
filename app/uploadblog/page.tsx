@@ -134,6 +134,7 @@ const UploadBlog: React.FC = () => {
           )}
         </div>
 
+<<<<<<< HEAD
         <div className="flex flex-row justify-between w-full px-[4rem] border border-none">
           <div className="flex-grow border border-none p-4">
             {/* Blog posts content - no changes here */}
@@ -171,6 +172,32 @@ const UploadBlog: React.FC = () => {
               </InfiniteScroll>
             )}
           </div>
+=======
+        <div className="flex flex-row justify-between  w-full px-[4rem] border border-none">
+          <InfiniteScroll
+            dataLength={posts.length}
+            next={fetchMoreData}
+            hasMore={hasMore}
+            loader={<SmallLoader />}
+            endMessage={
+              <p className="text-center w-full text-gray-500 mt-4">
+                No more posts to display.
+              </p>
+            }
+            className="flex flex-wrap justify-start gap-4 flex-grow border border-none p-4">
+            {posts.map((post, index) => {
+              console.log("hey this is the post", post);
+              return (
+                <Card
+                  key={index}
+                  imgSrc={post.thumbnail}
+                  caption={`${post.id}: ${post.title}`}
+                  info={post.body}
+                />
+              );
+            })}
+          </InfiniteScroll>
+>>>>>>> 3eea1d72b222efedcabfa86be8effb34a725e396
 
           <div className="border border-none w-[18rem] px-4 h-fit sticky top-20 self-start">
             <div className="text-2xl text-black self-start capitalize font-bold">

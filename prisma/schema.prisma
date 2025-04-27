@@ -48,6 +48,7 @@ model Blogs {
   status       Boolean  @default(true)
   views        Int      @default(0)
   likes        Int      @default(0)
+  thumbnail    String   @default("https://res.cloudinary.com/dfxtsaanc/image/upload/v1732276270/cld-sample-4.jpg")
 
   publish_date DateTime @default(now())
   score        Float
