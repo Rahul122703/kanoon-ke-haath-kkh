@@ -21,6 +21,7 @@ interface Post {
   id: number;
   title: string;
   body: string;
+  thumbnail: string;
 }
 
 const UploadBlog: React.FC = () => {
