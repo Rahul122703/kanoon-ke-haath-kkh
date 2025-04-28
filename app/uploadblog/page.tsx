@@ -142,14 +142,14 @@ const UploadBlog: React.FC = () => {
         </div>
 
         <div className="flex flex-row justify-between w-full px-[4rem] border border-none">
-          <div className="flex-grow border border-none p-4">
+          <div className="flex-grow border border-none">
             {/* Blog posts content - no changes here */}
             {isLoading && posts.length === 0 ? (
-              <div className="flex justify-center mt-8">
+              <div className="flex justify-center mt-8 border border-none">
                 <SmallLoader />
               </div>
             ) : posts.length === 0 ? (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12 text-gray-500 border border-none">
                 No blogs found with the selected filters.
               </div>
             ) : (
@@ -163,7 +163,7 @@ const UploadBlog: React.FC = () => {
                     No more posts to display.
                   </p>
                 }
-                className="flex flex-wrap justify-start gap-4">
+                className="flex flex-wrap justify-start gap-4 border border-none p-4">
                 {posts.map((post) => (
                   <Card
                     key={post.id}
