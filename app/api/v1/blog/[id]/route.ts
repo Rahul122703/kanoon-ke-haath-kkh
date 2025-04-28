@@ -3,7 +3,15 @@ import { NextResponse } from "next/server";
 
 const prisma = new PrismaClient();
 
-// GET a blog by ID
+const languageMap: { [key: string]: string } = {
+  en: "english",
+  hi: "hindi",
+  gu: "gujarati",
+  bn: "bengali",
+  ta: "tamil",
+  pn: "punjabi",
+};
+
 export async function GET(req: Request, context: { params: { id: string } }) {
   const params = await context.params;
 
@@ -26,8 +34,8 @@ export async function GET(req: Request, context: { params: { id: string } }) {
           },
         },
         Translations: {
-          where: { language_code: "en" },
           select: {
+            language_code: true,
             title: true,
             content: true,
           },
@@ -53,7 +61,12 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
     }
 
-    const translation = blog.Translations[0] || null;
+    const translation =
+      blog.Translations.find((t) => t.language_code === "en") || null;
+
+    const languages = blog.Translations.map(
+      (t) => languageMap[t.language_code] || t.language_code
+    );
 
     const formattedBlog = {
       id: blog.blog_id,
@@ -70,6 +83,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       views: blog.views,
       likes: blog.likes,
       thumbnail: blog.thumbnail,
+      languages: languages,
     };
 
     return NextResponse.json(formattedBlog, { status: 200 });
