@@ -13,6 +13,7 @@ const montserrat = Montserrat({
 });
 
 const BlogHero = ({ blogData, languages }) => {
+  console.log("this is blog data", blogData);
   return (
     <div
       className={`border border-none font-montserrat w-full flex flex-col items-center   mt-[5.5rem] transform translate-x-1/50 ${montserrat.className}`}>

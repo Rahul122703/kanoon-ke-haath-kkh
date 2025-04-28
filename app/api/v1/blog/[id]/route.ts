@@ -4,19 +4,87 @@ import { NextResponse } from "next/server";
 const prisma = new PrismaClient();
 
 // GET a blog by ID
-export async function GET(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
-  const blog = await prisma.blogs.findUnique({
-    where: { blog_id: parseInt(params.id) },
-  });
+export async function GET(req: Request, context: { params: { id: string } }) {
+  const params = await context.params;
 
-  if (!blog)
-    return NextResponse.json({ error: "Blog not found" }, { status: 404 });
-  return NextResponse.json(blog);
+  try {
+    const blog = await prisma.blogs.findUnique({
+      where: { blog_id: parseInt(params.id) },
+      select: {
+        blog_id: true,
+        publish_date: true,
+        views: true,
+        likes: true,
+        thumbnail: true,
+        reviewer: true,
+        reading_time: true,
+        user: {
+          select: {
+            name: true,
+            avatar: true,
+            background: true,
+          },
+        },
+        Translations: {
+          where: { language_code: "en" },
+          select: {
+            title: true,
+            content: true,
+          },
+        },
+        Blog_Categories: {
+          select: {
+            category: {
+              select: { name: true },
+            },
+          },
+        },
+        Blog_Tags: {
+          select: {
+            category: {
+              select: { name: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (!blog) {
+      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
+    }
+
+    const translation = blog.Translations[0] || null;
+
+    const formattedBlog = {
+      id: blog.blog_id,
+      title: translation?.title || "Untitled",
+      body: translation?.content ? JSON.stringify(translation.content) : "",
+      author: blog.user.name,
+      authorAvatar: blog.user.avatar,
+      designation: blog.user.background || "",
+      publishDate: blog.publish_date,
+      reviewer: blog.reviewer,
+      readingTime: blog.reading_time,
+      categories: blog.Blog_Categories.map((bc) => bc.category.name),
+      tags: blog.Blog_Tags.map((bt) => bt.category.name),
+      views: blog.views,
+      likes: blog.likes,
+      thumbnail: blog.thumbnail,
+    };
+
+    return NextResponse.json(formattedBlog, { status: 200 });
+  } catch (error) {
+    console.error("Error fetching blog:", error);
+    return NextResponse.json(
+      {
+        error: true,
+        message: "Failed to fetch blog",
+        details: error instanceof Error ? error.message : error,
+      },
+      { status: 500 }
+    );
+  }
 }
-
 // PUT (replace) a blog by ID
 export async function PUT(
   req: Request,

@@ -166,6 +166,7 @@ const UploadBlog: React.FC = () => {
                 className="flex flex-wrap justify-start gap-4 border border-none p-4">
                 {posts.map((post) => (
                   <Card
+                    id={post.id}
                     key={post.id}
                     imgSrc={post?.thumbnail}
                     caption={post.title}

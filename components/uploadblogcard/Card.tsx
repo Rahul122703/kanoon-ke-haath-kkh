@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 interface CardProps {
+  id: number;
   imgSrc: string;
   caption: string;
   info: string;
@@ -14,6 +15,7 @@ interface CardProps {
 }
 
 const Card: React.FC<CardProps> = ({
+  id,
   imgSrc,
   caption,
   info,
@@ -26,7 +28,7 @@ const Card: React.FC<CardProps> = ({
 
   return (
     <Link
-      href={`/blog/${encodeURIComponent(caption)}`}
+      href={`/blog/${id}`}
       className="border border-gray-300 rounded-2xl shadow-lg bg-gray-100 h-[21rem] max-w-[18rem] p-4 flex flex-col justify-between transition-all duration-300 hover:scale-105 hover:shadow-xl">
       <div className="relative w-full h-[65%] rounded-xl border border-none">
         <Image
