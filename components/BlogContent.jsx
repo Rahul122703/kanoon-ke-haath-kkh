@@ -2,46 +2,46 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { QuillDeltaToHtmlConverter } from "quill-delta-to-html"; //used this library to render the json ejected data.
+import { QuillDeltaToHtmlConverter } from "quill-delta-to-html";
 
 export default function BlogPage({ chapters }) {
   const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
+  const iframeRef = useRef(null);
   const navbarHeight = 80;
 
+  // Update iframe content with blog chapters
   useEffect(() => {
-    chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveChapter(entry.target.dataset.chapter);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    chapterRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      chapterRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
+    if (iframeRef.current && chapters.length > 0) {
+      const doc = iframeRef.current.contentDocument || iframeRef.current.contentWindow.document;
+      doc.open();
+      doc.write(`
+        <html>
+          <head>
+            <style>
+              body { font-family: sans-serif; padding: 20px; }
+              h2 { font-size: 24px; margin-bottom: 16px; }
+              p { margin-bottom: 16px; }
+            </style>
+          </head>
+          <body>
+            ${chapters.map((chapter) => `
+              <h2>Chapter ${chapter.chapter}</h2>
+              ${convertDeltaToHTML(chapter.content)}
+            `).join('')}
+          </body>
+        </html>
+      `);
+      doc.close();
+    }
   }, [chapters]);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const scrolled = (scrollTop / docHeight) * 100;
       setScrollProgress(scrolled);
     };
@@ -51,14 +51,16 @@ export default function BlogPage({ chapters }) {
   }, []);
 
   const scrollToChapter = (index) => {
-    const element = chapterRefs.current[index];
-    if (element) {
-      const elementPosition =
-        element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: elementPosition - navbarHeight,
-        behavior: "smooth",
-      });
+    const iframe = iframeRef.current;
+    if (iframe && iframe.contentWindow) {
+      const chapterElements = iframe.contentWindow.document.querySelectorAll("h2");
+      if (chapterElements[index]) {
+        const y = chapterElements[index].offsetTop;
+        iframe.contentWindow.scrollTo({
+          top: y - navbarHeight,
+          behavior: "smooth",
+        });
+      }
     }
   };
 
@@ -79,33 +81,25 @@ export default function BlogPage({ chapters }) {
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
       <div className="flex mx-auto mt-10 border border-none w-full">
         <div className="w-3/4 border border-none">
-          {chapters.map((chapter, index) => (
-            <section
-              key={chapter.chapter}
-              ref={(el) => (chapterRefs.current[index] = el)}
-              data-chapter={chapter.chapter}
-              className="mb-10 p-6 bg-white rounded-lg">
-              <h2 className="text-2xl font-bold mb-4">
-                Chapter {chapter.chapter}
-              </h2>
-              <div
-                className="text-gray-700 space-y-4 text-justify"
-                dangerouslySetInnerHTML={{
-                  //used this method to render the delta format of the ejection
-                  __html: convertDeltaToHTML(chapter.content),
-                }}
-              />
-            </section>
-          ))}
+          {/* 🛡 Blog Content inside iframe */}
+          <iframe
+            ref={iframeRef}
+            style={{ width: "100%", height: "1200px", border: "none" }}
+            sandbox="allow-same-origin"
+            className="notranslate"
+            translate="no"
+          />
         </div>
 
+        {/* Sidebar */}
         <div className="w-auto border border-none" ref={sidebarRef}>
           <div className="border border-none sticky top-20 p-4 rounded-lg">
             <div className="border border-none flex flex-row h-auto">
               <div className="w-[2.5%] relative rounded-xl overflow-hidden bg-gray-400">
                 <div
                   className="absolute top-0 w-full bg-black transition-all"
-                  style={{ height: `${scrollProgress}%` }}></div>
+                  style={{ height: `${scrollProgress}%` }}
+                ></div>
               </div>
               <ul className="ml-2 flex flex-col justify-center">
                 {chapters.map((chapter, index) => (
@@ -116,7 +110,8 @@ export default function BlogPage({ chapters }) {
                         ? "font-bold"
                         : "font-normal"
                     }`}
-                    onClick={() => scrollToChapter(index)}>
+                    onClick={() => scrollToChapter(index)}
+                  >
                     Chapter {chapter.chapter}
                   </li>
                 ))}

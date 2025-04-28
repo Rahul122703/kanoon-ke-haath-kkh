@@ -1,3 +1,4 @@
+import GoogleTranslateFix from "@/components/GoogleTranslateFix";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -32,7 +33,13 @@ export default async function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <SessionProvider session={session}>{children}</SessionProvider>
+        
+        {/* Include Google Translate Fix at the top of the body */}
+        <GoogleTranslateFix />
+
+        <SessionProvider session={session}>
+          {children}
+        </SessionProvider>
       </body>
     </html>
   );

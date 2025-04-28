@@ -77,3 +77,8 @@ body::-webkit-scrollbar {
   border-radius: 4px;
 }
 
+.notranslate {
+  translate: no;
+}
+
+
