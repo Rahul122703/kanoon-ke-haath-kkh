@@ -29,7 +29,7 @@ const Card: React.FC<CardProps> = ({
   return (
     <Link
       href={`/blog/${id}`}
-      className="border border-gray-300 rounded-2xl shadow-lg bg-gray-100 h-[21rem] max-w-[18rem] p-4 flex flex-col justify-between transition-all duration-300 hover:scale-105 hover:shadow-xl">
+      className="border border-gray-300 rounded-2xl shadow-lg bg-gray-100 h-[21rem] w-[18rem] p-4 flex flex-col justify-between transition-all duration-300 hover:scale-105 hover:shadow-xl">
       <div className="relative w-full h-[65%] rounded-xl border border-none">
         <Image
           src={imgSrc}
@@ -42,9 +42,9 @@ const Card: React.FC<CardProps> = ({
       </div>
 
       <div className="flex flex-col flex-grow pt-2 border border-none">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <span className="text-sm font-semibold text-gray-900">
           {truncateText(caption, 63)}
-        </h3>
+        </span>
 
         {categories && categories.length > 0 && (
           <div className="flex flex-wrap gap-1 my-2">

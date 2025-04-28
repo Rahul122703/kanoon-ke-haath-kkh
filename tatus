@@ -1,0 +1,46 @@
+[1mdiff --git a/app/blog/[id]/page.jsx b/app/blog/[id]/page.jsx[m
+[1mindex c1ec2f3..41813ed 100644[m
+[1m--- a/app/blog/[id]/page.jsx[m
+[1m+++ b/app/blog/[id]/page.jsx[m
+[36m@@ -96,7 +96,15 @@[m [mconst BlogPage = () => {[m
+     }[m
+   }, [id]);[m
+ [m
+[31m-  if (loading) return <Loader />;[m
+[32m+[m[32m  if (loading)[m
+[32m+[m[32m    return ([m
+[32m+[m[32m      <AppProvider>[m
+[32m+[m[32m        <div className="flex flex-col min-h-screen">[m
+[32m+[m[32m          <Navbar />[m
+[32m+[m[32m          <Loader />[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m      </AppProvider>[m
+[32m+[m[32m    );[m
+ [m
+   if (!blogData)[m
+     return <div className="text-center mt-10 text-xl">Blog not found</div>;[m
+[1mdiff --git a/components/uploadblogcard/Card.tsx b/components/uploadblogcard/Card.tsx[m
+[1mindex 9de2080..37bcff6 100644[m
+[1m--- a/components/uploadblogcard/Card.tsx[m
+[1m+++ b/components/uploadblogcard/Card.tsx[m
+[36m@@ -29,7 +29,7 @@[m [mconst Card: React.FC<CardProps> = ({[m
+   return ([m
+     <Link[m
+       href={`/blog/${id}`}[m
+[31m-      className="border border-gray-300 rounded-2xl shadow-lg bg-gray-100 h-[21rem] max-w-[18rem] p-4 flex flex-col justify-between transition-all duration-300 hover:scale-105 hover:shadow-xl">[m
+[32m+[m[32m      className="border border-gray-300 rounded-2xl shadow-lg bg-gray-100 h-[21rem] w-[18rem] p-4 flex flex-col justify-between transition-all duration-300 hover:scale-105 hover:shadow-xl">[m
+       <div className="relative w-full h-[65%] rounded-xl border border-none">[m
+         <Image[m
+           src={imgSrc}[m
+[36m@@ -42,9 +42,9 @@[m [mconst Card: React.FC<CardProps> = ({[m
+       </div>[m
+ [m
+       <div className="flex flex-col flex-grow pt-2 border border-none">[m
+[31m-        <h3 className="text-lg font-semibold text-gray-900">[m
+[32m+[m[32m        <span className="text-sm font-semibold text-gray-900">[m
+           {truncateText(caption, 63)}[m
+[31m-        </h3>[m
+[32m+[m[32m        </span>[m
+ [m
+         {categories && categories.length > 0 && ([m
+           <div className="flex flex-wrap gap-1 my-2">[m

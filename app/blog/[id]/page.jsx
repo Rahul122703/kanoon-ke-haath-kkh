@@ -96,7 +96,15 @@ const BlogPage = () => {
     }
   }, [id]);
 
-  if (loading) return <Loader />;
+  if (loading)
+    return (
+      <AppProvider>
+        <div className="flex flex-col min-h-screen">
+          <Navbar />
+          <Loader />
+        </div>
+      </AppProvider>
+    );
 
   if (!blogData)
     return <div className="text-center mt-10 text-xl">Blog not found</div>;
