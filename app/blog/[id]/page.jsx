@@ -13,6 +13,65 @@ import Loader from "@/components/Loader";
 import Sub from "@/components/sub/sub";
 import Footer from "@/components/footer/footer";
 
+const commentsData = [
+  {
+    username: "Aarav Sharma",
+    content:
+      "Bahut hi gyanvardhak blog! Ise padhkar mujhe vishay ko samajhne mein madad mili. Dhanyavad!",
+  },
+  {
+    username: "Siya Verma",
+    content:
+      "Yeh blog bahut accha laga! Mujhe naye tareeke se sochne ka moka mila.",
+  },
+  {
+    username: "Rajesh Gupta",
+    content:
+      "Aapka likhne ka tareeka bahut prabhavit karne wala hai. Aise hi likhte rahiye!",
+  },
+  {
+    username: "Priya Iyer",
+    content:
+      "Blog ka content bahut interesting tha! Mujhe is topic par aur bhi blogs padne ka man ho raha hai.",
+  },
+];
+
+const cardData = [
+  {
+    category: "related blogs",
+    cards: [
+      {
+        id: 1,
+        title: "Name of the Blog",
+        description:
+          "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
+        image: "path/to/image1.jpg",
+      },
+      {
+        id: 2,
+        title: "Name of the Blog",
+        description:
+          "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
+        image: "path/to/image2.jpg",
+      },
+      {
+        id: 3,
+        title: "Name of the Blog",
+        description:
+          "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
+        image: "path/to/image3.jpg",
+      },
+      {
+        id: 4,
+        title: "Name of the Blog",
+        description:
+          "Lorem Ipsum is simply dummy text of the printing and typesetting industry....",
+        image: "path/to/image4.jpg",
+      },
+    ],
+  },
+];
+
 const BlogPage = () => {
   const { id } = useParams();
   const [loading, setLoading] = useState(true);
@@ -50,7 +109,7 @@ const BlogPage = () => {
       <div className="flex flex-col border border-none max-w-[75rem] w-full m-auto mt-6 p-4">
         <span className="font-bold text-3xl">Comments</span>
         <div className="flex flex-row overflow-x-scroll w-full p-2 rounded-lg border border-none scrollbar-hide">
-          {blogData.comments?.map((comment, index) => (
+          {commentsData.map((comment, index) => (
             <Comment
               key={index}
               username={comment.username}
@@ -59,7 +118,7 @@ const BlogPage = () => {
           ))}
         </div>
       </div>
-      <BlogCard cardData={[]} />
+      <BlogCard cardData={cardData} />
       <Sub />
       <Footer />
     </AppProvider>
