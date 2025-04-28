@@ -143,6 +143,12 @@ export default function ChapterEditor({ userId }) {
       if (res.ok) {
         console.log("Blog submitted:", result);
         toast.success("Blog submitted successfully!");
+        setTitle("");
+        setReviewer("");
+        setReadingTime(0);
+        setThumbnailData(null);
+        setChapters([{ chapter: 1, content: "" }]);
+        setQuillInstances([]); // Reset the Quill editor instances
       } else {
         console.error("Submission failed:", result);
       }
