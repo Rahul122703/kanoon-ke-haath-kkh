@@ -9,9 +9,8 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const page = parseInt(searchParams.get("page") as string) || 1;
-  const limit = parseInt(searchParams.get("limit") as string) || 10;
+  const limit = parseInt(searchParams.get("limit") as string) || 3;
   const skip = (page - 1) * limit;
-
 
   // Parse filter parameters
   const categories = searchParams.get("categories")?.split(',')
@@ -105,21 +104,26 @@ export async function GET(req: NextRequest) {
         }
       };
     }
+    
 
     // Query blogs with filters
     const blogs = await prisma.blogs.findMany({
       where: whereConditions,
-      include: {
+      select: {
+        blog_id: true,
+        publish_date: true,
+        views: true,
+        likes: true,
+        thumbnail: true,
         user: {
           select: {
             name: true,
             avatar: true,
-        
-        },
+          },
         },
         Translations: {
           where: {
-            language_code: 'en', // Default to English
+            language_code: 'en',
           },
           select: {
             title: true,
@@ -127,17 +131,23 @@ export async function GET(req: NextRequest) {
           },
         },
         Blog_Categories: {
-          include: {
-            category: true,
+          select: {
+            category: {
+              select: {
+                name: true,
+              },
+            },
           },
         },
         Blog_Tags: {
-          include: {
-            category: true, // This is actually the tag relation
+          select: {
+            category: {
+              select: {
+                name: true,
+              },
+            },
           },
         },
-        thumbnail: true,
-        blog_id: true,
       },
       skip,
       take: limit,
@@ -145,6 +155,7 @@ export async function GET(req: NextRequest) {
         publish_date: 'desc',
       },
     });
+
 
 
     // Transform data for frontend
@@ -171,7 +182,7 @@ export async function GET(req: NextRequest) {
       where: whereConditions,
       
     });
-
+    console.log("Total count:", totalCount);
     return NextResponse.json({
       data: transformedBlogs,
       pagination: {
@@ -183,11 +194,18 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return NextResponse.json({ message: "Server error", error: String(error) });
+    console.log("Error fetching blogs:", error);
+    return NextResponse.json(
+      {
+        error: true,
+        message: "Failed to create blog",
+        details: error instanceof Error ? error.message : error,
+      },
+      { status: 500 }
+    );
   }
-
 }
+
 
 // POST a new blog and its translation
 export async function POST(request: Request) {

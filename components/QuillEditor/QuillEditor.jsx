@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "quill/dist/quill.snow.css";
+import { toast } from "react-toastify";
 
 export default function ChapterEditor({ userId }) {
   const [chapters, setChapters] = useState([{ chapter: 1, content: "" }]);
@@ -120,7 +121,7 @@ export default function ChapterEditor({ userId }) {
       reading_time: readingTime,
       title,
       user_id: userId,
-      thumbnail: thumbnailData.secure_url, // full cloudinary object here
+      thumbnail: thumbnailData?.secure_url || null, // full cloudinary object here
       translation: {
         language_code: "en",
         title,
@@ -141,6 +142,7 @@ export default function ChapterEditor({ userId }) {
 
       if (res.ok) {
         console.log("Blog submitted:", result);
+        toast.success("Blog submitted successfully!");
       } else {
         console.error("Submission failed:", result);
       }
