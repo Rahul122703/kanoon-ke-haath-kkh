@@ -2,20 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import "quill/dist/quill.snow.css";
+import { toast } from "react-toastify";
 
-export default function ChapterEditor() {
+export default function ChapterEditor({ userId }) {
   const [chapters, setChapters] = useState([{ chapter: 1, content: "" }]);
-  const editorRefs = useRef([]);
   const [quillInstances, setQuillInstances] = useState([]);
+  const editorRefs = useRef([]);
+  const [title, setTitle] = useState("");
+  const [reviewer, setReviewer] = useState("");
+  const [readingTime, setReadingTime] = useState(0);
+  const [thumbnailData, setThumbnailData] = useState(null);
 
   useEffect(() => {
-    const initEditors = async () => {
+    const loadEditors = async () => {
       const Quill = (await import("quill")).default;
 
-      const instances = chapters.map((_, index) => {
-        if (!editorRefs.current[index]) return null;
+      const instances = chapters.map((_, idx) => {
+        if (!editorRefs.current[idx]) return null;
 
-        const quill = new Quill(editorRefs.current[index], {
+        const quill = new Quill(editorRefs.current[idx], {
           theme: "snow",
           modules: {
             toolbar: {
@@ -33,7 +38,7 @@ export default function ChapterEditor() {
                 ["clean"],
               ],
               handlers: {
-                image: () => imageHandler(quill),
+                image: () => handleEditorImageUpload(quill),
               },
             },
           },
@@ -45,11 +50,30 @@ export default function ChapterEditor() {
       setQuillInstances(instances);
     };
 
-    initEditors();
+    loadEditors();
   }, [chapters.length]);
 
-   // Image Upload Handler for Cloudinary
-   const imageHandler = async (quill) => {
+  const uploadImageToCloudinary = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("/api/v1/image-upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Image upload failed");
+
+      return data; // contains secure_url, public_id, etc.
+    } catch (error) {
+      console.error("Image upload error:", error);
+      throw error;
+    }
+  };
+
+  const handleEditorImageUpload = async (quill) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
     input.setAttribute("accept", "image/*");
@@ -59,81 +83,175 @@ export default function ChapterEditor() {
       const file = input.files[0];
       if (!file) return;
 
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", "your_upload_preset"); // Replace with your Cloudinary preset
-      formData.append("cloud_name", "your_cloud_name"); // Replace with your Cloudinary cloud name
-
       try {
-        const response = await fetch(
-          "/api/v1/image-upload", // Replace with your Cloudinary endpoint
-          {
-            method: "POST",
-            body: formData,
-          }
-        );
+        const uploaded = await uploadImageToCloudinary(file);
 
-        const data = await response.json();
-        const imageUrl = data.secure_url;
-
-        // Insert uploaded image into Quill editor
         const range = quill.getSelection();
-        quill.insertEmbed(range.index, "image", imageUrl);
+        quill.insertEmbed(range.index, "image", uploaded.secure_url);
       } catch (error) {
-        console.error("Image upload failed:", error);
+        console.error("Failed to upload image inside editor:", error);
       }
     };
   };
 
   const addChapter = () => {
-    const nextChapterNumber = chapters.length + 1;
-    setChapters((prev) => [
-      ...prev,
-      { chapter: nextChapterNumber, content: "" },
-    ]);
+    setChapters((prev) => [...prev, { chapter: prev.length + 1, content: "" }]);
   };
 
-  const handleSubmit = () => {
-    const postedData = chapters.map((chapter, index) => ({
-      chapter: chapter.chapter.toString(),
-      content: quillInstances[index]?.getContents() || {},
-    }));
+  const handleThumbnailChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-    console.log("Delta JSON Chapter Data:", postedData);
-    localStorage.setItem("blogChapters", JSON.stringify(postedData));
-    window.location.href = "/blog";
+    try {
+      const uploaded = await uploadImageToCloudinary(file);
+      setThumbnailData(uploaded);
+    } catch (error) {
+      console.error("Failed to upload thumbnail:", error);
+    }
+  };
+
+  const handleSubmit = async () => {
+    const postedContent = chapters.map((ch, idx) => ({
+      chapter: ch.chapter.toString(),
+      content: quillInstances[idx]?.getContents() || {},
+    }));
+    const blogData = {
+      tracking_id: 123,
+      reviewer,
+      reading_time: readingTime,
+      title,
+      user_id: userId,
+      thumbnail: thumbnailData?.secure_url || null, // full cloudinary object here
+      translation: {
+        language_code: "en",
+        title,
+        content: postedContent,
+      },
+    };
+
+    try {
+      const res = await fetch("/api/v1/blogs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(blogData),
+      });
+
+      const result = await res.json();
+
+      if (res.ok) {
+        console.log("Blog submitted:", result);
+        toast.success("Blog submitted successfully!");
+      } else {
+        console.error("Submission failed:", result);
+      }
+    } catch (error) {
+      console.error("Error submitting blog:", error);
+    }
   };
 
   return (
     <div className="min-h-screen bg-gray-100 py-10 px-4 flex justify-center">
-      <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-4xl">
-        <h1 className="text-2xl font-bold text-center mb-6 text-gray-800">
+      <div className="bg-white shadow-xl rounded-2xl p-6 w-full max-w-4xl">
+        <h1 className="text-2xl font-bold text-center mb-8 text-gray-800">
           Create Blog Chapters
         </h1>
 
-        {chapters.map((chapter, index) => (
+        <div className="space-y-6 mb-8">
+          <div>
+            <label
+              htmlFor="title"
+              className="block text-gray-700 font-semibold mb-1">
+              Blog Title
+            </label>
+            <input
+              id="title"
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
+              placeholder="Enter blog title"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="reviewer"
+              className="block text-gray-700 font-semibold mb-1">
+              Reviewer
+            </label>
+            <input
+              id="reviewer"
+              type="text"
+              value={reviewer}
+              onChange={(e) => setReviewer(e.target.value)}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
+              placeholder="Enter reviewer name"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="readingTime"
+              className="block text-gray-700 font-semibold mb-1">
+              Reading Time (minutes)
+            </label>
+            <input
+              id="readingTime"
+              type="number"
+              min="1"
+              value={readingTime}
+              onChange={(e) => setReadingTime(Number(e.target.value))}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. 5"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="thumbnail"
+              className="block text-gray-700 font-semibold mb-1">
+              Thumbnail
+            </label>
+            <input
+              id="thumbnail"
+              type="file"
+              accept="image/*"
+              onChange={handleThumbnailChange}
+              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500"
+            />
+            {thumbnailData && (
+              <img
+                src={thumbnailData.secure_url}
+                alt="Thumbnail Preview"
+                className="mt-4 w-32 h-32 object-cover rounded-md border"
+              />
+            )}
+          </div>
+        </div>
+
+        {chapters.map((ch, idx) => (
           <div
-            key={index}
+            key={idx}
             className="mb-8 bg-gray-50 p-4 border border-gray-300 rounded-lg">
-            <h2 className="text-xl font-semibold mb-2">
-              Chapter {chapter.chapter}
-            </h2>
+            <h2 className="text-xl font-semibold mb-3">Chapter {ch.chapter}</h2>
             <div
-              ref={(el) => (editorRefs.current[index] = el)}
+              ref={(el) => (editorRefs.current[idx] = el)}
               className="min-h-[200px] bg-white border border-gray-300 rounded-md"
             />
           </div>
         ))}
 
-        <div className="flex justify-between items-center mt-6">
+        <div className="flex justify-between items-center mt-10">
           <button
             onClick={addChapter}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md shadow-md transition duration-200">
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md shadow-md">
             + Add Chapter
           </button>
           <button
             onClick={handleSubmit}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md shadow-md transition duration-200">
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md shadow-md">
             Submit
           </button>
         </div>

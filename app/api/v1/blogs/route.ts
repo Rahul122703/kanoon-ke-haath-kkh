@@ -9,9 +9,8 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const page = parseInt(searchParams.get("page") as string) || 1;
-  const limit = parseInt(searchParams.get("limit") as string) || 10;
+  const limit = parseInt(searchParams.get("limit") as string) || 3;
   const skip = (page - 1) * limit;
-
 
   // Parse filter parameters
   const categories = searchParams.get("categories")?.split(',')
@@ -105,11 +104,17 @@ export async function GET(req: NextRequest) {
         }
       };
     }
+    
 
     // Query blogs with filters
     const blogs = await prisma.blogs.findMany({
       where: whereConditions,
-      include: {
+      select: {
+        blog_id: true,
+        publish_date: true,
+        views: true,
+        likes: true,
+        thumbnail: true,
         user: {
           select: {
             name: true,
@@ -118,7 +123,7 @@ export async function GET(req: NextRequest) {
         },
         Translations: {
           where: {
-            language_code: 'en', // Default to English
+            language_code: 'en',
           },
           select: {
             title: true,
@@ -126,13 +131,21 @@ export async function GET(req: NextRequest) {
           },
         },
         Blog_Categories: {
-          include: {
-            category: true,
+          select: {
+            category: {
+              select: {
+                name: true,
+              },
+            },
           },
         },
         Blog_Tags: {
-          include: {
-            category: true, // This is actually the tag relation
+          select: {
+            category: {
+              select: {
+                name: true,
+              },
+            },
           },
         },
       },
@@ -142,6 +155,7 @@ export async function GET(req: NextRequest) {
         publish_date: 'desc',
       },
     });
+
 
 
     // Transform data for frontend
@@ -159,14 +173,16 @@ export async function GET(req: NextRequest) {
         tags: blog.Blog_Tags.map(bt => bt.category.name),
         views: blog.views,
         likes: blog.likes,
+        thumbnail: blog.thumbnail, // 🛑 Added thumbnail in response
       };
     });
 
     // Get total count for pagination
     const totalCount = await prisma.blogs.count({
       where: whereConditions,
+      
     });
-
+    console.log("Total count:", totalCount);
     return NextResponse.json({
       data: transformedBlogs,
       pagination: {
@@ -178,13 +194,20 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return NextResponse.json({ message: "Server error", error: String(error) });
+    console.log("Error fetching blogs:", error);
+    return NextResponse.json(
+      {
+        error: true,
+        message: "Failed to create blog",
+        details: error instanceof Error ? error.message : error,
+      },
+      { status: 500 }
+    );
   }
-
 }
 
-// POST a new blog
+
+// POST a new blog and its translation
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOption)
@@ -193,14 +216,11 @@ export async function POST(request: Request) {
     const body = await request.json();
 
 
-    if(!session || !session.user){
-      return NextResponse.json(
-        { error: "Login first." },
-        { status: 400 }
-      );
+    if (!session || !session.user) {
+      return NextResponse.json({ error: "Login first." }, { status: 401 });
     }
 
-    if(session.user.role != 'ADMIN'){
+    if (session.user.role !== "ADMIN") {
       return NextResponse.json(
         { error: "You're not an admin so you can't access this route" },
         { status: 400 }
@@ -216,56 +236,69 @@ export async function POST(request: Request) {
       );
     }
 
-    // Check if all required fields are provided
+
     const {
-      blog_content,
       publish_date,
       score,
       tracking_id,
       reading_time,
       reviewer,
       user_id,
+      thumbnail, // <- added thumbnail here
+      translation, // { language_code, title, content }
     } = body;
 
+    // Validate required fields (excluding reviewer)
     if (
-      !blog_content ||
-      !tracking_id ||
-      !reading_time ||
-      !reviewer ||
-      !user_id
+      !user_id ||
+      !translation?.language_code ||
+      !translation?.title ||
+      !translation?.content
     ) {
       return NextResponse.json(
-        { error: true, message: "Missing required fields" },
-        { status: 200 }
+        {
+          error: true,
+          message: "Missing required fields",
+        },
+        { status: 400 }
       );
     }
 
-    // Proceed to create the blog in the database
+    // Create blog and translation together
     const newBlog = await prisma.blogs.create({
       data: {
-        // blog_content,    # We don't have this currently in our schema
-        publish_date: publish_date || new Date(),
+        publish_date: publish_date ? new Date(publish_date) : new Date(),
         score: score || 0.0,
         tracking_id,
-        reading_time,
-        reviewer,
+        reading_time: reading_time || 0,
+        reviewer: reviewer || "",
         user_id,
+        thumbnail:
+          thumbnail ||
+          "https://res.cloudinary.com/dfxtsaanc/image/upload/v1732276270/cld-sample-4.jpg", // <- added thumbnail field in database
+        Translations: {
+          create: {
+            language_code: translation.language_code,
+            title: translation.title,
+            content: translation.content, // Should be valid JSON
+          },
+        },
+      },
+      include: {
+        Translations: true,
       },
     });
 
-    return NextResponse.json(newBlog);
+    return NextResponse.json(newBlog, { status: 201 });
   } catch (error) {
-    // Log error for debugging
     console.error("Error processing request:", error);
-
-    // Return a detailed error response with a 200 status
     return NextResponse.json(
       {
         error: true,
-        message: "Failed to process request",
-        details: error || "Unknown error",
+        message: "Failed to create blog",
+        details: error instanceof Error ? error.message : error,
       },
-      { status: 200 }
+      { status: 500 }
     );
   }
 }

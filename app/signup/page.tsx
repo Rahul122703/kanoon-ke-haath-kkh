@@ -4,7 +4,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Montserrat } from "@next/font/google";
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -21,6 +21,8 @@ const Signup = () => {
   const [hashedOtp, setHashedOtp] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
   const [isVerified, setIsVerified] = useState(false);
+  const [showPassword1, setShowPassword1] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
   const router = useRouter();
 
   // Register
@@ -220,18 +222,38 @@ const Signup = () => {
                 onChange={(e) => setName(e.target.value)}
                 className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
-              <input
-                type="password"
-                placeholder="Password"
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
-              />
-              <input
-                type="password"
-                placeholder="Confirm Password"
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
-              />
+              <div className="border border-none flex flex-row justify-between w-full relative">
+                <input
+                  type={showPassword1 ? "text" : "password"}
+                  placeholder="Password" //123
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                />
+                <button
+                  type="button"
+                  className="border border-none absolute right-2"
+                  onClick={() =>
+                    setShowPassword1((currentStateValue) => !currentStateValue)
+                  }>
+                  {showPassword1 ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
+              <div className="border border-none flex flex-row justify-between w-full relative">
+                <input
+                  type={showPassword2 ? "text" : "password"}
+                  placeholder="Confirm password" //123
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                />
+                <button
+                  type="button"
+                  className="border border-none absolute right-2"
+                  onClick={() =>
+                    setShowPassword2((currentStateValue) => !currentStateValue)
+                  }>
+                  {showPassword2 ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
               <input
                 type="email"
                 placeholder="Email Address"

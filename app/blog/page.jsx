@@ -160,7 +160,7 @@ const Blogs = () => {
       setLoading(false);
     }, 500);
 
-    const storedChapters = localStorage.getItem("blogChapters");
+    const storedChapters = localStorage.getItem("blogChapters"); // instead query the backend for the data basaed on the blog ID
     if (storedChapters) {
       setChapters(JSON.parse(storedChapters));
     }

@@ -87,10 +87,13 @@ const UploadBlog: React.FC = () => {
           queryParams.append(key, values.join(','));
         }
       });
+
+      console.log("Query Params:", queryParams.toString());
       
       const response = await fetch(`/api/v1/blogs?${queryParams.toString()}`);
       const result: ApiResponse = await response.json();
 
+      console.log("Blogs fetched:", result.data);
       if (!result.data || result.data.length === 0) {
         setHasMore(false);
         setIsLoading(false);
@@ -160,7 +163,7 @@ const UploadBlog: React.FC = () => {
                 {posts.map((post) => (
                   <Card
                     key={post.id}
-                    imgSrc="/resources/uploadblogpage/sampleCard2.jpg"
+                    imgSrc={post?.thumbnail}
                     caption={post.title}
                     info={post.body}
                     categories={post.categories}
