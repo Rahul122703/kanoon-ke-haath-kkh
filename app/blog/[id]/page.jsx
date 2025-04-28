@@ -23,7 +23,8 @@ const BlogPage = () => {
       try {
         const response = await fetch(`/api/v1/blog/${id}`);
         const data = await response.json();
-        setBlogData(data);
+        const parsedBody = JSON.parse(data.body);
+        setBlogData({ ...data, body: parsedBody });
       } catch (error) {
         console.error("Error fetching blog:", error);
       } finally {

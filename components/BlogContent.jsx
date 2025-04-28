@@ -19,7 +19,7 @@ export default function BlogPage({ chapters }) {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveChapter(entry.target.dataset.chapter);
-          } 
+          }
         });
       },
       { threshold: 0.5 }
