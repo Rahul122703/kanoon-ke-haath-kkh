@@ -107,6 +107,7 @@ export default function BlogPage({ chapters }) {
                   className="absolute top-0 w-full bg-black transition-all"
                   style={{ height: `${scrollProgress}%` }}></div>
               </div>
+              <div className="notranslate">
               <ul className="ml-2 flex flex-col justify-center">
                 {chapters.map((chapter, index) => (
                   <li
@@ -121,6 +122,7 @@ export default function BlogPage({ chapters }) {
                   </li>
                 ))}
               </ul>
+             </div>
             </div>
 
             <div className="flex flex-col border border-none py-6 pl-3">

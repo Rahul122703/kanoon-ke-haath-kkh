@@ -173,7 +173,6 @@ const Blogs = () => {
         <Loader />
       ) : (
         <>
-        <div className="notranslate">
           <BlogHero blogData={blogData} languages={languages} />
           <BlogContent chapters={chapters} />
           <div className="flex flex-col border border-none max-w-[75rem] w-full m-auto mt-6 p-4">
@@ -187,7 +186,6 @@ const Blogs = () => {
                 />
               ))}
             </div>
-          </div>
           </div>
           <BlogCard cardData={cardData} />
           <Sub />
