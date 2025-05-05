@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import sublinks from "./data";
 import Image from "next/image";
@@ -22,16 +22,17 @@ const Navbar = () => {
   const new_sublinks = sublinks.reduce((acc, item) => {
     // Skip login/register if user is logged in
     if (item.page.toLowerCase() === "login/register" && session) return acc;
-  
+
     acc.push(item);
     return acc;
   }, []);
 
-  if (session) { // add logout button to the sublinks if the user is logged in 
+  if (session) {
+    // add logout button to the sublinks if the user is logged in
     new_sublinks.push({
       page: "Logout",
       links: [],
-      url: '/signout'
+      url: "/signout",
     });
   }
 
@@ -88,12 +89,10 @@ const Navbar = () => {
         });
       }
     } else if (url.startsWith("/")) {
-
-      if(url == '/signout'){
-        handleLogout()
-        router.push('/')
-      }
-      else{
+      if (url == "/signout") {
+        handleLogout();
+        router.push("/");
+      } else {
         router.push(url);
       }
     }
@@ -102,6 +101,10 @@ const Navbar = () => {
   const handleLogout = () => {
     signOut(); // Log the user out
   };
+
+  useEffect(() => {
+    console.log("session data : ", session);
+  }, []);
 
   return (
     <nav
@@ -156,7 +159,7 @@ const Navbar = () => {
                 )}
               </li>
             ))}
-          </ul> 
+          </ul>
 
           <div>
             <Image
