@@ -51,11 +51,16 @@ const LanguageButtons = () => {
 
   const handleLanguageChange = (langCode: string, index: number) => {
     setActive(index);
-    const googleFrame = document.querySelector(".goog-te-combo") as HTMLSelectElement;
-    if (googleFrame) {
-      googleFrame.value = langCode;
-      googleFrame.dispatchEvent(new Event("change"));
-    }
+    const tryChangingLang = () => {
+      const googleFrame = document.querySelector(".goog-te-combo") as HTMLSelectElement;
+      if (googleFrame) {
+        googleFrame.value = langCode;
+        googleFrame.dispatchEvent(new Event("change"));
+      } else {
+        setTimeout(tryChangingLang, 100);
+      }
+    };
+    tryChangingLang();
   };
 
   return (
