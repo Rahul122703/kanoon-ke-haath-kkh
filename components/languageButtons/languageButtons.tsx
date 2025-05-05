@@ -24,6 +24,9 @@ const LanguageButtons = () => {
   const [active, setActive] = useState(5);
 
   useEffect(() => {
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "googtrans=/en/en; path=/;";
+  
     const addGoogleTranslateScript = () => {
       if (typeof window !== "undefined" && !window.googleTranslateElementInit) {
         (window as any).googleTranslateElementInit = () => {
