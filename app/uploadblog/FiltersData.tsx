@@ -5,7 +5,6 @@ const filters = [
       "Supreme Court",
       "Judgments",
       "High Court",
-      "Judgments",
       "Constitutional Law",
       "Corporate Law",
       "Criminal Law",
