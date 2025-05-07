@@ -77,3 +77,18 @@ body::-webkit-scrollbar {
   border-radius: 4px;
 }
 
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+div#goog-gt-tt, 
+div#goog-gt-tt * {
+  display: none !important;
+}
+
+/*disable translation*/
+.notranslate {
+  translate: no !important;
+}
+
+
