@@ -86,7 +86,7 @@ const Signup = () => {
 
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl: "/#",
+        callbackUrl: "/information",
         username: trimmedName,
         password: trimmedPassword,
       });
@@ -99,7 +99,7 @@ const Signup = () => {
       }
 
       alert("Registration successful!");
-      router.push("/#");
+      router.push("/information");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error during registration:", error);
