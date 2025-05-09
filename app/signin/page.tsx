@@ -31,7 +31,7 @@ const Signin = () => {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl: "/information",
+        callbackUrl: "/",
         username: trimmedUsername,
         password: trimmedPassword,
       });
@@ -42,7 +42,7 @@ const Signin = () => {
       }
 
       alert("Logged In Successfully!");
-      router.push("/information");
+      router.push("/");
     } catch (error) {
       console.error("Error in logging user:", error);
       alert("Error in logging user. Please try again later.");
