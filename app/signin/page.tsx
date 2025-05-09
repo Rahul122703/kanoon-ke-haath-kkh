@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import { Montserrat } from "@next/font/google";
 const montserrat = Montserrat({
@@ -15,7 +16,7 @@ const Signin = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
-
+  const [showPassword, setShowPassword] = useState(false);
   // Login
   const handleSubmit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -31,7 +32,7 @@ const Signin = () => {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl: "/",
+        callbackUrl: "/information",
         username: trimmedUsername,
         password: trimmedPassword,
       });
@@ -42,7 +43,8 @@ const Signin = () => {
       }
 
       alert("Logged In Successfully!");
-      router.push("/");
+      router.push("/information");
+      //window.location.href = "/#";
     } catch (error) {
       console.error("Error in logging user:", error);
       alert("Error in logging user. Please try again later.");
@@ -69,7 +71,7 @@ const Signin = () => {
             a multilingual legal blog
           </div>
         </div>
-        <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[60%] mt-[3rem]  overflow-hidden rounded-3xl">
+        <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[70%] mt-[3rem]  overflow-hidden rounded-3xl">
           <div className="w-[70%] h-full p-2 pr-0 bg-[#F9FCFF]">
             <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full bg-[#F9FCFF]">
               <div className="border border-none text-white font-bold mt-[1rem] ml-[1rem] text-4xl uppercase">
@@ -100,16 +102,24 @@ const Signin = () => {
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
               />
-              <input
-                type="password"
-                placeholder="Password"
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
-              />
+              <div className="border border-none flex flex-row justify-between w-full relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password" //123
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border-b border-[rgba(0,0,0,0.3)] text-gray-500 focus:outline-none focus:border-black focus:ring-0 placeholder:text-gray-500 mb-[1rem]"
+                />
+                <button
+                  type="button"
+                  className="border border-none absolute right-2"
+                  onClick={() =>
+                    setShowPassword((currentStateValue) => !currentStateValue)
+                  }>
+                  {showPassword ? <FiEye /> : <FiEyeOff />}
+                </button>
+              </div>
 
-              <button
-                type="submit"
-                className="bg-[#4470F5] text-white font-bold uppercase py-1 px-28 rounded-2xl">
+              <button className="bg-[#4470F5] text-white font-bold uppercase py-1 px-28 rounded-2xl">
                 Submit
               </button>
               <div className="border border-none capitalize font-bold mt-[1rem] flex items-center justify-center w-full">
@@ -124,10 +134,10 @@ const Signin = () => {
                 width={70}
                 height={103}
                 style={{ cursor: "pointer" }}
-                onClick={() => signIn("google", { callbackUrl: "/information" })}
+                onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
-              <div className="border border-none text-sm">
+              <div className="border border-none text-sm mb-5">
                 Create a new account
                 <span className="text-blue-500 underline ml-1">
                   <Link href="/signup">Click here</Link>
