@@ -1,15 +1,21 @@
 import React from "react";
 
+function formatDate(isoString) {
+  const date = new Date(isoString);
+  const options = { day: "2-digit", month: "long", year: "numeric" };
+  return date.toLocaleDateString("en-GB", options);
+}
+
 const BlogCard = ({
   mostviewed,
   title,
   author,
   designation,
-  date,
+  publishDate,
   reviewer,
   lastEdited,
   readingTime,
-  image,
+  thumbnail,
 }) => {
   return (
     <div className="w-[95%] mx-auto p-6 flex flex-col justify-center items-center border border-none">
@@ -27,7 +33,7 @@ const BlogCard = ({
 
       {/* Author Info */}
       <p className="text-black text-center my-2">
-        {author} | {designation} | {date}
+        {author} | {designation} | {formatDate(publishDate)}
       </p>
 
       <div className="border border-none flex flex-col justify-center items-center">
@@ -43,13 +49,13 @@ const BlogCard = ({
           </span>
           <span>
             <span className="font-bold">Reading Time: </span>
-            {readingTime}
+            {readingTime} min
           </span>
         </div>
 
-        {/* Image */}
-        <div className="overflow-hidden rounded-xl shadow-[0px_4px_15px_rgba(0,0,0,0.3)] border border-none">
-          <img src={image} alt="Blog" className="w-full" />
+        {/* thumbnail */}
+        <div className="overflow-hidden rounded-xl shadow-[0px_4px_15px_rgba(0,0,0,0.3)] border border-none h-[45rem] w-[85rem]">
+          <img src={thumbnail} alt="Blog" className="w-full h-full" />
         </div>
       </div>
     </div>

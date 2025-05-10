@@ -13,6 +13,7 @@ const montserrat = Montserrat({
 });
 
 const BlogHero = ({ blogData, languages }) => {
+  console.log("this is blog data", blogData);
   return (
     <div
       className={`border border-none font-montserrat w-full flex flex-col items-center   mt-[5.5rem] transform translate-x-1/50 ${montserrat.className}`}>
@@ -22,8 +23,10 @@ const BlogHero = ({ blogData, languages }) => {
         Blogs
         <hr className="flex-1 border-t-1 border-gray-300 w-full mt-2" />
       </div>
+      <div className="notranslate">
       <Blogcard {...blogData} />
       {languages.length && <RequiredLanguages languages={languages} />}
+      </div>
     </div>
   );
 };
