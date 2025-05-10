@@ -33,7 +33,7 @@ const Signin = () => {
     try {
       const result = await signIn("credentials", {
         redirect: false,
-        callbackUrl: "/information",
+        callbackUrl: "/#",
         username: trimmedUsername,
         password: trimmedPassword,
       });
@@ -139,7 +139,7 @@ const Signin = () => {
                 width={70}
                 height={103}
                 style={{ cursor: "pointer" }}
-                onClick={() => signIn("google", { callbackUrl: "/information" })}
+                onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
               <div className="border border-none text-sm mb-5">

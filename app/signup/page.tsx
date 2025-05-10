@@ -342,7 +342,7 @@ const Signup = () => {
                 width={70}
                 height={103}
                 style={{ cursor: "pointer" }}
-                onClick={() => signIn("google", { callbackUrl: "/information" })}
+                onClick={() => signIn("google", { callbackUrl: "/#" })}
               />
 
               <div className="border border-none text-sm">
