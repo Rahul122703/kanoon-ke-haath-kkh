@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Montserrat } from "@next/font/google";
+import { toast } from "react-toastify";
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -35,7 +36,7 @@ const Signup = () => {
     const trimmedConfirmPassword = confirmPassword.trim();
 
     if (!isVerified) {
-      alert("Please verify your email first!");
+      toast.info("Email verification required. Please verify your email before proceeding.");
       return;
     }
 
@@ -45,7 +46,7 @@ const Signup = () => {
       !trimmedPassword ||
       !trimmedConfirmPassword
     ) {
-      alert("All fields are required!");
+      toast.error("Please complete all required fields to create your account.");
       return;
     }
 
@@ -62,7 +63,7 @@ const Signup = () => {
     // }
 
     if (trimmedPassword !== trimmedConfirmPassword) {
-      alert("Passwords do not match!");
+      toast.error("Password mismatch. Please ensure both passwords are identical.");
       return;
     }
 
@@ -80,7 +81,11 @@ const Signup = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        alert(`Registration failed: ${data.error || "Unknown error"}`);
+        if (data.error?.includes("already exists")) {
+          toast.error("This email is already registered. Please use a different email or try logging in.");
+        } else {
+          toast.error(`Registration failed: ${data.error || "Please try again later"}`);
+        }
         return;
       }
 
@@ -92,31 +97,38 @@ const Signup = () => {
       });
 
       if (result?.error) {
-        alert(
-          "Login failed after registration. Please try logging in manually."
+        toast.error(
+          "Account created successfully, but automatic login failed. Please try logging in manually."
         );
+        router.push("/signin");
         return;
       }
 
-      alert("Registration successful!");
+      toast.success("Welcome to Kanoon Ke Haath! Your account has been created successfully.");
       router.push("/#");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error during registration:", error);
-      alert("An error occurred while registering. Please try again later.");
+      toast.error("Connection error. Please check your internet and try again.");
     }
   };
 
   // Send OTP
   const handleSendOtp = async () => {
+    if (!email || !email.includes('@')) {
+      toast.error("Please enter a valid email address to receive the verification code.");
+      return;
+    }
+
     if (hashedOtp && expiresAt) {
       console.log(hashedOtp, expiresAt);
       const expiryTime = new Date(expiresAt);
       const currentTime = new Date();
 
       if (currentTime < expiryTime) {
-        alert(
-          `An OTP has already been sent and is valid until ${expiryTime.toLocaleTimeString()}.`
+        const minutesRemaining = Math.round((expiryTime.getTime() - currentTime.getTime()) / 60000);
+        toast.info(
+          `A verification code has already been sent. You can request a new code in ${minutesRemaining} minute(s).`
         );
         return;
       }
@@ -136,20 +148,20 @@ const Signup = () => {
         setHashedOtp(data.hashedOtp);
         setExpiresAt(data.expiresAt);
         setOtpSent(true);
-        alert("OTP sent successfully!");
+        toast.success("Verification code sent! Please check your email inbox and spam folder.");
       } else {
-        alert("Failed to send OTP");
+        toast.error("Unable to send verification code. Please check your email address and try again.");
       }
     } catch (error) {
       console.error("Error sending OTP:", error);
-      alert("Error sending OTP");
+      toast.error("Connection error while sending verification code. Please try again later.");
     }
   };
 
   // Verify OTP
   const handleVerifyOtp = async () => {
     if (!otp) {
-      alert("Please enter the OTP.");
+      toast.info("Please enter the verification code sent to your email.");
       return;
     }
 
@@ -169,9 +181,13 @@ const Signup = () => {
 
     if (response.ok) {
       setIsVerified(true);
-      alert("OTP verified successfully!");
+      toast.success("Email verified successfully! You can now complete your registration.");
     } else {
-      alert(data.error || "Invalid OTP. Please try again.");
+      if (data.error?.includes("expired")) {
+        toast.error("Verification code has expired. Please request a new code.");
+      } else {
+        toast.error(data.error || "Invalid verification code. Please check and try again.");
+      }
     }
   };
 

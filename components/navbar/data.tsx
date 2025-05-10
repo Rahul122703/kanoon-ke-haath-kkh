@@ -13,6 +13,7 @@ const sublinks = [
     links: [],
     tailwindClass:
       "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-3xl px-[1.5rem] uppercase",
+    url: "/uploadblog",
   },
   {
     page: "Home",
@@ -30,7 +31,7 @@ const sublinks = [
     links: [
       {
         label: "Blogs",
-        url: "/blog",
+        url: "/uploadblog",
       },
       {
         label: "Cases",
