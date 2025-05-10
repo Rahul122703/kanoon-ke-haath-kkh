@@ -7,6 +7,7 @@ import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import { Montserrat } from "@next/font/google";
+import { toast } from "react-toastify";
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -25,7 +26,7 @@ const Signin = () => {
     const trimmedPassword = password.trim();
 
     if (!trimmedUsername || !trimmedPassword) {
-      alert("Please fill in all required fields");
+      toast.error("Both username and password are required to log in");
       return;
     }
 
@@ -38,16 +39,20 @@ const Signin = () => {
       });
 
       if (result?.error) {
-        alert(`Login failed: ${result.error}`);
+        if (result.error.includes("credentials")) {
+          toast.error("Invalid username or password. Please try again.");
+        } else {
+          toast.error("Unable to log in at this time. Please try again later.");
+        }
         return;
       }
 
-      alert("Logged In Successfully!");
+      toast.success("Welcome back! You've been successfully logged in.");
       router.push("/#");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error in logging user:", error);
-      alert("Error in logging user. Please try again later.");
+      toast.error("Connection error. Please check your internet and try again.");
     }
   };
 
