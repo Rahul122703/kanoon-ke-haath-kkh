@@ -17,4 +17,4 @@ if (req.nextUrl.pathname.startsWith("/postblog") && token.role !== "ADMIN") {
 return NextResponse.next();
 }
 
-export const config = { matcher: ["/articles", "/postblog"] }
+export const config = { matcher: ["/articles", "/postblog", "/information"] }
