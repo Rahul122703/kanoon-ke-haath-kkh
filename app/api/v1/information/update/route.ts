@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOption as authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOption } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
 // Define the session type
