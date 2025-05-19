@@ -18,7 +18,7 @@ interface Session {
 export async function POST(request: NextRequest) {
   try {
     // Get the user's session using getServerSession
-    const session = await getServerSession(authOptions);
+    const session = await getServerSession(authOption);
 
     if (!session?.user?.email) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
