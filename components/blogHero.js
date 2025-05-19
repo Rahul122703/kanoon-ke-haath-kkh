@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 
 import Blogcard from "./blogInfoCard";
 import RequiredLanguages from "./RequiredLanguages.jsx";
