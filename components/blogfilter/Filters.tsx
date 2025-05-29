@@ -34,13 +34,12 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
     
     // For Sort By, it's radio-like behavior (only one selection)
     if (filterType === 'sortBy') {
-      // If clicking the same sort option, remove it (toggle off)
-      if (selectedFilters[filterType].includes(value)) {
-        removeSelectedFilter(filterType, value);
-      } else {
-        // Add new sort filter (this will replace existing due to store logic)
+      // Don't allow deselecting if it's the currently selected option
+      // Just switch to the other option
+      if (!selectedFilters[filterType].includes(value)) {
         addSelectedFilter(filterType, value);
       }
+      // If user clicks the same option, do nothing (can't deselect)
     } else {
       // For other filters, checkbox behavior (multiple selections)
       if (selectedFilters[filterType].includes(value)) {
@@ -93,7 +92,8 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
               <div className="font-bold text-black text-lg">
                 {currentItem.parent}
               </div>
-              {filterType && selectedFilters[filterType].length > 0 && (
+              {/* Don't show clear button for Sort By since it's required */}
+              {filterType && selectedFilters[filterType].length > 0 && !isSortBy && (
                 <button 
                   onClick={() => clearSelectedFilterType(filterType)}
                   className="text-xs text-blue-600 hover:underline"
@@ -152,16 +152,19 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
               values.map((value, i) => (
                 <span key={`${type}-${i}`} className="inline-flex items-center bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-sm">
                   {value}
-                  <button 
-                    onClick={() => {
-                      removeSelectedFilter(type as keyof FilterState, value);
-                      applyFilters();
-                      onSearch();
-                    }}
-                    className="ml-1 text-blue-600 hover:text-blue-800"
-                  >
-                    ×
-                  </button>
+                  {/* Don't show X button for sortBy filters since they're required */}
+                  {type !== 'sortBy' && (
+                    <button 
+                      onClick={() => {
+                        removeSelectedFilter(type as keyof FilterState, value);
+                        applyFilters();
+                        onSearch();
+                      }}
+                      className="ml-1 text-blue-600 hover:text-blue-800"
+                    >
+                      ×
+                    </button>
+                  )}
                 </span>
               ))
             )}
@@ -186,9 +189,8 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
         {pendingChanges && (
           <button 
             onClick={() => {
-              // Reset selected filters to match active filters
+              // Reset selected filters to default state (with "Newest First")
               clearSelectedFilters();
-              applyFilters();
             }}
             className="w-full mt-2 py-2 px-4 rounded-md text-blue-600 border border-blue-600 hover:bg-blue-50 font-medium"
           >

@@ -4,7 +4,7 @@ import Hero from "@/components/hero/hero";
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
 import CommentCarousel from "@/components/commentcarousel/commentcarousel";
-import Cardsection from "@/components/blogcard/blogCards";
+import Cardsection from "@/components/cardsection/cardsection";
 import ProductList from "@/components/products/products";
 import AboutSection from "@/components/About/about";
 import Testimonial from "@/components/testimonial/testimonial";
@@ -25,7 +25,7 @@ export default function Home() {
         <LanguageSlider />
         <LanguageButtons />
         <CommentCarousel />
-        <Cardsection cardData={[]} />
+        {/* <Cardsection /> */}
 
         <ProductList />
         <AboutSection/>

@@ -21,22 +21,19 @@ interface FilterStore {
   hasPendingChanges: () => boolean;
 }
 
+// Default filter state with "Newest First" pre-selected
+const defaultFilterState: FilterState = {
+  categories: [],
+  yearOfJudgment: [],
+  courtType: [],
+  author: [],
+  sortBy: ["Newest First"], // Default selection - always required
+};
+
 export const useFilterStore = create<FilterStore>((set, get) => ({
-  selectedFilters: {
-    categories: [],
-    yearOfJudgment: [],
-    courtType: [],
-    author: [],
-    sortBy: [],
-  },
-  activeFilters: {
-    categories: [],
-    yearOfJudgment: [],
-    courtType: [],
-    author: [],
-    sortBy: [],
-  },
-  activeFilterCount: 0,
+  selectedFilters: { ...defaultFilterState },
+  activeFilters: { ...defaultFilterState },
+  activeFilterCount: 1, // Count the default sortBy filter
 
   addSelectedFilter: (type, value) =>
     set((state) => {
@@ -66,6 +63,11 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
 
   removeSelectedFilter: (type, value) =>
     set((state) => {
+      // Prevent removal of sortBy filters - always keep one selected
+      if (type === 'sortBy') {
+        return state; // Don't allow removal of sort filters
+      }
+      
       const newFilters = {
         ...state.selectedFilters,
         [type]: state.selectedFilters[type].filter(item => item !== value),
@@ -77,17 +79,22 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
 
   clearSelectedFilters: () =>
     set({
-      selectedFilters: {
-        categories: [],
-        yearOfJudgment: [],
-        courtType: [],
-        author: [],
-        sortBy: [],
-      },
+      selectedFilters: { ...defaultFilterState }, // Always revert to default with "Newest First"
     }),
 
   clearSelectedFilterType: (type) =>
     set((state) => {
+      // Don't allow clearing sortBy - always keep "Newest First" as default
+      if (type === 'sortBy') {
+        const newFilters = {
+          ...state.selectedFilters,
+          [type]: ["Newest First"], // Reset to default
+        };
+        return {
+          selectedFilters: newFilters,
+        };
+      }
+      
       const newFilters = {
         ...state.selectedFilters,
         [type]: [],
