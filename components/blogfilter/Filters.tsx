@@ -12,7 +12,8 @@ const filterTypeMap: Record<string, keyof FilterState> = {
   "Categories": "categories",
   "Year of Judgment": "yearOfJudgment",
   "Court Type": "courtType",
-  "Author": "author"
+  "Author": "author",
+  "Sort By": "sortBy"
 };
 
 const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
@@ -31,11 +32,22 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
     const filterType = filterTypeMap[parent];
     if (!filterType) return;
     
-    // Check if already selected
-    if (selectedFilters[filterType].includes(value)) {
-      removeSelectedFilter(filterType, value);
+    // For Sort By, it's radio-like behavior (only one selection)
+    if (filterType === 'sortBy') {
+      // If clicking the same sort option, remove it (toggle off)
+      if (selectedFilters[filterType].includes(value)) {
+        removeSelectedFilter(filterType, value);
+      } else {
+        // Add new sort filter (this will replace existing due to store logic)
+        addSelectedFilter(filterType, value);
+      }
     } else {
-      addSelectedFilter(filterType, value);
+      // For other filters, checkbox behavior (multiple selections)
+      if (selectedFilters[filterType].includes(value)) {
+        removeSelectedFilter(filterType, value);
+      } else {
+        addSelectedFilter(filterType, value);
+      }
     }
   };
   
@@ -73,6 +85,7 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
     >
       {FiltersData.map((currentItem, index) => {
         const filterType = filterTypeMap[currentItem.parent];
+        const isSortBy = filterType === 'sortBy';
         
         return (
           <div key={index} className="border border-none mt-4">
@@ -103,7 +116,8 @@ const Filters: React.FC<FiltersProps> = ({ FiltersData, onSearch }) => {
                     key={childIndex}
                   >
                     <input 
-                      type="checkbox" 
+                      type={isSortBy ? "radio" : "checkbox"}
+                      name={isSortBy ? "sortBy" : undefined}
                       checked={isSelected}
                       onChange={() => {}} // handled by parent onClick
                       className="h-4 w-4"

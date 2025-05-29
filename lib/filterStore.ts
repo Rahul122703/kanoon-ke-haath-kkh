@@ -27,27 +27,38 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
     yearOfJudgment: [],
     courtType: [],
     author: [],
+    sortBy: [],
   },
   activeFilters: {
     categories: [],
     yearOfJudgment: [],
     courtType: [],
     author: [],
+    sortBy: [],
   },
   activeFilterCount: 0,
 
   addSelectedFilter: (type, value) =>
     set((state) => {
-      // Skip if filter already exists
+      // For sortBy, only allow one selection at a time
+      if (type === 'sortBy') {
+        const newFilters = {
+          ...state.selectedFilters,
+          [type]: [value], // Replace existing selection
+        };
+        return {
+          selectedFilters: newFilters,
+        };
+      }
+      
+      // Skip if filter already exists for other types
       if (state.selectedFilters[type].includes(value)) {
         return state;
       }
-      
       const newFilters = {
         ...state.selectedFilters,
         [type]: [...state.selectedFilters[type], value],
       };
-      
       return {
         selectedFilters: newFilters,
       };
@@ -59,7 +70,6 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
         ...state.selectedFilters,
         [type]: state.selectedFilters[type].filter(item => item !== value),
       };
-      
       return {
         selectedFilters: newFilters,
       };
@@ -72,6 +82,7 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
         yearOfJudgment: [],
         courtType: [],
         author: [],
+        sortBy: [],
       },
     }),
 
@@ -81,7 +92,6 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
         ...state.selectedFilters,
         [type]: [],
       };
-      
       return {
         selectedFilters: newFilters,
       };
@@ -98,7 +108,7 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
     
   hasPendingChanges: () => {
     const state = get();
-    const types: (keyof FilterState)[] = ['categories', 'yearOfJudgment', 'courtType', 'author'];
+    const types: (keyof FilterState)[] = ['categories', 'yearOfJudgment', 'courtType', 'author', 'sortBy'];
     
     for (const type of types) {
       // Check if arrays have different lengths
@@ -112,14 +122,12 @@ export const useFilterStore = create<FilterStore>((set, get) => ({
           return true;
         }
       }
-      
       for (const item of state.activeFilters[type]) {
         if (!state.selectedFilters[type].includes(item)) {
           return true;
         }
       }
     }
-    
     return false;
   },
 }));
