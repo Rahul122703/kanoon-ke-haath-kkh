@@ -1,5 +1,12 @@
 const filters = [
   {
+    parent: "Sort By",
+    children: [
+      "Newest First",
+      "Oldest First"
+    ]
+  },
+  {
     parent: "Categories",
     children: [
       "Supreme Court",
