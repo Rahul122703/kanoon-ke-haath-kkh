@@ -36,7 +36,9 @@ const Signup = () => {
     const trimmedConfirmPassword = confirmPassword.trim();
 
     if (!isVerified) {
-      toast.info("Email verification required. Please verify your email before proceeding.");
+      toast.info(
+        "Email verification required. Please verify your email before proceeding."
+      );
       return;
     }
 
@@ -46,7 +48,9 @@ const Signup = () => {
       !trimmedPassword ||
       !trimmedConfirmPassword
     ) {
-      toast.error("Please complete all required fields to create your account.");
+      toast.error(
+        "Please complete all required fields to create your account."
+      );
       return;
     }
 
@@ -63,7 +67,9 @@ const Signup = () => {
     // }
 
     if (trimmedPassword !== trimmedConfirmPassword) {
-      toast.error("Password mismatch. Please ensure both passwords are identical.");
+      toast.error(
+        "Password mismatch. Please ensure both passwords are identical."
+      );
       return;
     }
 
@@ -82,9 +88,13 @@ const Signup = () => {
 
       if (!response.ok) {
         if (data.error?.includes("already exists")) {
-          toast.error("This email is already registered. Please use a different email or try logging in.");
+          toast.error(
+            "This email is already registered. Please use a different email or try logging in."
+          );
         } else {
-          toast.error(`Registration failed: ${data.error || "Please try again later"}`);
+          toast.error(
+            `Registration failed: ${data.error || "Please try again later"}`
+          );
         }
         return;
       }
@@ -104,19 +114,25 @@ const Signup = () => {
         return;
       }
 
-      toast.success("Welcome to Kanoon Ke Haath! Your account has been created successfully.");
+      toast.success(
+        "Welcome to Kanoon Ke Haath! Your account has been created successfully."
+      );
       router.push("/information");
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error during registration:", error);
-      toast.error("Connection error. Please check your internet and try again.");
+      toast.error(
+        "Connection error. Please check your internet and try again."
+      );
     }
   };
 
   // Send OTP
   const handleSendOtp = async () => {
-    if (!email || !email.includes('@')) {
-      toast.error("Please enter a valid email address to receive the verification code.");
+    if (!email || !email.includes("@")) {
+      toast.error(
+        "Please enter a valid email address to receive the verification code."
+      );
       return;
     }
 
@@ -126,7 +142,9 @@ const Signup = () => {
       const currentTime = new Date();
 
       if (currentTime < expiryTime) {
-        const minutesRemaining = Math.round((expiryTime.getTime() - currentTime.getTime()) / 60000);
+        const minutesRemaining = Math.round(
+          (expiryTime.getTime() - currentTime.getTime()) / 60000
+        );
         toast.info(
           `A verification code has already been sent. You can request a new code in ${minutesRemaining} minute(s).`
         );
@@ -148,13 +166,19 @@ const Signup = () => {
         setHashedOtp(data.hashedOtp);
         setExpiresAt(data.expiresAt);
         setOtpSent(true);
-        toast.success("Verification code sent! Please check your email inbox and spam folder.");
+        toast.success(
+          "Verification code sent! Please check your email inbox and spam folder."
+        );
       } else {
-        toast.error("Unable to send verification code. Please check your email address and try again.");
+        toast.error(
+          "Unable to send verification code. Please check your email address and try again."
+        );
       }
     } catch (error) {
       console.error("Error sending OTP:", error);
-      toast.error("Connection error while sending verification code. Please try again later.");
+      toast.error(
+        "Connection error while sending verification code. Please try again later."
+      );
     }
   };
 
@@ -181,12 +205,18 @@ const Signup = () => {
 
     if (response.ok) {
       setIsVerified(true);
-      toast.success("Email verified successfully! You can now complete your registration.");
+      toast.success(
+        "Email verified successfully! You can now complete your registration."
+      );
     } else {
       if (data.error?.includes("expired")) {
-        toast.error("Verification code has expired. Please request a new code.");
+        toast.error(
+          "Verification code has expired. Please request a new code."
+        );
       } else {
-        toast.error(data.error || "Invalid verification code. Please check and try again.");
+        toast.error(
+          data.error || "Invalid verification code. Please check and try again."
+        );
       }
     }
   };
@@ -195,22 +225,24 @@ const Signup = () => {
     <div
       className={`parent border border-red h-[100vh] w-full flex flex-row justify-center items-center font-montserrat ${montserrat?.className} bg-[#F9FCFF]`}>
       <div className="border border-none m-auto max-w-[95%] h-[80%] rounded-3xl overflow-hidden flex flex-col justify-between bg-[#F9FCFF]">
-        <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-transparent">
-          <div className="border border-none">
-            <Image
-              src="/resources/kkh_logo.png"
-              alt="KKH_LOGO"
-              width={80}
-              height={103}
-            />
+        <Link href="/">
+          <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-transparent">
+            <div className="border border-none">
+              <Image
+                src="/resources/kkh_logo.png"
+                alt="KKH_LOGO"
+                width={80}
+                height={103}
+              />
+            </div>
+            <div className="border border-none uppercase font-bold text-2xl">
+              kanoon ke haath
+            </div>
+            <div className="border border-none uppercase text-sm">
+              a multilingual legal blog
+            </div>
           </div>
-          <div className="border border-none uppercase font-bold text-2xl">
-            kanoon ke haath
-          </div>
-          <div className="border border-none uppercase text-sm">
-            a multilingual legal blog
-          </div>
-        </div>
+        </Link>
         <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[80%] mt-[3rem]  overflow-hidden rounded-3xl">
           <div className="w-[70%] h-full p-2 pr-0 bg-[#F9FCFF]">
             <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full bg-[#F9FCFF]">

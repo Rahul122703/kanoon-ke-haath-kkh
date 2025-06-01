@@ -78,8 +78,7 @@ const Navbar = () => {
           element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
-        router.push("/")
-        .then(() => {
+        router.push("/").then(() => {
           setTimeout(() => {
             const element = document.querySelector(url);
             if (element) {
