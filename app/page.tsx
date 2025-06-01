@@ -5,6 +5,8 @@
 import Navbar from "../components/navbar/navbar";
 import Hero from "@/components/hero/hero";
 
+import blogData from "../components/cardsection/cardData";
+
 import LanguageSlider from "@/components/languageSlider/languageSlider";
 import LanguageButtons from "@/components/languageButtons/languageButtons";
 import Commentcarousel from "@/components/commentcarousel/commentcarousel";
@@ -54,7 +56,7 @@ export default function Home() {
         <LanguageSlider />
         <LanguageButtons active={1} />
         <Commentcarousel />
-        <Cardsection />
+        <Cardsection blogData={blogData} />
         <ProductList />
       </AppProvider>
     </>
