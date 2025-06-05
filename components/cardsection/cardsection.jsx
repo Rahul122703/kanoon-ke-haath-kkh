@@ -2,13 +2,14 @@
 
 import React from "react";
 import Card from "../card/card";
+import blogData from "./cardData";
 import CardReadMore from "../card/cardReadMore";
 import SearchBar from "../searchbar/searchbar";
 
-const Cardsection = ({ cardData }) => {
+const Cardsection = () => {
   return (
     <div className="flex flex-col items-center gap-8 border border-green w-full m-auto font-montserrat bg-[#F6F6F6] pb-[4rem]">
-      {cardData.map((section, index) => (
+      {blogData.map((section, index) => (
         <div
           key={section.category}
           className="w-full items-center justify-center border border-none flex flex-col mt-10 ">
@@ -45,4 +46,4 @@ const Cardsection = ({ cardData }) => {
   );
 };
 
-export default Cardsection;
+export default Cardsection; 
