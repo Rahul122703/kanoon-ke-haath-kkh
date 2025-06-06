@@ -56,8 +56,8 @@ export default function Home() {
         <LanguageSlider />
         <LanguageButtons />
         {/* <Commentcarousel /> */}
-        <Cardsection />
-        <ProductList />
+        {/* <Cardsection /> */}
+        {/* <ProductList /> */}
         <AboutSection />
         <Testimonial />
         <ContactUs />
