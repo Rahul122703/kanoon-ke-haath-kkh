@@ -108,21 +108,21 @@ export default function BlogPage({ chapters }) {
                   style={{ height: `${scrollProgress}%` }}></div>
               </div>
               <div className="notranslate">
-              <ul className="ml-2 flex flex-col justify-center">
-                {chapters.map((chapter, index) => (
-                  <li
-                    key={chapter.chapter}
-                    className={`p-2 cursor-pointer transition-all ${
-                      activeChapter === chapter.chapter
-                        ? "font-bold"
-                        : "font-normal"
-                    }`}
-                    onClick={() => scrollToChapter(index)}>
-                    Chapter {chapter.chapter}
-                  </li>
-                ))}
-              </ul>
-             </div>
+                <ul className="ml-2 flex flex-col justify-center">
+                  {chapters.map((chapter, index) => (
+                    <li
+                      key={chapter.chapter}
+                      className={`p-2 cursor-pointer transition-all ${
+                        activeChapter === chapter.chapter
+                          ? "font-bold"
+                          : "font-normal"
+                      }`}
+                      onClick={() => scrollToChapter(index)}>
+                      Chapter {chapter.chapter}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="flex flex-col border border-none py-6 pl-3">
@@ -162,7 +162,7 @@ export default function BlogPage({ chapters }) {
         </div>
       </div>
 
-      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto mt-6">
+      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto my-6">
         <span className="font-bold">Disclaimer</span>
         <br />
         The views expressed in this blog do not necessarily align with the views

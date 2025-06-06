@@ -88,7 +88,7 @@ const UploadBlog: React.FC = () => {
       Object.entries(filters).forEach(([key, values]) => {
         if (values.length > 0) {
           // Special handling for sortBy - send as single value instead of comma-separated
-          if (key === 'sortBy') {
+          if (key === "sortBy") {
             queryParams.append(key, values[0]); // sortBy should only have one value
           } else {
             queryParams.append(key, values.join(","));
