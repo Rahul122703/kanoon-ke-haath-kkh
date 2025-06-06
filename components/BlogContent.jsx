@@ -155,9 +155,9 @@ export default function BlogPage({ chapters }) {
               </div>
             </div>
 
-            <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
+            {/* <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
               download
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
