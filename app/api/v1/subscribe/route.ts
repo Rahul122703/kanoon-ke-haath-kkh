@@ -24,8 +24,8 @@ export async function POST(req: Request) {
     }
 
     const response = await resend.emails.send({
-      from: "KKH <onboarding@kanoonkehaath.in>",
-      to: ["killbusyness@gmail.com"],
+      from: "KKH <onboarding@kanoonkehaath.in>", // Replace with your verified domain
+      to: ["support@kanoonkehaath.com"],
       subject: `New Legal Update Subscription`,
       react: SubscribeEmailTemplate({ email }),
     });
