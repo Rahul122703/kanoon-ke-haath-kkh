@@ -1,6 +1,6 @@
-import { EmailTemplate } from "@/components/email-template";
-import { Resend } from "resend";
-import bcrypt from "bcrypt";
+import { EmailTemplate } from '@/components/mail_templates/email-template';
+import { Resend } from 'resend';
+import bcrypt from 'bcrypt';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
