@@ -1,4 +1,4 @@
-import { EmailTemplate } from '@/components/email-template';
+import { EmailTemplate } from '@/components/mail_templates/email-template';
 import { Resend } from 'resend';
 import bcrypt from 'bcrypt';
 
