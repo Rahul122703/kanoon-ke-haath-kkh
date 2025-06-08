@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { toast } from "react-toastify";
 const montserrat = Montserrat({
   subsets: ["latin"],

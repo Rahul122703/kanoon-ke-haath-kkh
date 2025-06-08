@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { toast } from "react-toastify";
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -374,7 +374,7 @@ const Signup = () => {
                 width={70}
                 height={103}
                 style={{ cursor: "pointer" }}
-                onClick={() => signIn("google", { callbackUrl: "/#" })}
+                onClick={() => signIn("google", { callbackUrl: "/information" })}
               />
 
               <div className="border border-none text-sm">

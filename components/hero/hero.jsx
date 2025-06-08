@@ -4,7 +4,7 @@ import Carousel from "./carousel/carousel";
 import imageData from "./carousel/imageData";
 import { useRef, useEffect, useState } from "react";
 
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 
 import { useGlobalContext } from "../context";
 
