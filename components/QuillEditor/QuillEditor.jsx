@@ -262,8 +262,8 @@ export default function ChapterEditor({ userId }) {
                     e.stopPropagation();
                     deleteChapter(idx);
                   }}
-                  className="border border-none absolute top-[0px] left-[-1px] bg-red-500 text-white rounded-full cursor-pointer w-4 h-4"
-                />{" "}
+                  className="border border-none absolute top-[-3px] left-[-3px] bg-red-500 text-white rounded-full cursor-pointer w-4 h-4"
+                />
               </button>
             ))}
             <button
