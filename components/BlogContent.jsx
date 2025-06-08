@@ -11,19 +11,19 @@ import {
   TwitterShareButton,
   WhatsappShareButton,
   FacebookIcon,
-  TwitterIcon,
   WhatsappIcon,
 } from "react-share";
 
+import { FaXTwitter } from "react-icons/fa6";
+
 import { ToastContainer } from "react-toastify";
 
-export default function BlogPage({ chapters }) {
+export default function BlogPage({ chapters, blogTitle }) {
   const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
   const navbarHeight = 80;
-
   useEffect(() => {
     chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
 
@@ -187,15 +187,31 @@ export default function BlogPage({ chapters }) {
               </button>
 
               <div className="flex gap-4">
-                <FacebookShareButton url={window.location.href}>
-                  <FacebookIcon size={32} round />
-                </FacebookShareButton>
-                <TwitterShareButton url={window.location.href}>
-                  <TwitterIcon size={32} round />
-                </TwitterShareButton>
-                <WhatsappShareButton url={window.location.href}>
-                  <WhatsappIcon size={32} round />
-                </WhatsappShareButton>
+                <div className="flex gap-4">
+                  <FacebookShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on Facebook"
+                    hashtag={`${blogTitle}`}>
+                    <FacebookIcon size={32} round />
+                  </FacebookShareButton>
+
+                  <TwitterShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on Twitter"
+                    title={blogTitle}>
+                    <FaXTwitter
+                      size={32}
+                      className="rounded-full bg-[#1DA1F2] text-white p-1"
+                    />
+                  </TwitterShareButton>
+
+                  <WhatsappShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on WhatsApp"
+                    title={blogTitle}>
+                    <WhatsappIcon size={32} round />
+                  </WhatsappShareButton>
+                </div>
               </div>
             </div>
 

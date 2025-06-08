@@ -5,7 +5,8 @@ import { useParams } from "next/navigation";
 
 import { AppProvider } from "@/components/context";
 import Navbar from "@/components/navbar/navbar";
-import BlogHero from "@/components/BlogHero";
+// import BlogHero from "@/components/BlogHero";
+import BlogHero from "../../../components/blogHero";
 import BlogContent from "@/components/BlogContent";
 import Comment from "@/components/comment/comment";
 import BlogCard from "@/components/blogcard/blogCards";
@@ -113,8 +114,8 @@ const BlogPage = () => {
     <AppProvider>
       <Navbar />
       <BlogHero blogData={blogData} languages={blogData.languages || []} />
-      <BlogContent chapters={blogData.body || []} />
-      {/* <div className="flex flex-col border border-none max-w-[75rem] w-full m-auto mt-6 p-4">
+      <BlogContent chapters={blogData.body || []} blogTitle={blogData.title} />
+      {/* <div className="flex flex-col border border-none max-w-[75rem w-full m-auto mt-6 p-4">
         <span className="font-bold text-3xl">Comments</span>
         <div className="flex flex-row overflow-x-scroll w-full p-2 rounded-lg border border-none scrollbar-hide">
           {commentsData.map((comment, index) => (
