@@ -1,65 +1,90 @@
 import { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import db from "./db";
-import { compare } from "bcrypt";
+import CredentialsProvider from "next-auth/providers/credentials";
+import prisma from "@/lib/prisma";
+import bcrypt from "bcrypt";
 
-export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(db),
-  secret: process.env.NEXTAUTH_SECRET,
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID!;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET!;
+
+export const authOption: NextAuthOptions = {
   session: {
     strategy: "jwt",
-  },
-  pages: {
-    signIn: "/sign-in", // Custom sign-in page
+    maxAge: 2 * 60 * 60,
   },
   providers: [
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: GOOGLE_CLIENT_ID,
+      clientSecret: GOOGLE_CLIENT_SECRET,
+      authorization: {
+        params: {
+          prompt: "consent",
+          access_type: "offline",
+          response_type: "code",
+        },
+      },
     }),
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: {
-          label: "Email",
-          type: "email",
-          placeholder: "john@mail.com",
-        },
-        password: {
-          label: "Password",
-          type: "password",
-        },
+        username: { label: "Username", type: "text", placeholder: "jsmith" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          throw new Error("Email and password are required");
-        }
+        if (!credentials) return null;
+        const { username, password } = credentials;
 
-        // Find the user in the database
-        const user = await db.user.findUnique({
-          where: { email: credentials.email },
-        });
+        const user = await prisma.user.findUnique({ where: { name: username } });
+        if (!user) throw new Error("User not found");
 
-        if (!user) {
-          throw new Error("No user found with the provided email");
-        }
+        const passwordMatch = await bcrypt.compare(password, user.password!);
+        if (!passwordMatch) throw new Error("Invalid credentials");
 
-        // Verify the password
-        const isValidPassword = await compare(credentials.password, user.password as string);
-        if (!isValidPassword) {
-          throw new Error("Invalid password");
-        }
-
-        // Return the user object with `id` as a string
         return {
-          id: user.user_id.toString(), // Convert id to string
+          id: user.user_id.toString(),
           name: user.name,
           email: user.email,
+          avatar: user.avatar,
           role: user.role,
         };
       },
     }),
   ],
+  callbacks: {
+    async signIn({ account, profile }) {
+      if (account?.provider === "google" && profile?.email) {
+        await prisma.user.upsert({
+          where: { email: profile.email },
+          create: { email: profile.email, avatar: profile.image },
+          update: { avatar: profile.image },
+        });
+      }
+      return true;
+    },
+    async jwt({ token, user }) {
+      if (user) {
+        const dbUser = await prisma.user.findUnique({
+          where: { email: token.email as string },
+        });
+        if (dbUser) {
+          token.id = dbUser.user_id;
+          token.role = dbUser.role;
+        }
+      }
+      return token;
+    },
+    async session({ session, token }: any) {
+      if (token?.id) {
+        session.user = {
+          ...session.user,
+          user_id: token.id,
+          role: token.role,
+        };
+      }
+      return session;
+    },
+  },
+  pages: {
+    signIn: "/signup",
+  },
 };

@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { authOption } from "@/app/api/auth/[...nextauth]/route";
+import { authOption } from "@/lib/auth";
 import EditorPage from "@/components/QuillEditor/QuillEditor";
 
 export default async function ChapterEditorWrapper() {

@@ -10,7 +10,7 @@ import SmallLoader from "@/components/loaders/SmallLoader";
 import { useFilterStore } from "lib/filterStore";
 
 import FiltersData from "./FiltersData";
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { AppProvider } from "@/components/context";
 
 const montserrat = Montserrat({

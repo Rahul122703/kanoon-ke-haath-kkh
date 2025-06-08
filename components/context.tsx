@@ -9,7 +9,7 @@ import React, {
   SetStateAction,
 } from "react";
 
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 
 interface AppContextType {
   isDropdownOpen: boolean | null;

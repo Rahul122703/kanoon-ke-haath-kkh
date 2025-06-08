@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 
 import { AppProvider } from "@/components/context";
 import Navbar from "@/components/navbar/navbar";
-import BlogHero from "@/components/blogHero";
+import BlogHero from "@/components/BlogHero";
 import BlogContent from "@/components/BlogContent";
 import Comment from "@/components/comment/comment";
 import BlogCard from "@/components/blogcard/blogCards";
