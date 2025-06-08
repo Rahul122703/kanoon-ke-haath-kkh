@@ -2,7 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+
 import { QuillDeltaToHtmlConverter } from "quill-delta-to-html"; //used this library to render the json ejected data.
+
+import { toast } from "react-toastify";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+  FacebookIcon,
+  TwitterIcon,
+  WhatsappIcon,
+} from "react-share";
+
+import { ToastContainer } from "react-toastify";
 
 export default function BlogPage({ chapters }) {
   const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
@@ -62,7 +75,6 @@ export default function BlogPage({ chapters }) {
     }
   };
 
-  // Convert Delta content to HTML
   const convertDeltaToHTML = (delta) => {
     try {
       const converter = new QuillDeltaToHtmlConverter(delta.ops, {});
@@ -74,6 +86,14 @@ export default function BlogPage({ chapters }) {
   };
 
   // console.log("Chapters:", chapters);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    toast.success("Link copied to clipboard!", {
+      position: "top-right",
+      autoClose: 2000,
+    });
+  };
 
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
@@ -125,12 +145,12 @@ export default function BlogPage({ chapters }) {
               </div>
             </div>
 
-            <div className="flex flex-col border border-none py-6 pl-3">
+            {/* <div className="flex flex-col border border-none py-6 pl-3">
               <div className="border border-none capitalize font-bold">
                 Share
               </div>
               <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
-              <div className="flex flex-row border border-none">
+              <div className="flex flex-row border border-none"> social icons
                 <Image
                   src="/resources/blogpage/bloghero/facebook.svg"
                   alt="facebook"
@@ -153,6 +173,30 @@ export default function BlogPage({ chapters }) {
                   className="mr-4"
                 />
               </div>
+            </div> */}
+            <div className="flex flex-col border border-none py-6 pl-3">
+              <div className="border border-none capitalize font-bold">
+                Share
+              </div>
+              <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
+
+              <button
+                onClick={handleCopyLink}
+                className="bg-black text-white px-4 py-2 rounded-xl font-semibold hover:bg-gray-800 transition-all w-fit mb-4">
+                Copy Link
+              </button>
+
+              <div className="flex gap-4">
+                <FacebookShareButton url={window.location.href}>
+                  <FacebookIcon size={32} round />
+                </FacebookShareButton>
+                <TwitterShareButton url={window.location.href}>
+                  <TwitterIcon size={32} round />
+                </TwitterShareButton>
+                <WhatsappShareButton url={window.location.href}>
+                  <WhatsappIcon size={32} round />
+                </WhatsappShareButton>
+              </div>
             </div>
 
             {/* <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
@@ -168,6 +212,7 @@ export default function BlogPage({ chapters }) {
         The views expressed in this blog do not necessarily align with the views
         of the Vidhi Center for Legal Policy.
       </div>
+      <ToastContainer />
     </div>
   );
 }
