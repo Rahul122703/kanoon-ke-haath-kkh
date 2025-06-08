@@ -6,6 +6,8 @@ import { toast } from "react-toastify";
 import { IoArrowBack } from "react-icons/io5";
 import Link from "next/link";
 
+import { RxCrossCircled } from "react-icons/rx";
+
 export default function ChapterEditor({ userId }) {
   const [chapters, setChapters] = useState([{ chapter: 1, content: null }]);
   const [quill, setQuill] = useState(null);
@@ -115,6 +117,28 @@ export default function ChapterEditor({ userId }) {
     }
   };
 
+  const deleteChapter = (index) => {
+    if (chapters.length === 1) {
+      toast.warn("At least one chapter is required.");
+      return;
+    }
+
+    saveCurrentContent();
+
+    setChapters((prev) => {
+      const updated = prev.filter((_, i) => i !== index);
+      return updated.map((ch, idx) => ({
+        ...ch,
+        chapter: idx + 1,
+      }));
+    });
+
+    setActiveTab((prev) => {
+      if (index === prev && index > 0) return prev - 1;
+      if (index < prev) return prev - 1;
+      return 0;
+    });
+  };
   const handleSubmit = async () => {
     saveCurrentContent();
 
@@ -217,7 +241,7 @@ export default function ChapterEditor({ userId }) {
           />
         )}
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto p-3 border border-none">
           <div className="flex space-x-2 border-b">
             {chapters.map((ch, idx) => (
               <button
@@ -226,12 +250,20 @@ export default function ChapterEditor({ userId }) {
                   saveCurrentContent();
                   setActiveTab(idx);
                 }}
-                className={`px-4 py-2 text-sm rounded-t-md focus:outline-none ${
+                className={`relative px-4 py-2 text-sm rounded-t-md focus:outline-none ${
                   idx === activeTab
                     ? "bg-blue-600 text-white"
                     : "bg-gray-200 text-gray-700"
                 }`}>
                 Chapter {ch.chapter}
+                {/* here */}
+                <RxCrossCircled
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    deleteChapter(idx);
+                  }}
+                  className="border border-none absolute top-[0px] left-[-1px] bg-red-500 text-white rounded-full cursor-pointer w-4 h-4"
+                />{" "}
               </button>
             ))}
             <button
