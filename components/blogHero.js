@@ -24,8 +24,8 @@ const BlogHero = ({ blogData, languages }) => {
         <hr className="flex-1 border-t-1 border-gray-300 w-full mt-2" />
       </div>
       <div className="notranslate">
-      <Blogcard {...blogData} />
-      {languages.length && <RequiredLanguages languages={languages} />}
+        <Blogcard {...blogData} />
+        {languages.length && <RequiredLanguages languages={languages} />}
       </div>
     </div>
   );

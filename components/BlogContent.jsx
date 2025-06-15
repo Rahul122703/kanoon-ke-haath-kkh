@@ -2,15 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+
 import { QuillDeltaToHtmlConverter } from "quill-delta-to-html"; //used this library to render the json ejected data.
 
-export default function BlogPage({ chapters }) {
+import { toast } from "react-toastify";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+  FacebookIcon,
+  WhatsappIcon,
+} from "react-share";
+
+import { FaXTwitter } from "react-icons/fa6";
+
+import { ToastContainer } from "react-toastify";
+
+export default function BlogPage({ chapters, blogTitle }) {
   const [activeChapter, setActiveChapter] = useState(chapters[0]?.chapter || 1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const chapterRefs = useRef([]);
   const sidebarRef = useRef(null);
   const navbarHeight = 80;
-
   useEffect(() => {
     chapterRefs.current = chapterRefs.current.slice(0, chapters.length);
 
@@ -62,7 +75,6 @@ export default function BlogPage({ chapters }) {
     }
   };
 
-  // Convert Delta content to HTML
   const convertDeltaToHTML = (delta) => {
     try {
       const converter = new QuillDeltaToHtmlConverter(delta.ops, {});
@@ -74,6 +86,14 @@ export default function BlogPage({ chapters }) {
   };
 
   // console.log("Chapters:", chapters);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    toast.success("Link copied to clipboard!", {
+      position: "top-right",
+      autoClose: 2000,
+    });
+  };
 
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
@@ -108,29 +128,29 @@ export default function BlogPage({ chapters }) {
                   style={{ height: `${scrollProgress}%` }}></div>
               </div>
               <div className="notranslate">
-              <ul className="ml-2 flex flex-col justify-center">
-                {chapters.map((chapter, index) => (
-                  <li
-                    key={chapter.chapter}
-                    className={`p-2 cursor-pointer transition-all ${
-                      activeChapter === chapter.chapter
-                        ? "font-bold"
-                        : "font-normal"
-                    }`}
-                    onClick={() => scrollToChapter(index)}>
-                    Chapter {chapter.chapter}
-                  </li>
-                ))}
-              </ul>
-             </div>
+                <ul className="ml-2 flex flex-col justify-center">
+                  {chapters.map((chapter, index) => (
+                    <li
+                      key={chapter.chapter}
+                      className={`p-2 cursor-pointer transition-all ${
+                        activeChapter === chapter.chapter
+                          ? "font-bold"
+                          : "font-normal"
+                      }`}
+                      onClick={() => scrollToChapter(index)}>
+                      Chapter {chapter.chapter}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="flex flex-col border border-none py-6 pl-3">
+            {/* <div className="flex flex-col border border-none py-6 pl-3">
               <div className="border border-none capitalize font-bold">
                 Share
               </div>
               <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
-              <div className="flex flex-row border border-none">
+              <div className="flex flex-row border border-none"> social icons
                 <Image
                   src="/resources/blogpage/bloghero/facebook.svg"
                   alt="facebook"
@@ -153,21 +173,62 @@ export default function BlogPage({ chapters }) {
                   className="mr-4"
                 />
               </div>
+            </div> */}
+            <div className="flex flex-col border border-none py-6 pl-3">
+              <div className="border border-none capitalize font-bold">
+                Share
+              </div>
+              <hr className="flex-1 border-t-1 border-gray-400 w-[7.5rem] my-2" />
+
+              <button
+                onClick={handleCopyLink}
+                className="bg-black text-white px-4 py-2 rounded-xl font-semibold hover:bg-gray-800 transition-all w-fit mb-4">
+                Copy Link
+              </button>
+
+              <div className="flex gap-4">
+                <div className="flex gap-4">
+                  <FacebookShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on Facebook"
+                    hashtag={`${blogTitle}`}>
+                    <FacebookIcon size={32} round />
+                  </FacebookShareButton>
+
+                  <TwitterShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on Twitter"
+                    title={blogTitle}>
+                    <FaXTwitter
+                      size={32}
+                      className="rounded-full bg-[#1DA1F2] text-white p-1"
+                    />
+                  </TwitterShareButton>
+
+                  <WhatsappShareButton
+                    url={window.location.href}
+                    htmlTitle="Share on WhatsApp"
+                    title={blogTitle}>
+                    <WhatsappIcon size={32} round />
+                  </WhatsappShareButton>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
+            {/* <div className="bg-blue-600 text-white font-bold uppercase rounded-2xl px-4 py-2 text-center mt-10">
               download
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
 
-      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto mt-6">
+      <div className="bg-blue-600 text-white rounded-xl p-4 w-full max-w-[740px] m-auto my-6">
         <span className="font-bold">Disclaimer</span>
         <br />
         The views expressed in this blog do not necessarily align with the views
         of the Vidhi Center for Legal Policy.
       </div>
+      <ToastContainer />
     </div>
   );
 }
