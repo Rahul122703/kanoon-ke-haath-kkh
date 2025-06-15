@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOption } from "@/app/api/auth/[...nextauth]/route";
+import { authOption } from "@/lib/auth";
 
 const prisma = new PrismaClient();
 
@@ -35,6 +35,9 @@ export async function GET(req: NextRequest) {
       ? searchParams.get("author")
       : [searchParams.get("author") as string]
     : [];
+
+  // Parse sortBy parameter
+  const sortBy = searchParams.get("sortBy");
 
   try {
     // Build where conditions based on filters
@@ -104,6 +107,31 @@ export async function GET(req: NextRequest) {
       };
     }
 
+    // Determine sort order based on sortBy parameter
+    let orderBy: any = {
+      publish_date: "desc", // Default: newest first
+    };
+
+    if (sortBy) {
+      switch (sortBy) {
+        case "Newest First":
+          orderBy = {
+            publish_date: "desc",
+          };
+          break;
+        case "Oldest First":
+          orderBy = {
+            publish_date: "asc",
+          };
+          break;
+        default:
+          // Keep default sorting if unrecognized sortBy value
+          orderBy = {
+            publish_date: "desc",
+          };
+      }
+    }
+
     // Query blogs with filters
     const blogs = await prisma.blogs.findMany({
       where: whereConditions,
@@ -149,9 +177,7 @@ export async function GET(req: NextRequest) {
       },
       skip,
       take: limit,
-      orderBy: {
-        publish_date: "desc",
-      },
+      orderBy, // Use dynamic orderBy based on sortBy parameter
     });
 
     // Transform data for frontend
@@ -169,7 +195,7 @@ export async function GET(req: NextRequest) {
         tags: blog.Blog_Tags.map((bt) => bt.category.name),
         views: blog.views,
         likes: blog.likes,
-        thumbnail: blog.thumbnail, // 🛑 Added thumbnail in response
+        thumbnail: blog.thumbnail,
       };
     });
 

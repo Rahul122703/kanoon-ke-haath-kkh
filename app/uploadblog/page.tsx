@@ -10,7 +10,7 @@ import SmallLoader from "@/components/loaders/SmallLoader";
 import { useFilterStore } from "lib/filterStore";
 
 import FiltersData from "./FiltersData";
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { AppProvider } from "@/components/context";
 
 const montserrat = Montserrat({
@@ -87,7 +87,12 @@ const UploadBlog: React.FC = () => {
       // Add all active filters to query params
       Object.entries(filters).forEach(([key, values]) => {
         if (values.length > 0) {
-          queryParams.append(key, values.join(","));
+          // Special handling for sortBy - send as single value instead of comma-separated
+          if (key === "sortBy") {
+            queryParams.append(key, values[0]); // sortBy should only have one value
+          } else {
+            queryParams.append(key, values.join(","));
+          }
         }
       });
 

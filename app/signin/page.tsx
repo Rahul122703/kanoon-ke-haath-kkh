@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { toast } from "react-toastify";
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -52,7 +52,9 @@ const Signin = () => {
       //window.location.href = "/#";
     } catch (error) {
       console.error("Error in logging user:", error);
-      toast.error("Connection error. Please check your internet and try again.");
+      toast.error(
+        "Connection error. Please check your internet and try again."
+      );
     }
   };
 
@@ -60,22 +62,24 @@ const Signin = () => {
     <div
       className={`parent border border-red h-[100vh] w-full flex flex-row justify-center items-center font-montserrat ${montserrat?.className} bg-[#F9FCFF]`}>
       <div className="border border-none m-auto max-w-[95%] h-[80%] rounded-3xl overflow-hidden flex flex-col justify-center items-center bg-[#F9FCFF]">
-        <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-transparent">
-          <div className="border border-none">
-            <Image
-              src="/resources/kkh_logo.png"
-              alt="KKH_LOGO"
-              width={80}
-              height={103}
-            />
+        <Link href="/">
+          <div className="border border-none flex flex-col justify-center items-center rounded-2xl bg-transparent">
+            <div className="border border-none">
+              <Image
+                src="/resources/kkh_logo.png"
+                alt="KKH_LOGO"
+                width={80}
+                height={103}
+              />
+            </div>
+            <div className="border border-none uppercase font-bold text-2xl">
+              kanoon ke haath
+            </div>
+            <div className="border border-none uppercase text-sm">
+              a multilingual legal blog
+            </div>
           </div>
-          <div className="border border-none uppercase font-bold text-2xl">
-            kanoon ke haath
-          </div>
-          <div className="border border-none uppercase text-sm">
-            a multilingual legal blog
-          </div>
-        </div>
+        </Link>
         <div className="border-[0.1rem] border-[rgba(0,0,0,0.3)] flex flex-row justify-between h-[70%] mt-[3rem]  overflow-hidden rounded-3xl">
           <div className="w-[70%] h-full p-2 pr-0 bg-[#F9FCFF]">
             <div className="border border-none flex flex-col justify-between bg-gradient-to-b from-[#4470F5] to-[#0E2E8F] rounded-2xl overflow-hidden h-full w-full bg-[#F9FCFF]">

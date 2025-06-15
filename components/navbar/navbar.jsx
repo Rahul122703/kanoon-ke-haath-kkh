@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import sublinks from "./data";
 import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
-import { Montserrat } from "@next/font/google";
+import { Montserrat } from "next/font/google";
 import { useGlobalContext } from "../context";
 
 const montserrat = Montserrat({
@@ -78,8 +78,7 @@ const Navbar = () => {
           element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
-        router.push("/")
-        .then(() => {
+        router.push("/").then(() => {
           setTimeout(() => {
             const element = document.querySelector(url);
             if (element) {
