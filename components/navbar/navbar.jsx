@@ -101,10 +101,6 @@ const Navbar = () => {
     signOut(); // Log the user out
   };
 
-  useEffect(() => {
-    console.log("session data : ", session);
-  }, []);
-
   return (
     <nav
       className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat ${montserrat.className} mb-[5.5rem]`}>

@@ -12,8 +12,7 @@ const montserrat = Montserrat({
   weight: ["400", "700"],
 });
 
-const BlogHero = ({ blogData, languages }) => {
-  console.log("this is blog data", blogData);
+const BlogHero = ({ blogData, languages, setCurrentLang }) => {
   return (
     <div
       className={`border border-none font-montserrat w-full flex flex-col items-center   mt-[5.5rem] transform translate-x-1/50 ${montserrat.className}`}>
@@ -25,7 +24,12 @@ const BlogHero = ({ blogData, languages }) => {
       </div>
       <div className="notranslate">
         <Blogcard {...blogData} />
-        {languages.length && <RequiredLanguages languages={languages} />}
+        {languages.length && (
+          <RequiredLanguages
+            languages={languages}
+            setCurrentLang={setCurrentLang}
+          />
+        )}
       </div>
     </div>
   );

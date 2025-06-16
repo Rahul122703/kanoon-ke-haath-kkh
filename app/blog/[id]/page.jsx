@@ -77,12 +77,13 @@ const BlogPage = () => {
   const { id } = useParams();
   const [loading, setLoading] = useState(true);
   const [blogData, setBlogData] = useState(null);
-
+  const [currentLang, setCurrentLang] = useState("en");
   useEffect(() => {
     const fetchBlogData = async () => {
       try {
-        const response = await fetch(`/api/v1/blog/${id}`);
+        const response = await fetch(`/api/v1/blog/${id}?lang=${currentLang}`);
         const data = await response.json();
+        console.log("Fetched blog data:", data);
         const parsedBody = JSON.parse(data.body);
         setBlogData({ ...data, body: parsedBody });
       } catch (error) {
@@ -93,9 +94,15 @@ const BlogPage = () => {
     };
 
     if (id) {
+      setLoading(true);
       fetchBlogData();
     }
-  }, [id]);
+  }, [id, currentLang]);
+
+  useEffect(() => {
+    console.log("currentLang");
+    console.log(currentLang);
+  }, [currentLang]);
 
   if (loading)
     return (
@@ -113,7 +120,11 @@ const BlogPage = () => {
   return (
     <AppProvider>
       <Navbar />
-      <BlogHero blogData={blogData} languages={blogData.languages || []} />
+      <BlogHero
+        blogData={blogData}
+        languages={blogData.languages || []}
+        setCurrentLang={setCurrentLang}
+      />
       <BlogContent chapters={blogData.body || []} blogTitle={blogData.title} />
       {/* <div className="flex flex-col border border-none max-w-[75rem w-full m-auto mt-6 p-4">
         <span className="font-bold text-3xl">Comments</span>

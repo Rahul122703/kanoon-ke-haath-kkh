@@ -13,11 +13,15 @@ const languageMap: { [key: string]: string } = {
 };
 
 export async function GET(req: Request, context: { params: { id: string } }) {
-  const params = await context.params;
+  const { searchParams } = new URL(req.url);
+  const requestedLang = searchParams.get("lang") || "en"; // default to English
+  console.log("requestedLang");
+  console.log(requestedLang);
+  const { id } = await context.params;
 
   try {
     const blog = await prisma.blogs.findUnique({
-      where: { blog_id: parseInt(params.id) },
+      where: { blog_id: parseInt(id) },
       select: {
         blog_id: true,
         publish_date: true,
@@ -61,9 +65,11 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
     }
 
+    // ✅ Dynamically select translation by requested language
     const translation =
-      blog.Translations.find((t) => t.language_code === "en") || null;
+      blog.Translations.find((t) => t.language_code === requestedLang) || null;
 
+    // ✅ Show full list of available languages in readable format
     const languages = blog.Translations.map(
       (t) => languageMap[t.language_code] || t.language_code
     );
@@ -84,6 +90,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       likes: blog.likes,
       thumbnail: blog.thumbnail,
       languages: languages,
+      currentLanguage: languageMap[requestedLang] || requestedLang,
     };
 
     return NextResponse.json(formattedBlog, { status: 200 });
@@ -99,6 +106,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
     );
   }
 }
+
 // PUT (replace) a blog by ID
 export async function PUT(
   req: Request,

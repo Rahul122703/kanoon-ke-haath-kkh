@@ -1,10 +1,19 @@
 import React, { useState } from "react";
 
-const RequiredLanguages = ({ languages }) => {
+const RequiredLanguages = ({ languages, setCurrentLang }) => {
   const [selectedButton, setSelectedButton] = useState({
     number: 0,
     language: "english",
   });
+
+  const languageNameToCode = {
+    english: "en",
+    hindi: "hi",
+    gujarati: "gu",
+    bengali: "bn",
+    tamil: "ta",
+    punjabi: "pn",
+  };
 
   return (
     <div className="flex flex-col border border-none w-full m-auto bg-gray-200">
@@ -22,6 +31,10 @@ const RequiredLanguages = ({ languages }) => {
                 }`}
                 key={index}
                 onClick={() => {
+                  const langCode =
+                    languageNameToCode[currentItem.toLowerCase()] || "en";
+                  setCurrentLang(langCode);
+
                   setSelectedButton({
                     number: index,
                     language: currentItem,
