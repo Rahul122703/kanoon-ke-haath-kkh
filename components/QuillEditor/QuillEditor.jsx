@@ -140,9 +140,16 @@ export default function ChapterEditor({ userId }) {
     });
   };
   const handleSubmit = async () => {
-    saveCurrentContent();
+    // 1. Make sure latest edits are captured
+    const latestDelta = quill.getContents();
 
-    const postedContent = chapters.map((ch) => ({
+    // 2. Build a fresh chapters array with the active tab’s newest content
+    const updatedChapters = chapters.map((ch, idx) =>
+      idx === activeTab ? { chapter: ch.chapter, content: latestDelta } : ch
+    );
+
+    // 3. Serialize for your API payload
+    const postedContent = updatedChapters.map((ch) => ({
       chapter: ch.chapter.toString(),
       content: ch.content || {},
     }));
@@ -168,19 +175,24 @@ export default function ChapterEditor({ userId }) {
         body: JSON.stringify(blogData),
       });
       const result = await res.json();
+
       if (res.ok) {
         toast.success("Blog submitted successfully!");
+        // reset everything
         setTitle("");
         setReviewer("");
         setReadingTime(0);
         setThumbnailData(null);
         setChapters([{ chapter: 1, content: null }]);
         quill.setContents([]);
+        setActiveTab(0);
       } else {
         console.error("Submission failed:", result);
+        toast.error("Submission failed");
       }
     } catch (error) {
       console.error("Error submitting blog:", error);
+      toast.error("Error submitting blog");
     }
   };
 

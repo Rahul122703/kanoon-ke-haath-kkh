@@ -305,7 +305,8 @@ export async function POST(request: Request) {
         Translations: true,
       },
     });
-
+    console.log("translation.content");
+    console.log(translation.content);
     return NextResponse.json(newBlog, { status: 201 });
   } catch (error) {
     console.error("Error processing request:", error);
