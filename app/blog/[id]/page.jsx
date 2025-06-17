@@ -13,6 +13,7 @@ import BlogCard from "@/components/blogcard/blogCards";
 import Loader from "@/components/Loader";
 import Sub from "@/components/sub/sub";
 import Footer from "@/components/footer/footer";
+import Loading from "../../../components/Loader";
 
 const commentsData = [
   {
@@ -109,7 +110,7 @@ const BlogPage = () => {
       <AppProvider>
         <div className="flex flex-col min-h-screen">
           <Navbar />
-          <Loader />
+          <Loading />
         </div>
       </AppProvider>
     );
