@@ -2,7 +2,7 @@ const MobileNotice = () => {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
         <div className="bg-white/90 p-6 rounded-xl shadow-xl max-w-md border border-gray-300 text-center">
-          <h1 className="text-2xl font-bold text-red-600 mb-3">
+          <h1 className="text-2xl font-bold mb-3" style={{ color: '#1E3F99' }}>
             Mobile Experience Coming Soon
           </h1>
           <p className="text-gray-800 mb-2">
