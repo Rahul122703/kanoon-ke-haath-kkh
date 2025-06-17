@@ -12,6 +12,7 @@ import { useFilterStore } from "lib/filterStore";
 import FiltersData from "./FiltersData";
 import { Montserrat } from "next/font/google";
 import { AppProvider } from "@/components/context";
+import Loading from "@/components/Loader";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -151,7 +152,8 @@ const UploadBlog: React.FC = () => {
             {/* Blog posts content - no changes here */}
             {isLoading && posts.length === 0 ? (
               <div className="flex justify-center mt-8 border border-none">
-                <SmallLoader />
+                {/* <SmallLoader /> */}
+                <Loading />
               </div>
             ) : posts.length === 0 ? (
               <div className="text-center py-12 text-gray-500 border border-none">
