@@ -12,6 +12,7 @@ import { useFilterStore } from "lib/filterStore";
 import FiltersData from "./FiltersData";
 import { Montserrat } from "next/font/google";
 import { AppProvider } from "@/components/context";
+import Loading from "@/components/Loader";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -78,11 +79,12 @@ const UploadBlog: React.FC = () => {
     try {
       setIsLoading(true);
       const currentPage = reset ? 1 : page;
+      const maxlimit = process.env.PAGINATION || 10;
 
       // Build query string from active filters (only applied ones)
       const queryParams = new URLSearchParams();
       queryParams.append("page", currentPage.toString());
-      queryParams.append("limit", "3");
+      queryParams.append("limit", maxlimit.toString());
 
       // Add all active filters to query params
       Object.entries(filters).forEach(([key, values]) => {
@@ -151,7 +153,8 @@ const UploadBlog: React.FC = () => {
             {/* Blog posts content - no changes here */}
             {isLoading && posts.length === 0 ? (
               <div className="flex justify-center mt-8 border border-none">
-                <SmallLoader />
+                {/* <SmallLoader /> */}
+                <Loading />
               </div>
             ) : posts.length === 0 ? (
               <div className="text-center py-12 text-gray-500 border border-none">

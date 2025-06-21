@@ -98,7 +98,7 @@ export default function BlogPage({ chapters, blogTitle }) {
   return (
     <div className="flex flex-col justify-center items-center mx-auto max-w-6xl mt-10 border border-none">
       <div className="flex mx-auto mt-10 border border-none w-full">
-        <div className="w-3/4 border border-none">
+        <div className="w-3/4 border border-none notranslate">
           {chapters.map((chapter, index) => (
             <section
               key={chapter.chapter}
@@ -121,18 +121,18 @@ export default function BlogPage({ chapters, blogTitle }) {
 
         <div className="w-auto border border-none" ref={sidebarRef}>
           <div className="border border-none sticky top-20 p-4 rounded-lg">
-            <div className="border border-none flex flex-row h-auto">
+            <div className="border border-none flex flex-row h-auto notranslate">
               <div className="w-[2.5%] relative rounded-xl overflow-hidden bg-gray-400">
                 <div
                   className="absolute top-0 w-full bg-black transition-all"
                   style={{ height: `${scrollProgress}%` }}></div>
               </div>
-              <div className="notranslate">
+              <div>
                 <ul className="ml-2 flex flex-col justify-center">
                   {chapters.map((chapter, index) => (
                     <li
                       key={chapter.chapter}
-                      className={`p-2 cursor-pointer transition-all ${
+                      className={`p-2 cursor-pointer transition-all${
                         activeChapter === chapter.chapter
                           ? "font-bold"
                           : "font-normal"
