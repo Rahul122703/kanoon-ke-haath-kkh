@@ -32,6 +32,37 @@ export default async function RootLayout({
   const session = await getServerSession();
   return (
     <html lang="en">
+       <head>
+       <style>
+        {`
+          /* remove google translate icon and iframe */
+          .goog-te-gadget-icon {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            pointer-events: none !important;
+            position: absolute !important;
+            top: -9999px !important;
+            left: -9999px !important;
+            z-index: -9999 !important;
+          }
+
+          iframe.skiptranslate {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+          }
+
+          body {
+            top: 0px !important;
+          }
+        `}
+      </style>
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <SessionProvider session={session}>
