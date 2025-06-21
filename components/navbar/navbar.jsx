@@ -135,7 +135,7 @@ const Navbar = () => {
                     item.tailwindClass ||
                     "text-gray-800 hover:text-blue-500 font-normal flex flex-row items-center font-montserrat"
                   }`}>
-                  {item.page} {item.symbol || ""}
+                  {item.page} {(item.links?.some(link => link.label) && item.symbol) || ""}
                 </a>
                 {item.links.length > 0 && (
                   <div
