@@ -79,11 +79,12 @@ const UploadBlog: React.FC = () => {
     try {
       setIsLoading(true);
       const currentPage = reset ? 1 : page;
+      const maxlimit = process.env.PAGINATION || 10;
 
       // Build query string from active filters (only applied ones)
       const queryParams = new URLSearchParams();
       queryParams.append("page", currentPage.toString());
-      queryParams.append("limit", "3");
+      queryParams.append("limit", maxlimit.toString());
 
       // Add all active filters to query params
       Object.entries(filters).forEach(([key, values]) => {
