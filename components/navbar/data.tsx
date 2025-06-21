@@ -51,17 +51,17 @@ const sublinks = [
 
     links: [
       { 
-        label: "Product1", 
+        // label: "Product1", 
         // url: "#products" 
         url: "/under-development",
       },
       { 
-        label: "Product2", 
+        // label: "Product2", 
         // url: "#products" 
         url: "/under-development",
       },
       { 
-        label: "Product3", 
+        // label: "Product3", 
         // url: "#products" 
         url: "/under-development",
       },
@@ -73,17 +73,17 @@ const sublinks = [
 
     links: [
       {
-        label: "Consultation",
+        // label: "Consultation",
         // url: "#",
         url: "/under-development",
       },
       {
-        label: "Representation",
+        // label: "Representation",
         // url: "#",
         url: "/under-development",
       },
       {
-        label: "Drafting Doc",
+        // label: "Drafting Doc",
         // url: "#",
         url: "/under-development",
       },
