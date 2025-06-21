@@ -91,4 +91,48 @@ div#goog-gt-tt * {
   translate: no !important;
 }
 
+/* Hides the floating Google Translate banner/loader */
+.goog-te-spinner-pos, 
+.goog-te-spinner {
+  display: none !important;
+}
+
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+iframe.goog-te-banner-frame,
+.goog-te-spinner,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+
+/* Hide ALL iframes injected by Google Translate with skiptranslate attribute */
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+}
+
+/* Also hide the banner frame if injected */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+/* Hide spinners and loader containers by role or styling */
+div[id^=":1.container"], /* some obfuscated IDs */
+.goog-te-spinner,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+
+/* Undo the body offset that Google applies when it adds a banner */
+body {
+  top: 0px !important;
+}
+
 

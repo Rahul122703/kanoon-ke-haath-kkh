@@ -18,7 +18,7 @@ const BlogCard = ({
   thumbnail,
 }) => {
   return (
-    <div className="w-[95%] mx-auto p-6 flex flex-col justify-center items-center border border-none">
+    <div className="w-[95%] mx-auto p-6 flex flex-col justify-center items-center border border-none notranslate">
       {/* Badge */}
       {mostviewed && (
         <div className="inline-block px-4 py-1 text-sm font-semibold text-gray-700 border border-gray-300 bg-gray-100 rounded-full">

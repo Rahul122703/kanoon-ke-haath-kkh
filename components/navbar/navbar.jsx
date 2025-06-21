@@ -7,6 +7,7 @@ import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
 import { Montserrat } from "next/font/google";
 import { useGlobalContext } from "../context";
+import Link from "next/link";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -101,21 +102,19 @@ const Navbar = () => {
     signOut(); // Log the user out
   };
 
-  useEffect(() => {
-    console.log("session data : ", session);
-  }, []);
-
   return (
     <nav
       className={`bg-white border-b border-gray-300 lg:p-4 w-full fixed top-0 left-0 z-50 uppercase font-montserrat ${montserrat.className} mb-[5.5rem]`}>
       <div className="max-w-[96vw] lg:max-w-[100vw] mx-auto flex justify-between items-center border border-none mt-3 lg:m-[unset]">
         <div className="border border-none">
-          <Image
+          <Link href="/">
+            <Image
             src="/resources/kkh_logo.png"
             alt="KKH_LOGO"
             width={50}
             height={73}
           />
+          </Link>
         </div>
 
         <div className="flex justify-center align-center items-center lg:justify-between border border-none">
