@@ -135,9 +135,9 @@ const Navbar = () => {
                     item.tailwindClass ||
                     "text-gray-800 hover:text-blue-500 font-normal flex flex-row items-center font-montserrat"
                   }`}>
-                  {item.page} {item.symbol || ""}
+                  {item.page} {(item.links?.some(link => link.label) && item.symbol) || ""}
                 </a>
-                {item.links.length > 0 && (
+                {item.links.some(link => link.label) && (
                   <div
                     className={`absolute left-0 bg-white shadow-md rounded py-2 w-auto transition-all duration-[0.5s] 1234 overflow-auto font-montserrat ${
                       isDropdownOpen === item.page

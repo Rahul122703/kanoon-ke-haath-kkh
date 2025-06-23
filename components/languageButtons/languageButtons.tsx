@@ -49,6 +49,25 @@ const LanguageButtons = () => {
     addGoogleTranslateScript();
   }, []);
 
+  // remove google translate icon and iframe
+  // useEffect(() => {
+  //   const observer = new MutationObserver(() => {
+  //     const icon = document.querySelector('.goog-te-gadget-icon');
+  //     if (icon) icon.remove();
+  
+  //     const frame = document.querySelector('iframe.skiptranslate');
+  //     if (frame) frame.remove();
+  //   });
+  
+  //   observer.observe(document.body, {
+  //     childList: true,
+  //     subtree: true,
+  //   });
+  
+  //   return () => observer.disconnect();
+  // }, []);
+  
+
   const handleLanguageChange = (langCode: string, index: number) => {
     setActive(index);
     const tryChangingLang = () => {
