@@ -72,12 +72,16 @@ export default function AboutSection() {
                   comprehensive legal resources.
                 </p>
 
-                {/* Learn More Button */}
+                {/* Learn More Button - FIXED with higher z-index */}
                 <button
-                  className="mt-8 bg-[#056F39] text-white px-8 py-3 rounded-full hover:opacity-90 transition-opacity w-auto text-lg font-bold"
+                  className="relative mt-8 bg-[#056F39] text-white px-8 py-3 rounded-full hover:opacity-90 transition-opacity w-auto text-lg font-bold z-20"
                   style={{
                     border: "1px solid rgba(0, 0, 0, 0.25)",
                     boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+                  }}
+                  onClick={() => {
+                    // Add your click handler here
+                    console.log("Learn More clicked!");
                   }}
                 >
                   LEARN MORE
@@ -87,8 +91,8 @@ export default function AboutSection() {
           </div>
         </div>
         
-        {/* Orange semi-circle with no margin/padding */}
-        <div className="absolute bottom-0 right-0 w-[500px] md:w-[650px] lg:w-[900px] h-auto z-10 p-0 m-0">
+        {/* Orange semi-circle with lower z-index */}
+        <div className="absolute bottom-0 right-0 w-[500px] md:w-[650px] lg:w-[900px] h-auto z-5 p-0 m-0">
           <Image
             src="/landingpage/orangesemi.svg"
             alt="Decorative orange semi-circle"
@@ -104,4 +108,3 @@ export default function AboutSection() {
     </div>
   )
 }
-
