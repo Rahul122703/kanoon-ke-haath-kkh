@@ -70,6 +70,15 @@ const LanguageButtons = () => {
 
   const handleLanguageChange = (langCode: string, index: number) => {
     setActive(index);
+
+    // If the user is trying to translate to English, just reload the page instead of using google translate
+    if (langCode === "en") {
+      // Clear google translate cookies and reload page
+      document.cookie =
+        "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      window.location.reload(); 
+      return;
+    }
     const tryChangingLang = () => {
       const googleFrame = document.querySelector(".goog-te-combo") as HTMLSelectElement;
       if (googleFrame) {
